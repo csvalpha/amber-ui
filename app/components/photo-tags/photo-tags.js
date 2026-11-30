@@ -8,23 +8,28 @@ import { htmlSafe } from '@ember/template';
 export default class PhotoTags extends Component {
   @service store;
   @service flashNotice;
-  @service router;
   @tracked newTagX;
   @tracked newTagY;
   @tracked selectApi;
   @tracked showTags = false;
+  @tracked includeOldMembers = false;
   @tracked users = [];
-
-  get includeOldMembers() {
-    return this.router.currentRoute.queryParams.includeOldMembers === 'true';
-  }
+  usersLoadedFor = null;
 
   async fetchUsers() {
-    if (this.includeOldMembers) {
-      this.users = await this.store.findAll('user');
-    } else {
-      const params = { filter: { group: 'Leden' } };
-      this.users = await this.store.query('user', params);
+    const includeOldMembers = this.includeOldMembers;
+    if (this.usersLoadedFor === includeOldMembers) return;
+
+    try {
+      const users = includeOldMembers
+        ? await this.store.findAll('user')
+        : await this.store.query('user', { filter: { group: 'Leden' } });
+      // Ignore the result when the checkbox was toggled during the request
+      if (includeOldMembers !== this.includeOldMembers) return;
+      this.users = users;
+      this.usersLoadedFor = includeOldMembers;
+    } catch (e) {
+      this.flashNotice.sendError('Gebruikers laden mislukt.');
     }
   }
 
@@ -34,34 +39,24 @@ export default class PhotoTags extends Component {
   }
 
   @action
-  toggleIncludeOldMembers() {
-    const newValue = !this.includeOldMembers;
-    this.router.transitionTo({ queryParams: { includeOldMembers: newValue ? 'true' : 'false' } });
-    this.fetchUsers();
+  async toggleIncludeOldMembers(e) {
+    this.includeOldMembers = e.target.checked;
+    await this.fetchUsers();
+    this.selectApi?.actions.open();
   }
 
   @action
-  onSearchChange(searchResults) {
-    // Auto-select the user if there's only one search result
-    if (searchResults && searchResults.length === 1 && this.selectApi) {
-      next(this, () => {
-        this.selectApi.actions.choose(searchResults[0]);
-      });
-    }
-  }
-
-  @action
-  addTag(e) {
+  async addTag(e) {
     if (e.target.tagName.toLowerCase() != 'img' || this.newTagX || this.newTagY)
       return;
     e.stopPropagation();
-    this.fetchUsers();
     let x = (e.offsetX / e.target.width) * 100;
     let y = (e.offsetY / e.target.height) * 100;
     this.newTagX = x;
     this.newTagY = y;
+    await this.fetchUsers();
     next(this, () => {
-      this.selectApi.actions.open();
+      this.selectApi?.actions.open();
     });
   }
 
