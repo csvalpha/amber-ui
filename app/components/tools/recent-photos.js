@@ -9,12 +9,15 @@ const AMOUNT_OF_COMMENTS = 20;
 
 export default class RecentPhotos extends Component {
   @service store;
+  @service abilities;
   @tracked photosWithComments = [];
   @tracked albums = [];
 
   constructor() {
     super(...arguments);
-    this.loadPhotosWithComments();
+    if (this.abilities.can('show photo-comments')) {
+      this.loadPhotosWithComments();
+    }
     this.loadAlbums();
   }
 
