@@ -10,11 +10,13 @@ export default class PostsIndexRoute extends AuthenticatedRoute {
   @service fetch;
   @service router;
 
+  // `global: false` binds the shortcuts to the document instead of the body,
+  // so Mousetrap ignores them while typing in an input or textarea
   keyboardShortcuts = {
-    left: 'goToPreviousPage',
-    up: 'goToPreviousPage',
-    right: 'goToNextPage',
-    down: 'goToNextPage',
+    left: { action: 'goToPreviousPage', global: false },
+    up: { action: 'goToPreviousPage', global: false },
+    right: { action: 'goToNextPage', global: false },
+    down: { action: 'goToNextPage', global: false },
   };
 
   constructor() {
@@ -23,6 +25,7 @@ export default class PostsIndexRoute extends AuthenticatedRoute {
     this.router.on('routeDidChange', () => {
       const thread = this.modelFor('forum.categories.category.threads.thread');
       if (thread) {
+        // only mark as read if we are in a thread
         this.fetch.fetch(`/forum/threads/${thread.id}/mark_read`, {
           method: 'POST',
         });
@@ -67,10 +70,7 @@ export default class PostsIndexRoute extends AuthenticatedRoute {
   }
 
   activate() {
-    // CHANGED HERE: Use the specific ID of the textarea
-    bindKeyboardShortcuts(this, {
-      except: '#forum-post-new',
-    });
+    bindKeyboardShortcuts(this);
   }
 
   deactivate() {
