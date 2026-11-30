@@ -16,20 +16,27 @@ export default class PhotoTags extends Component {
   @tracked users = [];
   usersLoadedFor = null;
 
+  // Returns true when the users for the current choice are loaded
   async fetchUsers() {
     const includeOldMembers = this.includeOldMembers;
-    if (this.usersLoadedFor === includeOldMembers) return;
+    if (this.usersLoadedFor === includeOldMembers) return true;
 
+    this.users = [];
+    this.usersLoadedFor = null;
     try {
       const users = includeOldMembers
         ? await this.store.findAll('user')
         : await this.store.query('user', { filter: { group: 'Leden' } });
       // Ignore the result when the checkbox was toggled during the request
-      if (includeOldMembers !== this.includeOldMembers) return;
+      if (includeOldMembers !== this.includeOldMembers) return false;
       this.users = users;
       this.usersLoadedFor = includeOldMembers;
+      return true;
     } catch (e) {
-      this.flashNotice.sendError('Gebruikers laden mislukt.');
+      if (includeOldMembers === this.includeOldMembers) {
+        this.flashNotice.sendError('Gebruikers laden mislukt.');
+      }
+      return false;
     }
   }
 
@@ -41,8 +48,7 @@ export default class PhotoTags extends Component {
   @action
   async toggleIncludeOldMembers(e) {
     this.includeOldMembers = e.target.checked;
-    await this.fetchUsers();
-    this.selectApi?.actions.open();
+    if (await this.fetchUsers()) this.selectApi?.actions.open();
   }
 
   @action
@@ -54,7 +60,7 @@ export default class PhotoTags extends Component {
     let y = (e.offsetY / e.target.height) * 100;
     this.newTagX = x;
     this.newTagY = y;
-    await this.fetchUsers();
+    if (!(await this.fetchUsers())) return;
     next(this, () => {
       this.selectApi?.actions.open();
     });
