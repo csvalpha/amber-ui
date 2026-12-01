@@ -46,25 +46,17 @@
   ],
   "packageRules": [
     {
-      "matchPackageNames": ["ember-cli", "danlynn/ember-cli"],
-      "groupName": "ember-cli",
-      "separateMinorPatch": true,
+      "matchPackageNames": ["ember-cli"],
       "draftPR": true,
+      "matchUpdateTypes": ["major", "minor"],
       "prBodyNotes": "### Upgrade Instructions\n\
-* Wait until both `danlynn/ember-cli` and `ember-cli` have the same update{{#unless isPatch}}\n\
-* Then follow this guide: https://cli.emberjs.com/release/basic-use/upgrading/#upgradinganemberappitself\n\
-* Then update `.nvmrc` with the version used in dalynn/ember-cli and validate everything works with this Node version\n\
-* Finally, make sure any package that was added to `package.json` by this process is added to `ignoreDeps` in [`renovate.json5`](https://github.com/csvalpha/amber-ui/blob/staging/.github/renovate.json5){{/unless}}"
+* Follow this guide: https://cli.emberjs.com/release/basic-use/upgrading/#upgradinganemberappitself\n\
+* Make sure any package that was added to `package.json` by this process is added to `ignoreDeps` in [`renovate.json5`](https://github.com/csvalpha/amber-ui/blob/staging/.github/renovate.json5)"
     },
     {
-      "matchPackageNames": ["danlynn/ember-cli", "ember-cli"],
-      "matchUpdateTypes": ["patch"],
-      "draftPR": false
-    },
-    {
-      "matchManagers": ["nvm"],
-      "matchUpdateTypes": ["major"],
-      "enabled": false
+      // Keep the Node version in the Docker image and .nvmrc in one PR
+      "matchPackageNames": ["node"],
+      "groupName": "node"
     }
   ]
 }
