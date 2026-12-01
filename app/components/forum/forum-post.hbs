@@ -26,10 +26,7 @@
           </p>
         {{else}}
           <p>
-            {{markdown-to-html
-              post.messageCamofied
-              extensions='youtubeEmbed bootstrapTable'
-            }}
+            <MarkdownToHtml @markdown={{post.messageCamofied}} @extensions='youtubeEmbed bootstrapTable' />
           </p>
         {{/if}}
       </div>

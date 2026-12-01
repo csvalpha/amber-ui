@@ -46,10 +46,7 @@
 
   <div class='card-body'>
     <p class='card-text' data-test-room-advert-description>
-      {{markdown-to-html
-        @roomAdvert.descriptionCamofied
-        extensions='youtubeEmbed bootstrapTable'
-      }}
+      <MarkdownToHtml @markdown={{@roomAdvert.descriptionCamofied}} @extensions='youtubeEmbed bootstrapTable' />
     </p>
   </div>
 

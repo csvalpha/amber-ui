@@ -29,10 +29,7 @@
             <div class='modal-image-header rounded-top' style={{modalImageStyle}}></div>
             <h2 class='modal-title'>{{modalTitle}}</h2>
             <p><i>{{modalLocation}}</i></p>
-            {{markdown-to-html
-              modalText
-              extensions='youtubeEmbed bootstrapTable'
-            }}
+            <MarkdownToHtml @markdown={{modalText}} @extensions='youtubeEmbed bootstrapTable' />
           </div>
           <div class='modal-footer'>
             <button

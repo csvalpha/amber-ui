@@ -72,10 +72,7 @@
         {{#if @showExcerpt}}
           {{clean-markdown @article.excerpt}}
         {{else}}
-          {{markdown-to-html
-            @article.contentCamofied
-            extensions='youtubeEmbed bootstrapTable'
-          }}
+          <MarkdownToHtml @markdown={{@article.contentCamofied}} @extensions='youtubeEmbed bootstrapTable' />
         {{/if}}
       </p>
       <meta

@@ -17,7 +17,7 @@
       artikel hebt opgeslagen.
     </div>
     <div class="px-2">
-      {{markdown-to-html @content extensions='youtubeEmbed bootstrapTable'}}
+      <MarkdownToHtml @markdown={{@content}} @extensions='youtubeEmbed bootstrapTable' />
     </div>
   {{/if}}
 </div>

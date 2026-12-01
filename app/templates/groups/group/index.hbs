@@ -20,10 +20,7 @@
           <div class='card-body'>
             <i class='card-subtitle'>{{@model.recognitionPeriod}}</i>
             <p class='card-text'>
-              {{markdown-to-html
-                @model.descriptionCamofied
-                extensions='youtubeEmbed bootstrapTable'
-              }}
+              <MarkdownToHtml @markdown={{@model.descriptionCamofied}} @extensions='youtubeEmbed bootstrapTable' />
             </p>
           </div>
         </div>
