@@ -132,10 +132,7 @@
 
     <div class='card-body'>
       <p class='card-text' data-test-activity-description>
-        {{markdown-to-html
-          activity.descriptionCamofied
-          extensions='youtubeEmbed bootstrapTable'
-        }}
+        <MarkdownToHtml @markdown={{activity.descriptionCamofied}} @extensions='youtubeEmbed bootstrapTable' />
       </p>
     </div>
   </div>

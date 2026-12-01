@@ -59,10 +59,7 @@
           {{/if}}
         </div>
         <p class='card-text description overflow-hidden mb-1' data-test-room-advert-description>
-          {{markdown-to-html
-            @roomAdvert.descriptionCamofied
-            extensions='youtubeEmbed bootstrapTable'
-          }}
+          <MarkdownToHtml @markdown={{@roomAdvert.descriptionCamofied}} @extensions='youtubeEmbed bootstrapTable' />
           <div class="{{if @collapsed "fade-to-white-background"}}"></div>
         </p>
         {{#if @collapsed}}
