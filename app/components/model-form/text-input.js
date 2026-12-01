@@ -1,35 +1,52 @@
-import { none, alias } from '@ember/object/computed';
-import Component from '@ember/component';
-import { computed } from '@ember/object';
+import Component from '@glimmer/component';
+import { action, get, set } from '@ember/object';
+import { isNone } from '@ember/utils';
 
-export default Component.extend({
-  classNames: ['mb-3'],
-  classNameBindings: ['usesGrid:row'],
-  inputLayout: null,
-  usesGrid: none('inputLayout'),
-  labelClass: 'col-sm-2',
-  inputWrapperClass: 'col-sm-10',
-  inputValidityClass: computed('isInvalid', function () {
+export default class ModelFormTextInputComponent extends Component {
+  get usesGrid() {
+    return isNone(this.args.inputLayout);
+  }
+
+  get labelClass() {
+    return this.args.labelClass ?? 'col-sm-2';
+  }
+
+  get inputWrapperClass() {
+    return this.args.inputWrapperClass ?? 'col-sm-10';
+  }
+
+  get type() {
+    return this.args.type ?? 'text';
+  }
+
+  get placeholder() {
+    return this.args.placeholder ?? this.args.label;
+  }
+
+  get isInvalid() {
+    return get(this.args.model, `errors.${this.args.property}.length`) > 0;
+  }
+
+  get inputValidityClass() {
     return this.isInvalid ? 'is-invalid' : '';
-  }),
-  type: 'text',
-  model: null,
-  label: null,
-  property: null,
-  disabled: false,
-  required: false,
-  inputGroup: false,
-  isInvalid: computed('model.errors.[]', 'property', function () {
-    return this.get(`model.errors.${this.property}.length`) > 0;
-  }),
-  inputIdentifier: computed(
-    'model.constructor.modelName',
-    'property',
-    function () {
-      // See http://stackoverflow.com/questions/34864580/ember-data-model-getmodelname-is-undefined-but-model-internalmodel-works
-      // On why model.constructor.modelName is used instead of model.modelName
-      return `${this.model.constructor.modelName}-form-${this.property}`;
+  }
+
+  get inputIdentifier() {
+    if (this.args.inputIdentifier) {
+      return this.args.inputIdentifier;
     }
-  ),
-  placeholder: alias('label'),
-});
+
+    // See http://stackoverflow.com/questions/34864580/ember-data-model-getmodelname-is-undefined-but-model-internalmodel-works
+    // On why model.constructor.modelName is used instead of model.modelName
+    return `${this.args.model.constructor.modelName}-form-${this.args.property}`;
+  }
+
+  get value() {
+    return get(this.args.model, this.args.property);
+  }
+
+  @action
+  setValue(value) {
+    set(this.args.model, this.args.property, value);
+  }
+}

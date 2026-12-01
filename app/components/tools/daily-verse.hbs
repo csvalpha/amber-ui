@@ -1,10 +1,10 @@
-<div class='card'>
+<div class='card' ...attributes>
   <div class='card-header'>
     <h5 class='card-text'> Bijbelvers van de dag </h5>
   </div>
 
   <div class='card-block pb-2'>
-    {{#each verses as |verse|}}
+    {{#each this.verses as |verse|}}
       <div class='card-body'>
         <i class='card-text'> {{verse.content}} </i>
         <a

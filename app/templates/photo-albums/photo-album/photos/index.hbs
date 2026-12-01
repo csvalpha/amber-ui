@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  {{#page-actions-buttons pageActions}}
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     {{#if this.session.isAuthenticated}}
       <div class='col col-md-auto page-action'>
         <button class='btn btn-primary' {{on 'click' downloadAlbum}} type='button'>
@@ -8,7 +8,7 @@
         </button>
       </div>
     {{/if}}
-  {{/page-actions-buttons}}
+  </PageActionsButtons>
 </EmberWormhole>
 
 <h3 class="row ps-1">{{model.title}}</h3>

@@ -1,9 +1,12 @@
-<Input
-  @type='time'
-  id={{inputId}}
-  @value={{inputValue}}
-  class={{inputClass}}
-  placeholder={{placeholder}}
-  required={{required}}
-  disabled={{disabled}}
-/>
+<span ...attributes>
+  <input
+    type='time'
+    id={{@inputId}}
+    value={{this.inputValue}}
+    class={{@inputClass}}
+    placeholder={{@placeholder}}
+    required={{@required}}
+    disabled={{@disabled}}
+    {{on 'change' this.updateInputValue}}
+  />
+</span>

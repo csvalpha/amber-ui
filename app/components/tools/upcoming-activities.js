@@ -1,25 +1,24 @@
+import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
-import Component from '@ember/component';
-import { computed } from '@ember/object';
 
-export default Component.extend({
-  amountOfActivities: 5,
-  store: service(),
-  session: service(),
-  activities: computed(
-    'amountOfActivities',
-    'session.currentUser',
-    function () {
-      const params = {
-        filter: { upcoming: true },
-        sort: 'start_time',
-      };
+export default class ToolsUpcomingActivitiesComponent extends Component {
+  @service store;
+  @service session;
 
-      if (this.session.currentUser) {
-        params.page = { size: this.amountOfActivities };
-      }
+  amountOfActivities = 5;
 
-      return this.store.query('activity', params);
+  activities = this.store.query('activity', this.queryParams);
+
+  get queryParams() {
+    const params = {
+      filter: { upcoming: true },
+      sort: 'start_time',
+    };
+
+    if (this.session.currentUser) {
+      params.page = { size: this.amountOfActivities };
     }
-  ),
-});
+
+    return params;
+  }
+}

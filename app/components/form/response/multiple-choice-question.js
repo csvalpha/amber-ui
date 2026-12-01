@@ -1,21 +1,20 @@
-import { mapBy } from '@ember/object/computed';
-import { computed } from '@ember/object';
+import { tracked } from '@glimmer/tracking';
 import { ClosedQuestionBaseComponent } from './closed-question';
 
-const MultipleChoiceQuestionComponent = ClosedQuestionBaseComponent.extend({
-  answers: null,
-  selectedOptionIds: mapBy('answers', 'option.id'),
-  requiredAndNothingSelected: computed(
-    'question.required',
-    'selectedOptionIds.length',
-    function () {
-      return this.question.required && this.selectedOptionIds.length === 0;
-    }
-  ),
-});
+export default class MultipleChoiceQuestionComponent extends ClosedQuestionBaseComponent {
+  @tracked _selectedOptionIds = null;
 
-MultipleChoiceQuestionComponent.reopenClass({
-  positionalParams: ['question', 'answers'],
-});
+  // Used as model and property by ModelForm::CheckboxGroup
+  get selectedOptionIds() {
+    return this._selectedOptionIds ?? this.args.answers.mapBy('option.id');
+  }
 
-export default MultipleChoiceQuestionComponent;
+  set selectedOptionIds(optionIds) {
+    this._selectedOptionIds = optionIds;
+    this.args.updateAnswers(this.args.question, optionIds);
+  }
+
+  get requiredAndNothingSelected() {
+    return this.args.question.required && this.selectedOptionIds.length === 0;
+  }
+}

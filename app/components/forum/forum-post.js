@@ -1,31 +1,25 @@
-import Component from '@ember/component';
+import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import { tracked } from '@glimmer/tracking';
 import moment from 'moment';
 
-const ForumPostComponent = Component.extend({
-  showMarkdown: false,
-  toggleShowMarkdown: action(function () {
-    this.toggleProperty('showMarkdown');
-  }),
-  quote: action(function () {
-    let header = `${this.post.author.get(
+export default class ForumPostComponent extends Component {
+  @tracked showMarkdown = false;
+
+  @action
+  toggleShowMarkdown() {
+    this.showMarkdown = !this.showMarkdown;
+  }
+
+  @action
+  quote() {
+    const { post } = this.args;
+    let header = `${post.author.get(
       'fullNameWithNicknameMd'
-    )} schreef op ${moment(this.post.createdAt).format(
-      'dddd D MMMM gggg @ H:mm'
-    )}:`;
+    )} schreef op ${moment(post.createdAt).format('dddd D MMMM gggg @ H:mm')}:`;
     header = `> ___${header}___  \n`;
-    let { message } = this.post;
-    message = `> ${message}`;
+    let message = `> ${post.message}`;
     message = message.split('\n').join('\n> ');
-    this.addQuote(`${header}${message}`);
-  }),
-  setContent: action(function (content) {
-    this.post.message = content;
-  }),
-});
-
-ForumPostComponent.reopenClass({
-  positionalParams: ['post'],
-});
-
-export default ForumPostComponent;
+    this.args.addQuote(`${header}${message}`);
+  }
+}

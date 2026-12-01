@@ -1,8 +1,14 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import { tracked } from '@glimmer/tracking';
 
 export default class MdEditorComponent extends Component {
-  editMode = true;
+  @tracked editMode = true;
+
+  @action
+  toggleEditMode() {
+    this.editMode = !this.editMode;
+  }
 
   @action
   applyStyle(option, modalInput = null) {

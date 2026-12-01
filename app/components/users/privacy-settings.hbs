@@ -8,11 +8,12 @@
       </label>
       <div class='col-sm-6'>
         <Input::SelectInput
-          @class='form-control'
+          class='form-control'
           @required={{true}}
-          @options={{userDetailsPreferenceTypes}}
+          @options={{this.userDetailsPreferenceTypes}}
           @placeholder=''
           @value={{@model.userDetailsSharingPreference}}
+          @onChange={{fn (mut @model.userDetailsSharingPreference)}}
         />
       </div>
     </div>
@@ -46,14 +47,15 @@
       Mediabeleidvoorkeur
     </label>
     <div class='col-sm-6'>
-      {{input/select-input
-        data-test-picturePublicationPreferenceTypes=true
+      <Input::SelectInput
+        data-test-picturePublicationPreferenceTypes
         class='form-control'
-        required=true
-        options=picturePublicationPreferenceTypes
-        placeholder='Mediabeleidvoorkeur'
-        value=@model.picturePublicationPreference
-      }}
+        @required={{true}}
+        @options={{this.picturePublicationPreferenceTypes}}
+        @placeholder='Mediabeleidvoorkeur'
+        @value={{@model.picturePublicationPreference}}
+        @onChange={{fn (mut @model.picturePublicationPreference)}}
+      />
     </div>
   </div>
 

@@ -1,27 +1,31 @@
-import Component from '@ember/component';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
-import { action, computed } from '@ember/object';
+import { tracked } from '@glimmer/tracking';
 import { isInvalidResponse } from 'ember-fetch/errors';
 
-export default Component.extend({
-  fetch: service(),
-  flashNotice: service(),
-  router: service(),
-  isSaveButtonDisabled: computed(
-    'password.length',
-    'passwordConfirmation',
-    function () {
-      return (
-        this.password === undefined ||
-        this.password.length < 12 ||
-        this.password !== this.passwordConfirmation
-      );
-    }
-  ),
-  changePassword: action(async function () {
-    this.set('passwordErrorMessage', null);
-    const userId = this.model.id;
-    let response = await this.fetch.fetch(`/users/${userId}`, {
+export default class UsersPasswordSettingsComponent extends Component {
+  @service fetch;
+  @service flashNotice;
+  @service router;
+
+  @tracked passwordErrorMessage = null;
+  @tracked oldPassword = '';
+  @tracked password = '';
+  @tracked passwordConfirmation = '';
+
+  get isSaveButtonDisabled() {
+    return (
+      this.password.length < 12 || this.password !== this.passwordConfirmation
+    );
+  }
+
+  @action
+  async changePassword(event) {
+    event.preventDefault();
+    this.passwordErrorMessage = null;
+    const userId = this.args.model.id;
+    const response = await this.fetch.fetch(`/users/${userId}`, {
       /* eslint-disable camelcase */
       body: JSON.stringify({
         data: {
@@ -42,17 +46,16 @@ export default Component.extend({
     });
 
     if (response.ok) {
-      this.set('oldPassword', '');
-      this.set('password', '');
-      this.set('passwordConfirmation', '');
+      this.oldPassword = '';
+      this.password = '';
+      this.passwordConfirmation = '';
       this.flashNotice.sendSuccess('Wachtwoord succesvol aangepast!');
-      this.router.transitionTo('users.user.edit.security', userId);
+      this.router.transitionTo('users.user.settings', userId);
     } else if (isInvalidResponse(response)) {
-      let json = await response.json();
-      this.set(
-        'passwordErrorMessage',
-        json.errors ? json.errors[0].detail : response
-      );
+      const json = await response.json();
+      this.passwordErrorMessage = json.errors
+        ? json.errors[0].detail
+        : response;
     }
-  }),
-});
+  }
+}

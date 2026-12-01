@@ -1,4 +1,4 @@
-<table class='table'>
+<table class='table' ...attributes>
   <thead>
     <tr>
       <th>Model</th>
@@ -6,17 +6,17 @@
     </tr>
   </thead>
   <tbody>
-    {{#each groupedPermissions as |group|}}
+    {{#each this.groupedPermissions as |group|}}
       <tr>
         <td scope='row'>{{group.model}}</td>
         {{#each group.permissions as |permission|}}
           <td>
-            {{permissions/permissions-table-item
-              permission
-              modelPermissions
-              editable
-              inheritedPermissions
-            }}
+            <Permissions::PermissionsTableItem
+              @permission={{permission}}
+              @modelPermissions={{@modelPermissions}}
+              @editable={{@editable}}
+              @inheritedPermissions={{@inheritedPermissions}}
+            />
           </td>
         {{/each}}
         {{#unless (eq group.permissions.length 4)}}

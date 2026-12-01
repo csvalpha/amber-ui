@@ -1,19 +1,10 @@
-import Component from '@ember/component';
-import { computed } from '@ember/object';
+import Component from '@glimmer/component';
 
-const ResponsesTableTotalsComponent = Component.extend({
-  tagName: 'tr',
-  form: null,
-  amountOfVegetarians: computed('form.responses', function () {
-    return this.form
+export default class ResponsesTableTotalsComponent extends Component {
+  get amountOfVegetarians() {
+    return this.args.form
       .get('responses')
       .filterBy('user.vegetarian', true)
       .filterBy('completed', true).length;
-  }),
-});
-
-ResponsesTableTotalsComponent.reopenClass({
-  positionalParams: ['form'],
-});
-
-export default ResponsesTableTotalsComponent;
+  }
+}
