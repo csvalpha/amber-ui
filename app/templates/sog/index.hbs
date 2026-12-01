@@ -46,22 +46,6 @@
   </div>
 {{/if}}
 
-{{#if (can 'show books')}}
-  <div class='card'>
-    <div class='card-body'>
-      <h2 class='card-title'>Leen een boek</h2>
-      <p class='card-text'>
-        Geen zin in je studie maar wil je toch wat nuttigs doen? Leen een boek uit de bibliotheek in de bestuurskamer! 
-      </p>
-    </div>
-    <div class='card-footer text-end'>
-      <LinkTo @route='books.index' class='btn btn-primary'>
-        Bekijk alle boeken!
-      </LinkTo>
-    </div>
-  </div>
-{{/if}}
-
 {{#if (can 'show forum/categories')}}
   <div class='card'>
     <div class='card-body'>
