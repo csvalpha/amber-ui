@@ -19,7 +19,7 @@
           <button
             type='button'
             class='btn btn-primary float-end'
-            {{action 'disableOTP'}}
+            {{on 'click' this.disableOTP}}
           >
             Deactiveren
           </button>
@@ -28,7 +28,7 @@
     </div>
   </div>
 {{else}}
-  {{#if otpKey}}
+  {{#if this.otpKey}}
     <p>
       Scan de QR-code hieronder met een authenticatorapp. Er zijn
       authenticatorapps beschikbaar voor alle mobiele platforms. Hier volgen
@@ -78,7 +78,7 @@
       </div>
     {{/if}}
 
-    <form class='form' {{action 'confirmOTP' on='submit'}}>
+    <form class='form' {{on 'submit' (prevent-default this.confirmOTP)}}>
       <div>
         <QrCode @text={{this.otpKey}} @size={{240}} />
       </div>
@@ -118,7 +118,7 @@
       </div>
     {{/if}}
 
-    <button type='button' class='btn btn-primary' {{action 'generateOTP'}}>
+    <button type='button' class='btn btn-primary' {{on 'click' this.generateOTP}}>
       Instellen
     </button>
   {{/if}}

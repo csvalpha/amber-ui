@@ -2,10 +2,10 @@
   {{label}}{{if required ' *'}}
 </label>
 <div class='{{inputWrapperClass}}'>
-  {{#let (file-queue name="fileUpload" onFileAdded=(action 'fileLoaded')) as |queue|}}
-    <label for="upload-file" class="form-label {{if not (get model property) "border rounded p-2 w-100"}}">
+  {{#let (file-queue name="fileUpload" onFileAdded=this.fileLoaded) as |queue|}}
+    <label for="upload-file" class="form-label {{unless (get model property) "border rounded p-2 w-100"}}">
       {{#if (get model property)}}
-        <img id={{inputIdentifier}} src={{mut (get model property)}} alt={{label}} role="button" tabindex="0"
+        <img id={{inputIdentifier}} src={{get model property}} alt={{label}} role="button" tabindex="0"
         aria-controls="upload-file" />
         <br />
       {{else}}
@@ -16,11 +16,11 @@
     </label>
     <input type="file" id="upload-file" class="" hidden accept={{validMimetypes}} {{queue.selectFile}}>
   {{/let}}
-  {{#if fileToBig}}
+  {{#if this.fileTooBig}}
     <br />
     <div class='alert alert-danger'>
       Dit bestand is te groot om te uploaden, gebruik een bestand kleiner dan
-      {{maxFileSize}}MB
+      {{this.maxFilesize}}MB
     </div>
   {{/if}}
   {{#if extensionNotPermitted}}

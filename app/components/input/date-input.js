@@ -1,5 +1,5 @@
 import TimeInputComponent from './time-input';
-import { computed } from '@ember/object';
+import { action, computed } from '@ember/object';
 import moment from 'moment';
 import { oneWay } from '@ember/object/computed';
 import { inject as service } from '@ember/service';
@@ -26,9 +26,7 @@ export default TimeInputComponent.extend({
     };
   }),
 
-  actions: {
-    onPikadaySelection(selectedDate) {
-      this.updateDateValue(moment(selectedDate));
-    },
-  },
+  onPikadaySelection: action(function (selectedDate) {
+    this.updateDateValue(moment(selectedDate));
+  }),
 });
