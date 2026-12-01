@@ -3607,19 +3607,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/macros@npm:^1.0.0":
-  version: 1.5.0
-  resolution: "@embroider/macros@npm:1.5.0"
+"@embroider/macros@npm:^1.20.2":
+  version: 1.21.4
+  resolution: "@embroider/macros@npm:1.21.4"
   dependencies:
-    "@embroider/shared-internals": 1.5.0
+    "@embroider/shared-internals": 3.2.1
     assert-never: ^1.2.1
-    babel-import-util: ^1.1.0
-    ember-cli-babel: ^7.26.6
+    babel-import-util: ^3.0.1
+    ember-cli-babel: ^7.26.6 || ^8.3.1
     find-up: ^5.0.0
     lodash: ^4.17.21
     resolve: ^1.20.0
     semver: ^7.3.2
-  checksum: 5e0d5f8c89b0b31199b938848bb7afc5bcd8d3501cc8bfd3ad4a531d74c4e50e8648303e8adaf690c0f0f69a61025925ce55640d93aa3d1723c820efd9cecabc
+  peerDependencies:
+    "@glint/template": ^1.0.0
+  peerDependenciesMeta:
+    "@glint/template":
+      optional: true
+  checksum: 2bf9dbb04aac280e674bea12c137563acd95d66803aed58dddd6888866716ad38505f5d74ca57f35023b54bd3dd26aee18aeb83b1959a059952775687d63c798
   languageName: node
   linkType: hard
 
@@ -3633,7 +3638,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/shared-internals@npm:1.5.0, @embroider/shared-internals@npm:^1.0.0":
+"@embroider/shared-internals@npm:3.2.1":
+  version: 3.2.1
+  resolution: "@embroider/shared-internals@npm:3.2.1"
+  dependencies:
+    babel-import-util: ^3.0.1
+    debug: ^4.3.2
+    ember-rfc176-data: ^0.3.17
+    fs-extra: ^9.1.0
+    is-subdir: ^1.2.0
+    js-string-escape: ^1.0.1
+    lodash: ^4.17.21
+    minimatch: ^3.0.4
+    pkg-entry-points: ^1.1.1
+    resolve-package-path: ^4.0.1
+    resolve.exports: ^2.0.2
+    semver: ^7.3.5
+    typescript-memoize: ^1.0.1
+  checksum: e8e5c52dfa22297d80c1a2d48a4f3649090952dcf844a3be04bbbdfbdf8bb35948ec82b6e2bd0d8b04f9fbdb9981f78d624bae3e091da48b37fd1a6d79297211
+  languageName: node
+  linkType: hard
+
+"@embroider/shared-internals@npm:^1.0.0":
   version: 1.5.0
   resolution: "@embroider/shared-internals@npm:1.5.0"
   dependencies:
@@ -6432,7 +6458,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"babel-import-util@npm:^3.0.0":
+"babel-import-util@npm:^3.0.0, babel-import-util@npm:^3.0.1":
   version: 3.0.1
   resolution: "babel-import-util@npm:3.0.1"
   checksum: 42c2480edb1dd469fafb743df0b7277f39d48ec125cc8f9a73eea7723431ee7c9c862c0983a1a4c8241034803fe44a3725cbe0653b2a45fa40621b318c9c4a14
@@ -10159,7 +10185,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"debug@npm:^4.3.3, debug@npm:^4.4.3":
+"debug@npm:^4.3.2, debug@npm:^4.3.3, debug@npm:^4.4.3":
   version: 4.4.3
   resolution: "debug@npm:4.4.3"
   dependencies:
@@ -10964,7 +10990,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-babel@npm:^8.0.0":
+"ember-cli-babel@npm:^7.26.6 || ^8.3.1, ember-cli-babel@npm:^8.0.0":
   version: 8.3.2
   resolution: "ember-cli-babel@npm:8.3.2"
   dependencies:
@@ -20132,7 +20158,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pkg-entry-points@npm:^1.1.0":
+"pkg-entry-points@npm:^1.1.0, pkg-entry-points@npm:^1.1.1":
   version: 1.1.2
   resolution: "pkg-entry-points@npm:1.1.2"
   checksum: 054a65fc0edc765a7b56fa72c64fec7bcc35f6b5d6466724f00d49f96d8c7ae584589092ede079e4dd88a5e4f629ab46c65661fbf09a855f7200dce7b2eccf42
