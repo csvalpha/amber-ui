@@ -57,7 +57,7 @@
           </LinkTo>
         {{/if}}
 
-        {{#if (can 'edit forum/post' post)}}
+        {{#if (can 'edit forum/post' @post)}}
           <LinkTo
             @route='forum.categories.category.threads.thread.posts.post.edit'
             @model={{@post.id}}

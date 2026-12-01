@@ -7,18 +7,27 @@ export default class ToolsUpcomingActivitiesComponent extends Component {
 
   amountOfActivities = 5;
 
-  activities = this.store.query('activity', this.queryParams);
+  // Remembers the query per current user, so it runs again once the user is
+  // loaded (the page size depends on it) but not on every render
+  queryCache = { user: undefined, query: null };
 
-  get queryParams() {
-    const params = {
-      filter: { upcoming: true },
-      sort: 'start_time',
-    };
+  get activities() {
+    const { currentUser } = this.session;
+    const { queryCache } = this;
+    if (!queryCache.query || queryCache.user !== currentUser) {
+      const params = {
+        filter: { upcoming: true },
+        sort: 'start_time',
+      };
 
-    if (this.session.currentUser) {
-      params.page = { size: this.amountOfActivities };
+      if (currentUser) {
+        params.page = { size: this.amountOfActivities };
+      }
+
+      queryCache.user = currentUser;
+      queryCache.query = this.store.query('activity', params);
     }
 
-    return params;
+    return queryCache.query;
   }
 }
