@@ -12,15 +12,18 @@ export default class FormResponsesTableCardComponent extends Component {
   @action
   async copyUsernames() {
     const { form } = this.args;
-    let usernames = form
-      .get('responses')
-      .map((response) => response.get('user.username'));
+    const responses = await form.responses;
+    let usernames = responses.map((response) => response.get('user.username'));
     if (!form.currentUserResponseCompleted) {
       usernames = usernames.filter(
         (name) => name !== this.session.currentUser.username
       );
     }
-    await navigator.clipboard.writeText(usernames.join('\n'));
-    this.flashNotice.sendSuccess('Gebruikersnamen gekopieerd');
+    try {
+      await navigator.clipboard.writeText(usernames.join('\n'));
+      this.flashNotice.sendSuccess('Gebruikersnamen gekopieerd!');
+    } catch {
+      this.flashNotice.sendError('Kopiëren van gebruikersnamen mislukt.');
+    }
   }
 }

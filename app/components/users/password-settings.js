@@ -50,7 +50,7 @@ export default class UsersPasswordSettingsComponent extends Component {
       this.password = '';
       this.passwordConfirmation = '';
       this.flashNotice.sendSuccess('Wachtwoord succesvol aangepast!');
-      this.router.transitionTo('users.user.settings', userId);
+      this.router.transitionTo('users.user.edit.security', userId);
     } else if (isInvalidResponse(response)) {
       const json = await response.json();
       this.passwordErrorMessage = json.errors
