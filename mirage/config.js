@@ -1,4 +1,19 @@
-export default function () {
+import {
+  discoverEmberDataModels,
+  applyEmberDataSerializers,
+} from 'ember-cli-mirage';
+import { createServer } from 'miragejs';
+
+export default function (config) {
+  return createServer({
+    ...config,
+    models: { ...discoverEmberDataModels(config.store), ...config.models },
+    serializers: applyEmberDataSerializers(config.serializers),
+    routes,
+  });
+}
+
+function routes() {
   this.passthrough('/write-coverage');
 
   this.namespace = '/api/v1';
