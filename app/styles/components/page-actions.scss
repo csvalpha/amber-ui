@@ -31,8 +31,6 @@
 .sort-list-dropdown {
   margin: 0;
   padding: 0;
-  padding-right: 0;
-  padding-left: 0;
 
   &:hover {
     background-color: $white;
@@ -100,7 +98,7 @@
   width: 100vw;
 
 
-  .input-group{
+  .input-group {
     width: calc(100vw - 15px);
   }
 }
@@ -168,6 +166,5 @@
   margin-left: 10px;
   background-color: $transparent;
   padding: 0;
-  padding-bottom: 0;
   height: $navbar-height;
 }

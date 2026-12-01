@@ -9,7 +9,7 @@ $brand-danger: #ba211c; //red
 $brand-hidden: #6c0894; //purple
 $facebook-blue: #3b5998;
 $youtube-red: #c00;
-$brand-cream: #FFFBE9;
+$brand-cream: #fffbe9;
 
 // grayscales (white to black)
 $white: #fff;
@@ -64,7 +64,7 @@ $table-striped-bg-factor: 0.03;
 $ember-power-select-border-color: #ced4da; // same as $gray-400
 $ember-power-select-trigger-icon-color: #ced4da;
 $ember-power-select-focus-border-color: mix($white, $component-active-bg, 50%); /* stylelint-disable-line function-no-unknown */
-$ember-power-select-focus-box-shadow: 0 0 0 .2rem rgb(255 210 24 / 25%);
+$ember-power-select-focus-box-shadow: 0 0 0 0.2rem rgb(255 210 24 / 25%);
 
 // pixel value used to responsively scale all typography, applied to the `<html>` element.
 $font-size-root: 15px;

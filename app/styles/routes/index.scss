@@ -7,7 +7,6 @@
   margin-bottom: -15px;
   padding-bottom: 15px;
   width: inherit;
-  overflow-x: scroll;
-  overflow-y: hidden;
+  overflow: scroll hidden;
   -webkit-overflow-scrolling: touch;
 }
