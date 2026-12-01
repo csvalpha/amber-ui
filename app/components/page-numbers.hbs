@@ -1,10 +1,10 @@
-<nav aria-label='Page navigation'>
+<nav aria-label='Page navigation' ...attributes>
   <ul class='pagination'>
     <li class='page-item'>
       <LinkTo
-        @query={{hash page=previousPage}}
-        @disabled={{not canStepBackward}}
-        @replace={{replace}}
+        @query={{hash page=this.previousPage}}
+        @disabled={{not this.canStepBackward}}
+        @replace={{@replace}}
       >
         <span class='page-link previous' href='#' aria-label='Vorige'>
           <FaIcon @icon='chevron-left' />
@@ -13,7 +13,7 @@
       </LinkTo>
     </li>
 
-    {{#each pageItems as |item|}}
+    {{#each this.pageItems as |item|}}
       {{#if item.dots}}
         <li class='page-item disabled'><a class='page-link'>...</a></li>
       {{/if}}
@@ -24,7 +24,7 @@
           </a>
         </li>
       {{else}}
-        <LinkTo @query={{hash page=item.page}} @replace={{replace}}>
+        <LinkTo @query={{hash page=item.page}} @replace={{@replace}}>
           <li class='page-item'>
             <span class='page-link' href='#'>{{item.page}}</span>
           </li>
@@ -34,9 +34,9 @@
 
     <li class='page-item'>
       <LinkTo
-        @query={{hash page=nextPage}}
-        @disabled={{not canStepForward}}
-        @replace={{replace}}
+        @query={{hash page=this.nextPage}}
+        @disabled={{not this.canStepForward}}
+        @replace={{@replace}}
       >
         <span class='page-link next' href='#' aria-label='Volgende'>
           <FaIcon @icon='chevron-right' />

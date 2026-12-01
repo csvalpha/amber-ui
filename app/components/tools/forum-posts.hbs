@@ -1,4 +1,4 @@
-<div class='card tool'>
+<div class='card tool' ...attributes>
   <div class='card-header'>
     <LinkTo @route='forum'>
       <h5 class='card-text'>Forum</h5>
@@ -6,7 +6,7 @@
   </div>
 
   <ul class='list-group list-group-flush'>
-    {{#each threads as |thread|}}
+    {{#each this.threads as |thread|}}
       <LinkTo
         @route='forum.categories.category.threads.thread'
         @models={{array thread.category.id thread.id}}

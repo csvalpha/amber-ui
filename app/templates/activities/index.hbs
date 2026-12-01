@@ -42,7 +42,7 @@
       <div class='row rtable-row'>
         <span class='col-12 col-md-8 rtable-item'>
           {{#if activity.form}}
-            {{form/status-icon activity.form}}
+            <Form::StatusIcon @form={{activity.form}} />
           {{/if}}
           {{activity.title}}
         </span>

@@ -10,7 +10,7 @@
       </tr>
     </thead>
     <tbody>
-      {{form/responses-table-row @model.form this.model}}
+      <Form::ResponsesTableRow @form={{@model.form}} @response={{@model}} />
     </tbody>
   </table>
 </div>

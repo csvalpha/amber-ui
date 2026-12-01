@@ -240,10 +240,11 @@
         <div class='mb-3'>
           <label class="form-label">Moeilijkheidsgraad</label>
           <Input::SelectInput
-            @class='form-control'
+            class='form-control'
             @options={{this.difficultyOptions}}
             @placeholder='Moeilijkheidsgraad'
             @value={{this.difficulty}}
+            @onChange={{fn (mut this.difficulty)}}
           />
         </div>
 

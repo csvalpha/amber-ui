@@ -60,7 +60,7 @@
     {{else if @model.hasReceipt}}
       <p class='text-muted'>Er is al een bon geüpload. Kies een nieuw bestand om het te vervangen.</p>
     {{/if}}
-    {{form-control-feedback @model.errors.receipt}}
+    <FormControlFeedback @errors={{@model.errors.receipt}} />
   {{/if}}
 
   <ModelForm::FormActions @model={{@model}} @errorMessage={{@errorMessage}}>

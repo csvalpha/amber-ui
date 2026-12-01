@@ -1,6 +1,6 @@
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
-import Component from '@ember/component';
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 
 let videos = [
   {
@@ -30,8 +30,7 @@ let videos = [
 ];
 
 export default class YoutubeVideos extends Component {
-  @service store;
-  mainVideo = videos[0];
+  @tracked mainVideo = videos[0];
 
   get sideVideos() {
     return videos.filter((video) => video.videoId !== this.mainVideo.videoId);
@@ -39,6 +38,6 @@ export default class YoutubeVideos extends Component {
 
   @action
   changeVideo(video) {
-    this.set('mainVideo', video);
+    this.mainVideo = video;
   }
 }

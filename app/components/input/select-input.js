@@ -1,13 +1,9 @@
-import Component from '@ember/component';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
 
-export default Component.extend({
-  tagName: 'select',
-  attributeBindings: ['required', 'disabled'],
-  required: null,
-  options: null,
-  value: null,
-  placeholder: null,
-  change() {
-    this.set('value', this.element.value);
-  },
-});
+export default class InputSelectInputComponent extends Component {
+  @action
+  change(event) {
+    this.args.onChange?.(event.target.value);
+  }
+}

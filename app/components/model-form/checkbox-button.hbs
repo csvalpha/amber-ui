@@ -1,0 +1,10 @@
+<input
+  type='checkbox'
+  name={{@name}}
+  value={{@value}}
+  checked={{this.checked}}
+  required={{@required}}
+  disabled={{@disabled}}
+  {{on 'change' this.change}}
+  ...attributes
+/>

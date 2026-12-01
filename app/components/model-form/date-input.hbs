@@ -1,19 +1,22 @@
-<label
-  class='col-form-label form-label {{labelClass}}'
-  for={{inputIdentifier}}
->
-  {{label}}{{if required ' *'}}
-</label>
-<div class='{{inputWrapperClass}}'>
-  <Input::DateInput
-    @inputId={{inputIdentifier}}
-    @dateValue={{mut (get model property)}}
-    @inputClass={{concat 'form-control ' inputValidityClass}}
-    @placeholder={{placeholder}}
-    @required={{required}}
-    @disabled={{disabled}}
-    @yearRange={{yearRange}}
-  />
+<div class='mb-3 {{if this.usesGrid "row"}}' ...attributes>
+  <label
+    class='col-form-label form-label {{this.labelClass}}'
+    for={{this.inputIdentifier}}
+  >
+    {{@label}}{{if @required ' *'}}
+  </label>
+  <div class='{{this.inputWrapperClass}}'>
+    <Input::DateInput
+      @inputId={{this.inputIdentifier}}
+      @dateValue={{this.value}}
+      @onChange={{this.setValue}}
+      @inputClass={{concat 'form-control ' this.inputValidityClass}}
+      @placeholder={{this.placeholder}}
+      @required={{@required}}
+      @disabled={{@disabled}}
+      @yearRange={{@yearRange}}
+    />
 
-  {{form-control-feedback (get @model.errors property)}}
+    <FormControlFeedback @errors={{get @model.errors @property}} />
+  </div>
 </div>
