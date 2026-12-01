@@ -1,7 +1,7 @@
 # AI Dev Guide - AMBER UI
 
 ## Env
-Ember 3.28 (Octane), ember-cli 4.11, ember-data 3.27, Node 18.14.2 (`.nvmrc`), Yarn 3.5.1
+Ember 3.28 (Octane), ember-cli 4.12, ember-data 3.27, Node 24 (`.nvmrc`, `node:24` image in `Dockerfile`), Yarn 3.5.1
 Container: `development-environment-alpha-1` (same as AMBER API and SOFIA)
 Path in container: `~/amber-ui`
 Shell: Must use `/bin/bash -l` for PATH
