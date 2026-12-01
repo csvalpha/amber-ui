@@ -10,7 +10,7 @@ export default function (assert, route, modelType) {
 
   run(() => {
     // Set the current model.
-    route.set('controller', EmberObject.extend({ model }).create());
+    route.set('controller', EmberObject.create({ model }));
 
     // Deactivate the route.
     route.deactivate();

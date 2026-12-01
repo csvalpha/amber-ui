@@ -9,7 +9,7 @@
         }}'
     >
       {{#if @activity.coverPhotoUrl}}
-        <img class='card-img-top' src={{@activity.coverPhotoUrl}} />
+        <img alt='' role='presentation' class='card-img-top' src={{@activity.coverPhotoUrl}} />
       {{/if}}
 
       <div class='card-title-bar gradient-overlay'>
@@ -18,18 +18,16 @@
             {{#if @activity.group}}
               <img
                 src='{{@activity.group.avatarThumbUrlOrDefault}}'
-                class='profile-picture-medium profile-picture-margin'
+                class='profile-picture-medium profile-picture-margin d-inline'
                 alt='{{@activity.group.fullName}}'
                 height='60px'
-                style='display: inline;'
               />
             {{else}}
               <img
                 src='{{@activity.author.avatarThumbUrlOrDefault}}'
-                class='profile-picture-medium profile-picture-margin'
+                class='profile-picture-medium profile-picture-margin d-inline'
                 alt='{{@activity.author.fullName}}'
                 height='60px'
-                style='display: inline;'
               />
             {{/if}}
           </div>
@@ -85,7 +83,7 @@
           <span data-test-activity-location>
             <a
               href='https://maps.google.com/?q={{@activity.location}}'
-              target='_blank'
+              target='_blank' rel='noopener noreferrer'
             >
               {{@activity.location}}
             </a>
@@ -121,7 +119,7 @@
           <span>
             <a
               href='https://maps.google.com/?q={{@activity.location}}'
-              target='_blank'
+              target='_blank' rel='noopener noreferrer'
             >
               {{@activity.location}}
             </a>

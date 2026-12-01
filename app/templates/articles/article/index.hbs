@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <Cards::ArticleCard @article={{@model}} @showExcerpt={{false}} @showGroup={{true}} @useMaxHeight={{false}}/>
@@ -43,7 +43,7 @@
           />
           <button
             class='btn btn-default'
-            {{on 'click' submitArticleComment}}
+            {{on 'click' this.submitArticleComment}}
             type='button'
           >
             {{t 'tag.button.react'}}

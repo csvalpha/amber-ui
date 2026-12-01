@@ -26,14 +26,14 @@
 
     <hr />
 
-    <form {{on 'submit' (prevent-default uploadFile)}}>
+    <form {{on 'submit' (prevent-default this.uploadFile)}}>
       <ModelForm::FileInput
-        @model={{model}}
+        @model={{this.model}}
         @property='importFile'
         @label='Bestand *'
         @loadedCallback={{this.fileLoaded}}
-        @validExtensions={{validExtensions}}
-        @validMimetypes={{validMimetypes}}
+        @validExtensions={{this.validExtensions}}
+        @validMimetypes={{this.validMimetypes}}
       />
       <div class='row mb-3'>
         <label class='col-sm-2 col-form-label form-label' for='group'>
@@ -41,9 +41,9 @@
         </label>
         <div class='col-sm-10'>
           <PowerSelect
-            @selected={{addToGroup}}
-            @options={{groups}}
-            @onChange={{fn (mut addToGroup)}}
+            @selected={{this.addToGroup}}
+            @options={{this.groups}}
+            @onChange={{fn (mut this.addToGroup)}}
             @searchEnabled={{true}}
             @searchField='name'
             @allowClear={{true}}
@@ -53,13 +53,13 @@
           </PowerSelect>
         </div>
       </div>
-      {{#unless newUsers}}
+      {{#unless this.newUsers}}
         <div class='form-actions mb-3 row justify-content-end'>
           <div class='col-sm-10'>
             <button
               type='submit'
               class='btn btn-secondary'
-              disabled={{if importFile false true}}
+              disabled={{if this.importFile false true}}
             >
               Bestand uploaden
             </button>
@@ -68,18 +68,18 @@
       {{/unless}}
     </form>
 
-    {{#if importErrors}}
+    {{#if this.importErrors}}
       <div class='alert alert-danger'>
         Er zijn (ook) nog fouten gevonden in het geüploade bestand, deze moeten
         opgelost worden voordat je het importeren kan voltooien!
 
         <ul>
-          {{#each importErrors as |error|}}<li>{{error}}</li>{{/each}}
+          {{#each this.importErrors as |error|}}<li>{{error}}</li>{{/each}}
         </ul>
       </div>
     {{/if}}
 
-    {{#if newUsers}}
+    {{#if this.newUsers}}
       <hr />
 
       <div class='row p-3'>
@@ -88,12 +88,12 @@
           <div class="table-responsive">
             <table class='table table-striped table-sm'>
               <thead>
-                {{#each properties as |property|}}
+                {{#each this.properties as |property|}}
                   <th scope='col'>{{property}}</th>
                 {{/each}}
               </thead>
               <tbody>
-                {{#each newUsers as |user|}}
+                {{#each this.newUsers as |user|}}
                   <tr>
                     {{#each-in user as |key value|}}<td class="text-nowrap">{{value}}</td>{{/each-in}}
                   </tr>
@@ -116,9 +116,9 @@
         <button
           type='button'
           class='btn btn-secondary btn-inline ms-3'
-          {{on 'click' confirmUpload}}
+          {{on 'click' this.confirmUpload}}
           name='confirmUpload'
-          disabled={{if importErrors true false}}
+          disabled={{if this.importErrors true false}}
         >
           Importeren bevestigen
         </button>

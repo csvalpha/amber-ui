@@ -1,4 +1,4 @@
-{{#if showAlert}}
+{{#if this.showAlert}}
   <div class='col-12 alert alert-info'>
     <button
       type='button'
@@ -23,14 +23,14 @@
     <br />
     <br />
 
-    {{#if isFirefox}}
+    {{#if this.isFirefox}}
       <a
         href='https://addons.mozilla.org/nl/firefox/addon/csvalpha-sponsor-extensie/'
       >
         <b>Klik hier om de Firefox extensie te installeren.</b>
       </a>
     {{/if}}
-    {{#if isChrome}}
+    {{#if this.isChrome}}
       <a
         href='https://chrome.google.com/webstore/detail/csv-alpha-sponsor-extensi/anlcblpmlnecbomgkbmfngcpbaciipml?hl=nl'
       >

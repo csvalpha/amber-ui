@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md mt-1'
       @filter={{this.search}}
@@ -14,7 +14,7 @@
       <div class='form-check'>
         <Input
           @type='checkbox'
-          @checked={{showAdministrative}}
+          @checked={{this.showAdministrative}}
           class='form-check-input'
           id="show-administrative-groups-check"
         />
@@ -25,7 +25,7 @@
       <div class='form-check'>
         <Input
           @type='checkbox'
-          @checked={{showInactive}}
+          @checked={{this.showInactive}}
           class='form-check-input'
           id="show-inactive-groups-check"
         />
@@ -41,10 +41,10 @@
   <div class='row'>
     <BsDropdown class='col d-block d-md-none' as |dd|>
       <dd.toggle class='btn btn-default col'>
-        {{capitalize selectedGroupKind}}
+        {{capitalize this.selectedGroupKind}}
       </dd.toggle>
-      <dd.menu as |ddm|>
-        {{#each groupKinds as |item index|}}
+      <dd.menu>
+        {{#each this.groupKinds as |item|}}
           <LinkTo
             @route='groups'
             @query={{hash kind=item}}
@@ -67,12 +67,12 @@
         aria-orientation='vertical'
       >
         <h5 class='ms-3 mb-3'>Groepen</h5>
-        {{#each groupKinds2 as |item index|}}
+        {{#each this.groupKinds2 as |item|}}
           <LinkTo
             @route='groups'
             @query={{hash kind=item}}
             class={{if
-              (eq item selectedGroupKind)
+              (eq item this.selectedGroupKind)
               'nav-link active'
               'nav-link'
             }}
@@ -80,7 +80,7 @@
             data-bs-toggle='pill'
             role='tab'
             aria-controls={{concat 'v-pills-' item}}
-            aria-selected='{{eq item selectedGroupKind}}'
+            aria-selected='{{eq item this.selectedGroupKind}}'
           >
             {{capitalize item}}
           </LinkTo>
@@ -91,12 +91,12 @@
       <div class='tab-content' id='v-pills-tabContent'>
         <div
           class='tab-pane fade show active p-3'
-          id='v-pills-{{selectedGroupKind}}'
+          id='v-pills-{{this.selectedGroupKind}}'
           role='tabpanel'
-          aria-labelledby='v-pills-{{selectedGroupKind}}-tab'
+          aria-labelledby='v-pills-{{this.selectedGroupKind}}-tab'
         >
           <div class='row'>
-            {{#each model as |group|}}
+            {{#each this.model as |group|}}
               <LinkTo
                 @route='groups.group'
                 @model={{group.id}}

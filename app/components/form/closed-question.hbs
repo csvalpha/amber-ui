@@ -1,6 +1,6 @@
 <span class='fw-bold mb-3'>Gesloten vraag</span>
 
-{{#unless question.form.hasResponses}}
+{{#unless this.question.form.hasResponses}}
   <div class='float-md-end mb-3'>
     <FaIcon @icon='xmark' {{on 'click' this.deleteQuestion}} />
   </div>
