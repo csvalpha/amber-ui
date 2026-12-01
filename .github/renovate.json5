@@ -11,6 +11,7 @@
     "broccoli-asset-rev",
     "ember-auto-import",
     "ember-cli-babel",
+    "ember-cli-clean-css",
     "ember-cli-dependency-checker",
     "ember-cli-htmlbars",
     "ember-cli-inject-live-reload",
