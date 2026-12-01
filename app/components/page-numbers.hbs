@@ -15,13 +15,13 @@
 
     {{#each this.pageItems as |item|}}
       {{#if item.dots}}
-        <li class='page-item disabled'><a class='page-link'>...</a></li>
+        <li class='page-item disabled'><span class='page-link'>...</span></li>
       {{/if}}
       {{#if item.current}}
         <li class='page-item active'>
-          <a class='page-link'>
+          <span class='page-link'>
             {{item.page}}<span class='visually-hidden'>(current)</span>
-          </a>
+          </span>
         </li>
       {{else}}
         <LinkTo @query={{hash page=item.page}} @replace={{@replace}}>

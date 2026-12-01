@@ -24,7 +24,7 @@
 {{#if this.modalIsOpen}}
   <EmberWormhole @to='ember-wormhole-destination'>
     <div class='public-index-activity-modal modal d-block'>
-      <div class='activity-modal-backdrop' {{on 'click' this.closeModal}}></div>
+      <div role='button' class='activity-modal-backdrop' {{on 'click' this.closeModal}}></div>
       <div class='activity-modal-content-wrapper modal-dialog' role='document'>
         <div class='modal-content'>
           <div class='modal-body'>

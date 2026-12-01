@@ -1,10 +1,10 @@
 <div class='d-flex justify-content-center align-items-center'>
   {{#if this.showTags}}
     <PhotoTags::PhotoTags @model={{@model}}>
-      <img src={{@model.imageUrl}} class='photo-large' />
+      <img alt='' role='presentation' src={{@model.imageUrl}} class='photo-large' />
     </PhotoTags::PhotoTags>
   {{else}}
-    <img src={{@model.imageUrl}} class='photo-large' />
+    <img alt='' role='presentation' src={{@model.imageUrl}} class='photo-large' />
   {{/if}}
 </div>
 
@@ -19,7 +19,7 @@
       {{#if @model.hasExif}}
         <button
           class='ms-1 btn btn-sm btn-outline-info'
-          {{on 'click' toggleShowExif}}
+          {{on 'click' this.toggleShowExif}}
           type='button'
         >
           Toon Exif data
@@ -31,41 +31,43 @@
       {{/if}}
     </p>
 
-    {{#if showExif}}
+    {{#if this.showExif}}
       <div class='card card-body'>
         <table class='table table-sm table-responsive text-nowrap'>
-          <tr>
-            <th>Make</th>
-            <th>Model</th>
-            <th>Original Datetime</th>
-            <th>Exposure</th>
-            <th>Aperture</th>
-            <th>ISO</th>
-            <th>Copyright</th>
-            <th>Lens</th>
-            <th>Zoom</th>
-          </tr>
-          <tr>
-            <td>{{@model.exifMake}}</td>
-            <td>{{@model.exifModel}}</td>
-            <td>
-              {{moment-format @model.exifDateTimeOriginal 'DD-MM-YYYY HH:mm'}}
-            </td>
-            <td>{{@model.exifExposureTime}}</td>
-            <td>
-              {{#if @model.exifApertureValue}}
-                f/{{@model.exifApertureValue}}
-              {{/if}}
-            </td>
-            <td>{{@model.exifIsoSpeedRatings}}</td>
-            <td>{{@model.exifCopyright}}</td>
-            <td>{{@model.exifLensModel}}</td>
-            <td>
-              {{#if @model.exifFocalLength}}
-                {{@model.exifApertureValue}}
-              {{/if}}
-            </td>
-          </tr>
+          <tbody>
+            <tr>
+              <th>Make</th>
+              <th>Model</th>
+              <th>Original Datetime</th>
+              <th>Exposure</th>
+              <th>Aperture</th>
+              <th>ISO</th>
+              <th>Copyright</th>
+              <th>Lens</th>
+              <th>Zoom</th>
+            </tr>
+            <tr>
+              <td>{{@model.exifMake}}</td>
+              <td>{{@model.exifModel}}</td>
+              <td>
+                {{moment-format @model.exifDateTimeOriginal 'DD-MM-YYYY HH:mm'}}
+              </td>
+              <td>{{@model.exifExposureTime}}</td>
+              <td>
+                {{#if @model.exifApertureValue}}
+                  f/{{@model.exifApertureValue}}
+                {{/if}}
+              </td>
+              <td>{{@model.exifIsoSpeedRatings}}</td>
+              <td>{{@model.exifCopyright}}</td>
+              <td>{{@model.exifLensModel}}</td>
+              <td>
+                {{#if @model.exifFocalLength}}
+                  {{@model.exifApertureValue}}
+                {{/if}}
+              </td>
+            </tr>
+          </tbody>
         </table>
       </div>
     {{/if}}

@@ -1,13 +1,13 @@
 <div
   class='alert flash-notice
-    {{flashNotice.status}}
-    {{if flashNotice.visibility "visible" "hidden"}}'
+    {{this.flashNotice.status}}
+    {{if this.flashNotice.visibility "visible" "hidden"}}'
 >
   <div class='container-fluid'>
     <div class='row justify-content-between align-items-center'>
-      <h5 class='flash-notice-content col-xs'> {{flashNotice.content}} </h5>
-      {{#if flashNotice.isPermanent}}
-        <FaIcon @icon='xmark' {{on 'click' flashNotice.dismiss}} />
+      <h5 class='flash-notice-content col-xs'> {{this.flashNotice.content}} </h5>
+      {{#if this.flashNotice.isPermanent}}
+        <FaIcon @icon='xmark' {{on 'click' this.flashNotice.dismiss}} />
       {{/if}}
     </div>
   </div>

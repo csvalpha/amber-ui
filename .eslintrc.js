@@ -28,19 +28,6 @@ module.exports = {
     ],
   },
   overrides: [
-    {
-      // TODO: classic components are being converted to Glimmer in #530.
-      // Drop this override once that has landed.
-      files: ['app/components/**/*.js'],
-      rules: {
-        'ember/no-classic-components': 'warn',
-        'ember/require-tagless-components': 'warn',
-        'ember/no-classic-classes': 'warn',
-        'ember/classic-decorator-no-classic-methods': 'warn',
-        'ember/avoid-leaking-state-in-ember-objects': 'warn',
-        'ember/use-brace-expansion': 'warn',
-      },
-    },
     // node files
     {
       files: [
