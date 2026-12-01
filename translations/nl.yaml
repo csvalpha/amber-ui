@@ -355,7 +355,6 @@ mixin:
     groups: Groepen
     users: Gebruikers
     staticPages: Informatie
-    books: Boeken
     sog: SOG
     board: Algemeen bestuur
     identity: Identiteit

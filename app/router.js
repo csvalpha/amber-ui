@@ -65,15 +65,6 @@ Router.map(function () {
     });
   });
 
-  this.route('books', function () {
-    this.route('new');
-
-    this.route('book', { path: ':id' }, function () {
-      this.route('edit');
-      this.route('destroy');
-    });
-  });
-
   this.route('declarations', function () {
     this.route('new');
 

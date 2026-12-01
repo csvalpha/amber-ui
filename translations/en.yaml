@@ -342,7 +342,6 @@ mixin:
     groups: Groups
     users: Users
     staticPages: Information
-    books: Books
     sog: SOG
     board: General Board
     identity: Identity
