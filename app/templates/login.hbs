@@ -5,7 +5,7 @@
         <div class='card-header'>
           <h5 class='card-title ps-2'>
             {{if
-              twoFactorRequired
+              this.twoFactorRequired
               (t 'template.login.authcode')
               (t 'tag.button.signin')
             }}
@@ -13,17 +13,17 @@
         </div>
         <form {{on 'submit' (prevent-default this.authenticate)}} method='post'>
           <div class='card-body p-4'>
-            {{#if errorMessage}}
+            {{#if this.errorMessage}}
               <div class='alert alert-danger' role='alert' data-test-error>
                 {{this.errorMessage}}
               </div>
             {{/if}}
 
-            {{#if twoFactorRequired}}
+            {{#if this.twoFactorRequired}}
               <div class='mb-3'>
                 <Input
                   @type='text'
-                  @value={{verificationCode}}
+                  @value={{this.verificationCode}}
                   placeholder={{t 'template.login.authcode'}}
                   inputmode='numeric'
                   pattern='[0-9]*'
@@ -38,7 +38,7 @@
               <div class='mb-3'>
                 <Input
                   @type='text'
-                  @value={{username}}
+                  @value={{this.username}}
                   placeholder={{t 'template.login.username'}}
                   autocorrect='off'
                   autocapitalize='none'
@@ -49,7 +49,7 @@
               <div class='password-textfield'>
                 <Input
                   @type='password'
-                  @value={{password}}
+                  @value={{this.password}}
                   placeholder={{t 'template.login.password'}}
                   class='form-control'
                   id='field-password'
@@ -72,7 +72,7 @@
               id='button-login'
             >
               {{if
-                twoFactorRequired
+                this.twoFactorRequired
                 (t 'tag.button.authenticate')
                 (t 'tag.button.signin')
               }}

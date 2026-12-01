@@ -7,12 +7,12 @@
       Weet je zeker dat je de declaratie "{{this.model.description}}" wilt
       verwijderen?
     </p>
-    {{#unless (eq this.model.user.id this.session.currentUser.id)}}
+    {{#if (not-eq this.model.user.id this.session.currentUser.id)}}
       <p class='card-text text-muted'>
         Het lid krijgt een mail dat de declaratie is verwijderd. Wil je liever
         een reden geven? Keur de declaratie dan af.
       </p>
-    {{/unless}}
+    {{/if}}
     {{#if this.errorMessage}}
       <div class='text-danger'>{{this.errorMessage}}</div>
     {{/if}}

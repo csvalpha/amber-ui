@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -15,7 +15,7 @@
 </EmberWormhole>
 
 <div class='row'>
-  {{#each model as |user|}}
+  {{#each this.model as |user|}}
     <LinkTo
       @route='users.user'
       @model={{user.id}}

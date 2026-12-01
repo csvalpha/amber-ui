@@ -11,7 +11,7 @@ export default function (assert, route, modelType, properties) {
   const model = createEmberModel(generatedModel, route.store);
 
   // Set the current model.
-  route.set('controller', EmberObject.extend({ model }).create());
+  route.set('controller', EmberObject.create({ model }));
 
   // Get the current values of the properties.
   const oldValues = [];

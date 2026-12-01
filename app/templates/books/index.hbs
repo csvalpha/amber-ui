@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -20,13 +20,14 @@
     bibliotheek in de bestuurskamer. Als je een boek wilt lenen, ga dan naar de
     BK, of neem contact op met een bestuurder.
   </div>
-  {{#each model as |book|}}
+  {{#each this.model as |book|}}
     <div class='col-lg-3 col-md-4 col-6 mb-3'>
       <LinkTo @route='books.book' @model={{book.id}}>
         <article itemscope itemtype='https://schema.org/Book'>
           <div class='card' data-test-article-card>
             <div class='card-header card-header--overlay'>
               <img
+                alt='' role='presentation'
                 itemprop='image'
                 class='card-img-top'
                 src={{book.coverPhotoUrlOrDefault}}
@@ -54,5 +55,5 @@
 </div>
 
 <div class='row justify-content-center'>
-  <PageNumbers @info={{model.meta}} />
+  <PageNumbers @info={{this.model.meta}} />
 </div>

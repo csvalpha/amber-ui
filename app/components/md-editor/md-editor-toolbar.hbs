@@ -69,10 +69,14 @@
   {{/if}}
 
   <div class='btn-group'>
-    <a href='https://commonmark.org/help/' target='_blank'>
-      <button type='button' class='btn btn-secondary' title='Help'>
-        <FaIcon @icon='circle-question' />
-      </button>
+    <a
+      href='https://commonmark.org/help/'
+      target='_blank'
+      rel='noopener noreferrer'
+      class='btn btn-secondary'
+      title='Help'
+    >
+      <FaIcon @icon='circle-question' />
     </a>
   </div>
 </div>
@@ -96,7 +100,7 @@
       @value={{this.modalInput}}
     />
   </Modal.body>
-  <Modal.footer as |footer|>
+  <Modal.footer>
     <BsButton @onClick={{Modal.close}} @type="default">Sluiten</BsButton>
     <BsButton @onClick={{Modal.submit}} @type="primary">Invoegen</BsButton>
   </Modal.footer>

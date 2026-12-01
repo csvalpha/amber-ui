@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <div class='card'>
@@ -12,7 +12,7 @@
       }}'
   >
     {{#if @model.coverPhotoUrl}}
-      <img class='card-img-top' src={{@model.coverPhotoUrl}} />
+      <img alt='' role='presentation' class='card-img-top' src={{@model.coverPhotoUrl}} />
     {{/if}}
 
     <div class='card-title-bar gradient-overlay'>
@@ -20,18 +20,16 @@
         {{#if @model.group}}
           <img
             src='{{@model.group.avatarThumbUrlOrDefault}}'
-            class='profile-picture-medium profile-picture-margin'
+            class='profile-picture-medium profile-picture-margin d-inline'
             alt='{{@model.group.fullName}}'
             height='60px'
-            style='display: inline;'
           />
         {{else}}
           <img
             src='{{@model.author.avatarThumbUrlOrDefault}}'
-            class='profile-picture-medium profile-picture-margin'
+            class='profile-picture-medium profile-picture-margin d-inline'
             alt='{{@model.author.fullName}}'
             height='60px'
-            style='display: inline;'
           />
         {{/if}}
       </div>
@@ -106,7 +104,7 @@
           {{else if (is-email @model.contact)}}
             <a href='mailto:{{@model.contact}}'>{{@model.contact}}</a>
           {{else if (is-url @model.contact)}}
-            <a href='{{@model.contact}}' target='_blank'>{{@model.contact}}</a>
+            <a href='{{@model.contact}}' target='_blank' rel='noopener noreferrer'>{{@model.contact}}</a>
           {{else}}
             {{@model.contact}}
           {{/if}}

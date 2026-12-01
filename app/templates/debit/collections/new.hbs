@@ -30,9 +30,9 @@
     <br />
     <br />
 
-    <form {{on 'submit' (prevent-default submit)}}>
+    <form {{on 'submit' (prevent-default this.submit)}}>
       <ModelForm::FileInput
-        @model={{model}}
+        @model={{this.model}}
         @property='importFile'
         @label='Importeer bestand'
         @loadedCallback={{this.fileLoaded}}
@@ -40,20 +40,20 @@
         @validMimetypes={{this.validMimetypes}}
       />
       <ModelForm::TextInput
-        @model={{model}}
+        @model={{this.model}}
         @property='name'
         @label='Titel  '
         @required={{true}}
       />
       <ModelForm::DateInput
-        @model={{model}}
+        @model={{this.model}}
         @property='date'
         @label='Datum van incasso'
         @required={{true}}
       />
 
       <ModelForm::FormActions
-        @model={{model}}
+        @model={{this.model}}
         @errorMessage={{this.errorMessage}}
       >
         <LinkTo @route='debit.collections' class='btn btn-default'>

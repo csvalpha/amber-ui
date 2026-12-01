@@ -18,15 +18,14 @@ export default class PollIndexController extends Controller {
     this.formLoadOrCreateUtil = new FormLoadOrCreateUtil(this);
   }
 
-  @computed('model.form', 'model.form.currentUserCanRespond')
+  @computed('model.form.currentUserCanRespond')
   get canSubmitResponse() {
     const { form } = this.model;
     return !isNone(form) && form.get('currentUserCanRespond');
   }
 
   @computed(
-    'model.poll.question.options.@each.option',
-    'model.poll.question.options.@each.sumOfAnswers',
+    'model.poll.question.options.@each.{option,sumOfAnswers}',
     'model.poll.form.amountOfResponses'
   )
   get optionsWithResults() {

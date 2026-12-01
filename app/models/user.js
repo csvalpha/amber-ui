@@ -165,9 +165,9 @@ export default class User extends Model {
 
   // Methods
   setNullIfEmptyString(property) {
-    const value = this.get(property);
+    const value = this[property];
     if (value !== undefined && value !== null && isEmpty(value.trim())) {
-      this.set(property, null);
+      this[property] = null;
     }
   }
 

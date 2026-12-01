@@ -19,9 +19,9 @@
             />
           </td>
         {{/each}}
-        {{#unless (eq group.permissions.length 4)}}
+        {{#if (not-eq group.permissions.length 4)}}
           <td colspan='4-{{group.permissions.length}}'></td>
-        {{/unless}}
+        {{/if}}
       </tr>
     {{/each}}
   </tbody>

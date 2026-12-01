@@ -1,14 +1,14 @@
 <div class='banner adv-ad advertisement-tool' ...attributes>
   <div class='tool adv-container'>
     <div class='d-flex adv-row flex-column flex-wrap justify-content-center'>
-      {{#each this.advertisements as |advertisement index|}}
+      {{#each this.advertisements as |advertisement|}}
         {{#if advertisement.links}}
           <div class='advertisement-item advertisement-item--full col-auto'>
             {{#each advertisement.links as |link|}}
               <a
                 class='d-block text-primary'
                 href='{{link.link}}'
-                target='_blank'
+                target='_blank' rel='noopener noreferrer'
               >
                 {{link.title}}
               </a>
@@ -21,7 +21,7 @@
               col-auto'
             href={{advertisement.link}}
             title={{advertisement.title}}
-            target='_blank'
+            target='_blank' rel='noopener noreferrer'
           >
             <img
               src={{advertisement.image}}
