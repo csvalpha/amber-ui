@@ -3,5 +3,5 @@ import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
   option: faker.lorem.sentence,
-  position: faker.datatype.number,
+  position: faker.number.int,
 });

@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker';
 export default Factory.extend({
   title: faker.lorem.sentence,
   amountOfPosts: 0,
-  createdAt: () => faker.date.recent(10),
+  createdAt: () => faker.date.recent({ days: 10 }),
   updatedAt: faker.date.recent,
   closedAt: null,
 

@@ -2,7 +2,7 @@ import { Factory, trait } from 'ember-cli-mirage';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
-  name: faker.name.firstName,
+  name: faker.person.firstName,
   description: faker.lorem.sentence,
   descriptionCamofied: faker.lorem.paragraph,
   kind: () =>
