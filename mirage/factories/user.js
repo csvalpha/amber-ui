@@ -2,8 +2,8 @@ import { Factory } from 'ember-cli-mirage';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
-  activatedAt: () => faker.date.past(10),
-  address: faker.address.streetAddress,
+  activatedAt: () => faker.date.past({ years: 10 }),
+  address: faker.location.streetAddress,
   foodPreferences: () =>
     faker.helpers.arrayElement([null, "pinda's", 'noten', 'lactose']),
   avatarThumbUrl: '/images/fallback/avatar_thumb_default.png',
@@ -12,21 +12,21 @@ export default Factory.extend({
       .birthdate({ min: 18, max: 38 })
       .toLocaleDateString('nl')
       .replace(/\//g, '-'),
-  city: faker.address.city,
+  city: faker.location.city,
   email: faker.internet.email,
-  emergencyContact: faker.name.firstName,
+  emergencyContact: faker.person.firstName,
   emergencyNumber: faker.phone.number,
   loginEnabled: faker.datatype.boolean,
-  firstName: faker.name.firstName,
-  lastName: faker.name.lastName,
+  firstName: faker.person.firstName,
+  lastName: faker.person.lastName,
   lastNamePrefix: () =>
     faker.helpers.arrayElement([null, 'van', 'der', 'van de']),
-  nickname: faker.name.firstName,
+  nickname: faker.person.firstName,
   phoneNumber: faker.phone.number,
-  postcode: faker.address.zipCode,
-  startStudy: () => faker.date.past(10),
-  study: faker.name.jobArea,
-  username: faker.internet.userName,
+  postcode: faker.location.zipCode,
+  startStudy: () => faker.date.past({ years: 10 }),
+  study: faker.person.jobArea,
+  username: faker.internet.username,
 
   almanakSubscriptionPreference: () =>
     faker.helpers.arrayElement(['no_subscription', 'digital', 'physical']),
@@ -43,6 +43,6 @@ export default Factory.extend({
   userDetailsSharingPreference: () =>
     faker.helpers.arrayElement(['hidden', 'members_only', 'all_users']),
 
-  createdAt: () => faker.date.past(10),
-  updatedAt: () => faker.date.past(10),
+  createdAt: () => faker.date.past({ years: 10 }),
+  updatedAt: () => faker.date.past({ years: 10 }),
 });
