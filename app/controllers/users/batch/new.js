@@ -6,6 +6,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class BatchNewController extends NewController {
+  @service store;
   @service fetch;
 
   @tracked importFile = null;

@@ -1,7 +1,10 @@
 import EditController from 'amber-ui/controllers/application/edit';
 import { action } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 export default class CollectionEditController extends EditController {
+  @service store;
+
   successMessage = 'Incasso aangepast!';
   cancelMessage = 'Incasso aanpassen geannuleerd.';
   successTransitionTarget = 'debit.collections.collection';

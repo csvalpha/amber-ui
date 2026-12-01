@@ -1,7 +1,10 @@
 import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
+import { inject as service } from '@ember/service';
 
 export default class Activity extends Ability {
+  @service session;
+
   get canCreate() {
     return this.session.hasPermission('activity.create');
   }
