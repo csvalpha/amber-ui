@@ -1,27 +1,30 @@
-{{#if showNativeDateInput}}
-  <Input
-    @type='date'
-    id={{inputId}}
-    @value={{inputValue}}
-    class={{inputClass}}
-    placeholder={{placeholder}}
-    required={{required}}
-    disabled={{disabled}}
-  />
-{{else}}
-  <input
-    {{pikaday
-      value=@dateValue
-      onSelect=(action 'onPikadaySelection')
-      format=this.pikadayFormat
-      yearRange=@yearRange
-      i18n=this.pikadayI18n
-    }}
-    id={{@inputId}}
-    placeholder={{@placeholder}}
-    required={{@required}}
-    disabled={{@disabled}}
-    autocomplete='off'
-    class={{@inputClass}}
-  />
-{{/if}}
+<span ...attributes>
+  {{#if this.showNativeDateInput}}
+    <input
+      type='date'
+      id={{@inputId}}
+      value={{this.inputValue}}
+      class={{@inputClass}}
+      placeholder={{@placeholder}}
+      required={{@required}}
+      disabled={{@disabled}}
+      {{on 'change' this.updateInputValue}}
+    />
+  {{else}}
+    <input
+      {{pikaday
+        value=@dateValue
+        onSelect=this.onPikadaySelection
+        format=this.pikadayFormat
+        yearRange=@yearRange
+        i18n=this.pikadayI18n
+      }}
+      id={{@inputId}}
+      placeholder={{@placeholder}}
+      required={{@required}}
+      disabled={{@disabled}}
+      autocomplete='off'
+      class={{@inputClass}}
+    />
+  {{/if}}
+</span>

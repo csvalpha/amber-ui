@@ -1,23 +1,15 @@
-import Component from '@ember/component';
-import { inject as service } from '@ember/service';
-import { computed } from '@ember/object';
+import Component from '@glimmer/component';
 
-export default Component.extend({
-  classNames: ['advertisement-tool'],
-  media: service(),
-  advertisements: computed(
-    'advertisementItems',
-    'media.{isDesktop,isMobile,isTablet}',
-    function () {
-      // Double up the advertisement array to make an 'infinite loop' transition possible
-      return this.advertisementItems.concat(this.advertisementItems);
-    }
-  ),
+export default class AdvertisementToolComponent extends Component {
+  get advertisements() {
+    // Double up the advertisement array to make an 'infinite loop' transition possible
+    return this.advertisementItems.concat(this.advertisementItems);
+  }
 
   // Don't forget to also increment the 'amountOfAdvertisements' variable in
   // styles/components/advertisement-tool.scss and the number of advertisements
   // in tests/rendering/components/advertisement-tool-test.js
-  advertisementItems: [
+  advertisementItems = [
     {
       title: 'Qorting.nl',
       link: 'https://qorting.nl/',
@@ -66,5 +58,5 @@ export default Component.extend({
       link: 'https://www.traffictoday.nl/',
       image: 'advertisements/TrafficToday.png',
     },
-  ],
-});
+  ];
+}

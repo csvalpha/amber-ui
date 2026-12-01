@@ -14,12 +14,12 @@
   <div class='col-md-5 col-sm-12'>
     <label class='visually-hidden form-label'>Vraagtype</label>
     <Input::SelectInput
-      @class='form-select w-auto'
-      @required={{required}}
-      @options={{questionTypeOptions}}
-      @placeholder={{Vraagtype}}
-      @value={{question.fieldType}}
-      @disabled={{question.form.hasResponses}}
+      class='form-select w-auto'
+      @options={{this.questionTypeOptions}}
+      @placeholder='vraagtype'
+      @value={{this.question.fieldType}}
+      @onChange={{fn (mut this.question.fieldType)}}
+      @disabled={{this.question.form.hasResponses}}
     />
   </div>
 </div>

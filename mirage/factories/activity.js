@@ -1,12 +1,12 @@
-import { Factory, trait } from 'ember-cli-mirage';
+import { Factory, trait } from 'miragejs';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
   title: faker.lorem.sentence,
   description: faker.lorem.sentence,
   descriptionCamofied: faker.lorem.paragraph,
-  price: () => faker.datatype.number(25000) / 100,
-  location: faker.address.streetAddress,
+  price: () => faker.number.int(25000) / 100,
+  location: faker.location.streetAddress,
   coverPhotoUrl: null,
   createdAt: faker.date.recent,
   startTime: faker.date.future,

@@ -6,6 +6,8 @@ import { inject as service } from '@ember/service';
 import { union } from 'amber-ui/utils/array-operations';
 
 export default class ActivityEditController extends EditController {
+  @service store;
+
   successMessage = 'Activiteit opgeslagen!';
   successTransitionTarget = 'activities.activity';
 

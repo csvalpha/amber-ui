@@ -1,18 +1,23 @@
-<Input::DateInput
-  @inputId={{inputId}}
-  @dateValue={{dateValue}}
-  @class='col-6'
-  @inputClass={{inputClass}}
-  @placeholder={{placeholder}}
-  @required={{required}}
-  @disabled={{disabled}}
-/>
-<Input::TimeInput
-  @inputId={{concat inputId '-time'}}
-  @dateValue={{dateValue}}
-  @class='col-6'
-  @inputClass={{inputClass}}
-  @placeholder={{placeholder}}
-  @required={{required}}
-  @disabled={{disabled}}
-/>
+<div class='row' ...attributes>
+  <Input::DateInput
+    class='col-6'
+    @inputId={{@inputId}}
+    @dateValue={{@dateValue}}
+    @onChange={{@onChange}}
+    @inputClass={{@inputClass}}
+    @placeholder={{@placeholder}}
+    @required={{@required}}
+    @disabled={{@disabled}}
+    @yearRange={{@yearRange}}
+  />
+  <Input::TimeInput
+    class='col-6'
+    @inputId={{concat @inputId '-time'}}
+    @dateValue={{@dateValue}}
+    @onChange={{@onChange}}
+    @inputClass={{@inputClass}}
+    @placeholder={{@placeholder}}
+    @required={{@required}}
+    @disabled={{@disabled}}
+  />
+</div>

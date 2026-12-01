@@ -8,10 +8,7 @@
   </div>
   <div class='card-body'>
     <p>
-      {{markdown-to-html
-        @model.contentCamofied
-        extensions='youtubeEmbed bootstrapTable'
-      }}
+      <MarkdownToHtml @markdown={{@model.contentCamofied}} @extensions='youtubeEmbed bootstrapTable' />
     </p>
   </div>
 </div>

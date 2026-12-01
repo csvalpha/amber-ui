@@ -1,25 +1,23 @@
-import { sort } from '@ember/object/computed';
+import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
-import Component from '@ember/component';
-import { computed } from '@ember/object';
+import { compare } from '@ember/utils';
 
-export default Component.extend({
-  store: service(),
-  sortProperties: [
-    'hasBirthdayToday:desc',
-    'upcomingBirthdayDate:asc',
-    'age:asc',
-  ],
+export default class ToolsUpcomingBirthdaysComponent extends Component {
+  @service store;
 
-  users: computed(function () {
-    /* eslint-disable camelcase */
-    const params = {
-      filter: { upcoming_birthdays: true, group: 'Leden' },
-    };
-    /* eslint-enable camelcase */
+  users = this.store.query('user', {
+    // eslint-disable-next-line camelcase
+    filter: { upcoming_birthdays: true, group: 'Leden' },
+  });
 
-    return this.store.query('user', params);
-  }),
-
-  sortedUsers: sort('users', 'sortProperties'),
-});
+  get sortedUsers() {
+    return this.users
+      .toArray()
+      .sort(
+        (a, b) =>
+          compare(b.hasBirthdayToday, a.hasBirthdayToday) ||
+          compare(a.upcomingBirthdayDate, b.upcomingBirthdayDate) ||
+          compare(a.age, b.age)
+      );
+  }
+}

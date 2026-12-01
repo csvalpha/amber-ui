@@ -324,19 +324,6 @@ component:
       contact: Contact
       availableFrom: Beschikbaar vanaf
       noAds:  Momenteel zijn er geen kamers beschikbaar.
-  socialMediaButtons:
-    facebook: Like ons op Facebook
-    instagram: Volg ons op Instagram
-    youtube: Bekijk ons op YouTube
-  tools:
-    boardRoomPresence:
-      present: Aanwezig
-      busy: Bezig
-      absent: Afwezig
-    studyRoomPresence:
-      chilling: Chillen
-      studying: Studeren
-      vergaderen: In een vergadering
   userComment:
     anonymous: Anonieme gebruiker
 mixin:

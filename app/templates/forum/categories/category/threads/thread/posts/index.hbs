@@ -9,11 +9,11 @@
 <Swipeable @onSwipeHorizontal={{this.onSwipe}}>
   {{#each @model.postsPaged as |post|}}
     {{#unless post.isDeleted}}
-      {{forum/forum-post
-        post
-        addQuote=addQuote
-        data-test-forum-post=post.id
-      }}
+      <Forum::ForumPost
+        @post={{post}}
+        @addQuote={{this.addQuote}}
+        data-test-forum-post={{post.id}}
+      />
     {{/unless}}
   {{/each}}
 </Swipeable>

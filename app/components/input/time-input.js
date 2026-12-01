@@ -1,41 +1,35 @@
-import TextField from '@ember/component/text-field';
-import { computed } from '@ember/object';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
 import moment from 'moment';
 
-export default TextField.extend({
-  tagName: 'span',
-  momentFieldsToUpdate: ['hour', 'minute'],
+export default class InputTimeInputComponent extends Component {
+  momentFieldsToUpdate = ['hour', 'minute'];
   // Format the time should be in for the time input value
   // This is, as specified in http://w3c.github.io/html-reference/input.time.html#input.time.attrs.value, the partial-time
   // format as defined in RFC 3339
-  inputValueFormat: 'HH:mm',
-  // Transforms the Date object to string and vice versa
-  inputValue: computed('dateValue', 'inputValueFormat', {
-    get() {
-      const format = this.inputValueFormat;
-      return moment(this.dateValue).format(format);
-    },
-    set(key, inputValue) {
-      const format = this.inputValueFormat;
-      const updatedMomentValue = moment(inputValue, format);
-      this.updateDateValue(updatedMomentValue);
-      return inputValue;
-    },
-  }),
+  inputValueFormat = 'HH:mm';
+
+  // Transforms the Date object to a string for the input element
+  get inputValue() {
+    return moment(this.args.dateValue).format(this.inputValueFormat);
+  }
+
+  @action
+  updateInputValue(event) {
+    this.updateDateValue(moment(event.target.value, this.inputValueFormat));
+  }
+
   updateDateValue(updatedMomentValue) {
-    let momentValue = moment(this.dateValue);
+    let momentValue = moment(this.args.dateValue);
 
     if (momentValue.isValid()) {
-      this.updateMomentDateValue(momentValue, updatedMomentValue);
+      this.momentFieldsToUpdate.forEach((fieldName) => {
+        momentValue.set(fieldName, updatedMomentValue.get(fieldName));
+      });
     } else {
       momentValue = updatedMomentValue;
     }
 
-    this.set('dateValue', momentValue.toDate());
-  },
-  updateMomentDateValue(momentValue, updatedMomentValue) {
-    this.momentFieldsToUpdate.forEach((fieldName) => {
-      momentValue.set(fieldName, updatedMomentValue.get(fieldName));
-    });
-  },
-});
+    this.args.onChange(momentValue.toDate());
+  }
+}

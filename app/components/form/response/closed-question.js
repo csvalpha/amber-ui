@@ -1,39 +1,26 @@
-import { alias } from '@ember/object/computed';
-import Component from '@ember/component';
-import { computed } from '@ember/object';
+import Component from '@glimmer/component';
 
-export const ClosedQuestionBaseComponent = Component.extend({
-  question: null,
-  options: computed('question.sortedOptions.@each.option', function () {
-    return this.question.sortedOptions.map((option) => {
-      return {
-        label: option.get('option'),
-        value: option.id,
-      };
-    });
-  }),
-  inputIdentifier: computed('question.id', function () {
-    return `question-${this.question.id}`;
-  }),
-});
+export class ClosedQuestionBaseComponent extends Component {
+  get options() {
+    return this.args.question.sortedOptions.map((option) => ({
+      label: option.get('option'),
+      value: option.id,
+    }));
+  }
 
-const ClosedQuestionComponent = ClosedQuestionBaseComponent.extend({
-  answer: null,
-  errors: alias('answer.errors'),
-  selectedOptionId: computed('answer.option.id', {
-    get() {
-      return this.answer.option.id;
-    },
-    set(key, value) {
-      const option = this.question.options.findBy('id', value);
-      this.answer.set('option', option);
-      return value;
-    },
-  }),
-});
+  get inputIdentifier() {
+    return `question-${this.args.question.id}`;
+  }
+}
 
-ClosedQuestionComponent.reopenClass({
-  positionalParams: ['question', 'answer'],
-});
+export default class ClosedQuestionComponent extends ClosedQuestionBaseComponent {
+  // Used as model and property by ModelForm::RadioGroup
+  get selectedOptionId() {
+    return this.args.answer.get('option.id');
+  }
 
-export default ClosedQuestionComponent;
+  set selectedOptionId(value) {
+    const option = this.args.question.options.findBy('id', value);
+    this.args.answer.set('option', option);
+  }
+}

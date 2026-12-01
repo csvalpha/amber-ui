@@ -1,7 +1,13 @@
-import FormStatusTagComponent from 'amber-ui/components/form/status-tag';
+import Component from '@glimmer/component';
+import { isNone } from '@ember/utils';
 
-export default FormStatusTagComponent.extend({
-  tagName: 'div',
-  isTag: false,
-  classNames: ['status-dot'],
-});
+export default class FormStatusDotComponent extends Component {
+  get colorIndicatorClass() {
+    const { form } = this.args;
+    if (isNone(form) || form.get('currentUserResponseCompleted')) {
+      return 'bg-success';
+    }
+
+    return form.get('canRespond') ? 'bg-info' : 'badge-default';
+  }
+}

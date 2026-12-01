@@ -1,3 +1,6 @@
-<span class='status-icon text-{{color}} {{if (eq icon "circle") "small"}}'>
-  <FaIcon @icon={{icon}} />
+<span
+  class='status-icon text-{{this.color}} {{if (eq this.icon "circle") "small"}}'
+  ...attributes
+>
+  <FaIcon @icon={{this.icon}} />
 </span>

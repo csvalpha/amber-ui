@@ -1,4 +1,4 @@
-import SerializerRegistry from 'ember-cli-mirage/serializer-registry';
+import { _SerializerRegistry as SerializerRegistry } from 'miragejs';
 import { getContext } from '@ember/test-helpers';
 
 /**

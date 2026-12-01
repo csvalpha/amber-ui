@@ -50,7 +50,6 @@ module.exports = function () {
       'lock',
       'magnifying-glass',
       'money-bill',
-      'mug-saucer',
       'newspaper',
       'paper-plane',
       'pause',

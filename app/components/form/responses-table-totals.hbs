@@ -1,23 +1,25 @@
-{{#if showCheckbox}}
-  <th></th>
-{{/if}}
+<tr ...attributes>
+  {{#if @showCheckbox}}
+    <th></th>
+  {{/if}}
 
-<th class="align-top"><strong>{{form.amountOfResponses}}</strong></th>
+  <th class="align-top"><strong>{{@form.amountOfResponses}}</strong></th>
 
-{{#each form.sortedQuestions as |question|}}
-  <th class="align-top">
-    {{#if question.isOpenQuestion}}
-      <strong>{{question.sumOfAnswers}}</strong>
-    {{else}}
-      {{#each question.sortedOptions as |opt|}}
-        <strong>{{opt.sumOfAnswers}}</strong>
-        {{opt.option}}<br />
-      {{/each}}
-    {{/if}}
-  </th>
-{{/each}}
+  {{#each @form.sortedQuestions as |question|}}
+    <th class="align-top">
+      {{#if question.isOpenQuestion}}
+        <strong>{{question.sumOfAnswers}}</strong>
+      {{else}}
+        {{#each question.sortedOptions as |opt|}}
+          <strong>{{opt.sumOfAnswers}}</strong>
+          {{opt.option}}<br />
+        {{/each}}
+      {{/if}}
+    </th>
+  {{/each}}
 
-{{#if showAllergyInfo}}
-  <th></th>
-  <th class="align-top"><strong>{{amountOfVegetarians}}</strong></th>
-{{/if}}
+  {{#if @showAllergyInfo}}
+    <th></th>
+    <th class="align-top"><strong>{{this.amountOfVegetarians}}</strong></th>
+  {{/if}}
+</tr>

@@ -6,7 +6,6 @@
 .breadcrumb-item {
   display: flex;
   align-items: center;
-  word-wrap: nowrap;
 
   &:last-child {
     font-weight: bold;
@@ -41,10 +40,6 @@
   .page-actions-buttons .page-action {
     .btn {
       font-size: 1.4rem;
-    }
-
-    .update-presence-button {
-      font-size: 1rem;
     }
   }
 }

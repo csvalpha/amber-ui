@@ -4,7 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { isNone } from '@ember/utils';
 import { debug } from '@ember/debug';
 import ENV from 'amber-ui/config/environment';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@sentry/ember';
 
 export default class SessionService extends BaseSessionService {
   @service intl;

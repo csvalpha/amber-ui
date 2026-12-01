@@ -1,6 +1,7 @@
 <span
-  class='status-icon text-{{unless thread.read "primary" "white"}}
-    {{if thread.isOpen "small"}}'
+  class='status-icon text-{{unless @thread.read "primary" "white"}}
+    {{if @thread.isOpen "small"}}'
+  ...attributes
 >
-  <FaIcon @icon={{if thread.isOpen 'circle' 'lock'}} />
+  <FaIcon @icon={{if @thread.isOpen 'circle' 'lock'}} />
 </span>

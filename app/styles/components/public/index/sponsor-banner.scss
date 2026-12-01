@@ -1,5 +1,5 @@
 .public-index-sponsors-banner {
-  background: linear-gradient(90deg, rgba(0 0 0 / 40%) 0%, $brand-secondary 100%), $brand-secondary;
+  background: linear-gradient(90deg, rgb(0 0 0 / 40%) 0%, $brand-secondary 100%), $brand-secondary;
   height: fit-content;
 
   .advertisement-tool {
@@ -12,8 +12,7 @@
       // stylelint-disable selector-max-compound-selectors
       .advertisement-item {
         display: flex;
-        align-content: center;
-        justify-content: center;
+        place-content: center center;
         padding: 5px;
         max-height: 100%;
         font-size: 1.5rem;

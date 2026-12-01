@@ -1,12 +1,9 @@
 import { action } from '@ember/object';
 import { htmlSafe } from '@ember/template';
 import { tracked } from '@glimmer/tracking';
-import Component from '@ember/component';
+import Component from '@glimmer/component';
 
 export default class Activities extends Component {
-  @tracked activities;
-  @tracked doubleActivityColumns;
-
   @tracked modalTitle = '';
   @tracked modalText = '';
   @tracked modalLocation = '';
@@ -39,16 +36,17 @@ export default class Activities extends Component {
   }
 
   get activitiesMatrix() {
-    if (this.activities) {
+    const { activities, doubleActivityColumns } = this.args;
+    if (activities) {
       const matrix = [];
       for (
         let index = 0;
-        index < this.activities.length;
-        index += this.doubleActivityColumns ? 2 : 1
+        index < activities.length;
+        index += doubleActivityColumns ? 2 : 1
       ) {
-        const pair = [this.activities.objectAt(index)];
-        if (this.doubleActivityColumns && index + 1 < this.activities.length) {
-          pair.push(this.activities.objectAt(index + 1));
+        const pair = [activities.objectAt(index)];
+        if (doubleActivityColumns && index + 1 < activities.length) {
+          pair.push(activities.objectAt(index + 1));
         }
         matrix.push(pair);
       }

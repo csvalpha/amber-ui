@@ -17,7 +17,9 @@
   &.authenticated {
     background-color: $black;
 
-    .footer-bottom-text, .footer-header, .footer-text {
+    .footer-bottom-text,
+    .footer-header,
+    .footer-text {
       color: $gray-200;
     }
     
@@ -55,7 +57,8 @@
   }
 }
 
-.footer-header, .footer-text {
+.footer-header,
+.footer-text {
   color: $black;
 }
 
