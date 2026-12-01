@@ -20,16 +20,7 @@ module.exports = {
     browser: true,
   },
   rules: {
-    'arrow-parens': 0,
     camelcase: ['error', { properties: 'always' }],
-    'ember/avoid-leaking-state-in-ember-objects': 0,
-    'ember/use-brace-expansion': 0,
-    'ember/no-controller-access-in-routes': 1,
-    'ember/no-classic-classes': 1,
-    'ember/no-actions-hash': 1,
-    'ember/classic-decorator-no-classic-methods': 1,
-    'ember/require-tagless-components': 1,
-    'ember/no-classic-components': 1,
     'lines-between-class-members': [
       'error',
       'always',
@@ -37,6 +28,19 @@ module.exports = {
     ],
   },
   overrides: [
+    {
+      // TODO: classic components are being converted to Glimmer in #530.
+      // Drop this override once that has landed.
+      files: ['app/components/**/*.js'],
+      rules: {
+        'ember/no-classic-components': 'warn',
+        'ember/require-tagless-components': 'warn',
+        'ember/no-classic-classes': 'warn',
+        'ember/classic-decorator-no-classic-methods': 'warn',
+        'ember/avoid-leaking-state-in-ember-objects': 'warn',
+        'ember/use-brace-expansion': 'warn',
+      },
+    },
     // node files
     {
       files: [

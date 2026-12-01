@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <TabbedView @tabItems={{this.tabItems}}>
@@ -7,7 +7,7 @@
     Deze informatie is alleen voor jou, het bestuur en de ICT-commissie
     beschikbaar
   </p>
-  {{cards/privacy-preference model data-test-privacy-preference-card=true}}
+  {{cards/privacy-preference this.model data-test-privacy-preference-card=true}}
 
   <h5>Afgeschermde informatie</h5>
   <table class='table table-sm'>

@@ -35,14 +35,16 @@
           >
             {{#each this.currentQuestion.options as |opt|}}
               <li
+                role='button'
                 class='list-group-item trainer-image
                   {{if
-                    (and answered (eq this.currentQuestion.question opt))
+                    (and this.answered (eq this.currentQuestion.question opt))
                     "bg-success"
                   }}'
-                {{on 'click' (fn chooseOption opt)}}
+                {{on 'click' (fn this.chooseOption opt)}}
               >
                 <img
+                  alt='' role='presentation'
                   class='card-img-rounded'
                   src='{{opt.avatarThumbUrlOrDefault}}'
                 />
@@ -54,6 +56,7 @@
           <div class='card-body text-center trainer-question'>
             <h2 class='card-title'>Wie is dit?</h2>
             <img
+              alt='' role='presentation'
               class='card-img-rounded trainer-thumb-large'
               src='{{this.currentQuestion.question.avatarThumbUrlOrDefault}}'
             />
@@ -61,12 +64,13 @@
           <ul class='list-group list-group-flush trainer-options'>
             {{#each this.currentQuestion.options as |opt|}}
               <li
+                role='button'
                 class='list-group-item trainer-option
                   {{if
-                    (and answered (eq this.currentQuestion.question opt))
+                    (and this.answered (eq this.currentQuestion.question opt))
                     "bg-success"
                   }}'
-                {{on 'click' (fn chooseOption opt)}}
+                {{on 'click' (fn this.chooseOption opt)}}
               >
                 {{opt.fullNameWithNickname}}
               </li>
@@ -84,6 +88,7 @@
               <h2 class='card-title'>Wie is dit?</h2>
             {{/if}}
             <img
+              alt='' role='presentation'
               class='card-img-rounded trainer-thumb-large'
               src='{{this.currentQuestion.question.avatarThumbUrlOrDefault}}'
             />
@@ -101,7 +106,7 @@
               <button
                 type='button'
                 class='btn btn-primary'
-                {{on 'click' checkAnswer}}
+                {{on 'click' this.checkAnswer}}
               >
                 Antwoord
               </button>
@@ -110,7 +115,7 @@
         {{/if}}
 
         <div class='card-footer text-end'>
-          <a class='btn btn-default' {{on 'click' stopTrainer}}>Stoppen</a>
+          <button type='button' class='btn btn-default' {{on 'click' this.stopTrainer}}>Stoppen</button>
         </div>
       {{/if}}
 
@@ -147,12 +152,14 @@
                   <td>Wie is {{item.question.fullNameWithNickname}}?</td>
                   <td>
                     <img
+                      alt='' role='presentation'
                       class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.question.avatarThumbUrlOrDefault}}'
                     />
                   </td>
                   <td>
                     <img
+                      alt='' role='presentation'
                       class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.answer.avatarThumbUrlOrDefault}}'
                     />
@@ -162,6 +169,7 @@
                 {{else if (eq this.difficulty 2)}}
                   <td>
                     <img
+                      alt='' role='presentation'
                       class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.question.avatarThumbUrlOrDefault}}'
                     />
@@ -172,6 +180,7 @@
                   </td>
                   <td>
                     <img
+                      alt='' role='presentation'
                       class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.answer.avatarThumbUrlOrDefault}}'
                     />
@@ -181,6 +190,7 @@
                 {{else if (eq this.difficulty 3)}}
                   <td>
                     <img
+                      alt='' role='presentation'
                       class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.question.avatarThumbUrlOrDefault}}'
                     />
@@ -201,9 +211,9 @@
       </div>
 
       <div class='card-footer text-end'>
-        <a class='btn btn-default' {{on 'click' stopTrainer}}>
+        <button type='button' class='btn btn-default' {{on 'click' this.stopTrainer}}>
           Terug naar instellingen
-        </a>
+        </button>
       </div>
     {{else}}
       <div class='card-header'>
@@ -250,7 +260,7 @@
         </div>
       </div>
       <div class='card-footer text-end'>
-        <a class='btn btn-primary' {{on 'click' startTrainer}}>Starten</a>
+        <button type='button' class='btn btn-primary' {{on 'click' this.startTrainer}}>Starten</button>
       </div>
     {{/if}}
   </div>

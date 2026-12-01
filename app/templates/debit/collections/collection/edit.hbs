@@ -5,20 +5,20 @@
   <div class='card-body'>
     <form {{on 'submit' (prevent-default this.submit)}}>
       <ModelForm::TextInput
-        @model={{model}}
+        @model={{this.model}}
         @property='name'
         @label='Titel'
         @required={{true}}
       />
       <ModelForm::DateInput
-        @model={{model}}
+        @model={{this.model}}
         @property='date'
         @label='Datum van incasso'
         @required={{true}}
       />
 
       <ModelForm::FormActions
-        @model={{model}}
+        @model={{this.model}}
         @errorMessage={{this.errorMessage}}
       >
         <button {{on "click" this.cancel}} type="button" class='btn btn-default'>
@@ -34,9 +34,9 @@
 
       <div class='col-sm-10'>
         <PowerSelect
-          @options={{users}}
+          @options={{this.users}}
           @onChange={{this.addUser}}
-          @selected={{transaction.user}}
+          @selected={{this.transaction.user}}
           @searchEnabled={{true}}
           @searchField='fullName'
           @allowClear={{true}}
@@ -90,7 +90,7 @@
                     <button
                       type='button'
                       class='btn btn-danger'
-                      {{on 'click' (fn removeTransaction transaction)}}
+                      {{on 'click' (fn this.removeTransaction transaction)}}
                     >
                       <FaIcon @icon='trash' />
                     </button>

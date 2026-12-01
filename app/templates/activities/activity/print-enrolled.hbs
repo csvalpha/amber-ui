@@ -5,20 +5,22 @@
       <div class='col'>
         <ul class='nav nav-tabs'>
           <li class='nav-item'>
-            <a
+            <button
+              type='button'
               class='nav-link {{if (eq this.currentTab "form") "active"}}'
               {{on "click" this.selectForm}}
             >
               Inschrijflijst
-            </a>
+            </button>
           </li>
           <li class='nav-item'>
-            <a
+            <button
+              type='button'
               class='nav-link {{if (eq this.currentTab "consumptionList") "active"}}'
               {{on "click" this.selectConsumptionList}}
             >
               Streeplijst
-            </a>
+            </button>
           </li>
         </ul>
       </div>
@@ -48,18 +50,19 @@
               <br />
               <ul
                 class='list-group'
-                {{sortable-group onChange=reorderItems}}
+                {{sortable-group onChange=this.reorderItems}}
               >
                 {{#each this.options as |option index|}}
                   <li class='list-group-item' {{sortable-item model=option}}>
                     <div class='row'>
                       <span class='col'>{{option}}</span>
-                      <a
-                        class='col ps-2 link-highlight text-danger'
-                        {{on 'click' (fn removeOption index)}}
+                      <button
+                        type='button'
+                        class='col ps-2 border-0 bg-transparent text-start link-highlight text-danger'
+                        {{on 'click' (fn this.removeOption index)}}
                       >
                         Verwijderen
-                      </a>
+                      </button>
                       <span class='col px-3' {{sortable-handle}}>
                         <FaIcon @icon='sort' class='handle text-muted' />
                       </span>

@@ -21,7 +21,7 @@ export default function (
 
   run(() => {
     model.get(relationshipName).pushObject(relatedModel);
-    route.set('controller', EmberObject.extend({ model }).create());
+    route.set('controller', EmberObject.create({ model }));
   });
 
   // Get the current values of the properties.

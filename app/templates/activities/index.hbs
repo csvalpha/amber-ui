@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -14,7 +14,7 @@
       <div class='form-check'>
         <Input
           @type='checkbox'
-          @checked={{showPassed}}
+          @checked={{this.showPassed}}
           class='form-check-input'
           id="show-past-activities-check"
         />
@@ -33,7 +33,7 @@
     <span class='col-1 rtable-ta-right'> # </span>
   </div>
 
-  {{#each model as |activity|}}
+  {{#each this.model as |activity|}}
     <LinkTo
       @route='activities.activity'
       @model={{activity.id}}
@@ -63,5 +63,5 @@
 </div>
 
 <div class='row justify-content-center'>
-  <PageNumbers @info={{model.meta}} />
+  <PageNumbers @info={{this.model.meta}} />
 </div>

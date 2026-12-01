@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <div class='row justify-content-center'>
@@ -11,14 +11,14 @@
     {{#unless post.isDeleted}}
       {{forum/forum-post
         post
-        addQuote=addQuote
+        addQuote=this.addQuote
         data-test-forum-post=post.id
       }}
     {{/unless}}
   {{/each}}
 </Swipeable>
 
-{{#if currentPageIsLastPage}}
+{{#if this.currentPageIsLastPage}}
   {{#unless @model.isOpen}}
     <div class='alert alert-danger' role='alert'>
       <strong>Dit topic is gesloten!</strong>
@@ -38,7 +38,7 @@
       <div class='card-body'>
         <Forum::ForumPostNew
           @thread={{@model}}
-          @content={{newContent}}
+          @content={{this.newContent}}
           @onSubmit={{this.newPostCreated}}
           @setContent={{this.setContent}}
         />
