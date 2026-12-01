@@ -2,7 +2,9 @@ import Route from '@ember/routing/route';
 import { inject as service } from '@ember/service';
 
 export class ApplicationRoute extends Route {
+  @service abilities;
   @service session;
+  @service store;
 
   queryParams = {
     search: {

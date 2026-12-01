@@ -1,7 +1,10 @@
 import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
+import { inject as service } from '@ember/service';
 
 export default class Group extends Ability {
+  @service session;
+
   get canEdit() {
     const group = this.model;
     return (

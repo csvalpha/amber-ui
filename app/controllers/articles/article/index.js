@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class ArticleIndexController extends Controller {
+  @service store;
   @service flashNotice;
   @service session;
 

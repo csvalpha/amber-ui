@@ -1,6 +1,9 @@
 import { Ability } from 'ember-can';
+import { inject as service } from '@ember/service';
 
 export default class Membership extends Ability {
+  @service session;
+
   get canCreate() {
     return this.session.hasPermission('membership.create');
   }
