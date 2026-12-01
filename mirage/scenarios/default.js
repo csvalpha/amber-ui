@@ -7,8 +7,6 @@ export default function (server) {
     'activity',
     'article',
     'article_comment',
-    'board_room_presence',
-    'study_room_presence',
     'group',
     'membership',
     'photo_album',
