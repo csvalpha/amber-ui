@@ -32,19 +32,6 @@ export default class Activity extends Ability {
     );
   }
 
-  get canGenerateAlias() {
-    const { form } = this.model;
-    return (
-      !isNone(form) &&
-      form.get('hasResponses') &&
-      this.isActivityOwner(this.model)
-    );
-  }
-
-  get canPrintEnrolledMembers() {
-    return this.canGenerateAlias;
-  }
-
   isActivityOwner(activity) {
     const { currentUser } = this.session;
     return !isNone(currentUser) && activity.isOwner(currentUser);

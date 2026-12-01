@@ -27,24 +27,6 @@ export default class ActivityIndexRoute extends ApplicationRoute {
         linkArgument: activity,
         canAccess: this.abilities.can('destroy activities'),
       },
-      {
-        link: 'activities.activity.print-enrolled',
-        title: 'Print ingeschrevenen',
-        icon: 'print',
-        linkArgument: activity,
-        canAccess: this.abilities.can(
-          'print enrolled members of activity',
-          activity
-        ),
-      },
-      {
-        link: 'activities.activity.generate-alias',
-        title: 'Mail ingeschrevenen',
-        icon: 'paper-plane',
-        linkArgument: activity,
-        canAccess: this.abilities.can('generate alias for activity', activity),
-        // canAccess: true
-      },
     ];
   }
 

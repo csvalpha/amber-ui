@@ -44,9 +44,6 @@ Router.map(function () {
     this.route('activity', { path: ':id' }, function () {
       this.route('edit');
       this.route('destroy');
-
-      this.route('generate-alias');
-      this.route('print-enrolled');
     });
   });
 
