@@ -66,7 +66,7 @@
                         <a
                           class='footer-text'
                           href='https://maps.google.com/?q=Vrijhof UT, 7500 AE Enschede'
-                          target='_blank'
+                          target='_blank' rel='noopener noreferrer'
                         >
                           <span itemprop='address'>
                             Vrijhof UT - 7500 AE Enschede - Postbus 217
@@ -91,9 +91,9 @@
                         <FaIcon @icon='building' />
                       </td>
                       <td class='footer-table-cell'>
-                        <a class='footer-text'>
+                        <span class='footer-text'>
                           KvK: 40074802
-                        </a>
+                        </span>
                       </td>
                     </tr>
                   </tbody>
@@ -120,7 +120,7 @@
                         class='footer-text'
                         itemprop='url'
                         href='https://societeitflux.nl'
-                        target='_blank'
+                        target='_blank' rel='noopener noreferrer'
                       >
                         www.societeitflux.nl
                       </a>
@@ -135,7 +135,7 @@
                       <a
                         class='footer-text'
                         href='https://societeitflux.nl/#/contact'
-                        target='_blank'
+                        target='_blank' rel='noopener noreferrer'
                       >
                         {{t 'component.footerNav.flux-contact'}}
                       </a>
@@ -150,7 +150,7 @@
                       <a
                         class='footer-text'
                         href='https://maps.google.com/?q=Oude Markt 24-3,7511GB,Enschede'
-                        target='_blank'
+                        target='_blank' rel='noopener noreferrer'
                       >
                         <span itemprop='address'>
                           Oude Markt 24-3 - 7511 GB Enschede
@@ -164,7 +164,7 @@
 
             <div class='col-12 col-sm-6 col-md-3 row justify-content-center'>
               <LinkTo @route='index'>
-                <img src='{{if this.session.isAuthenticated "/images/alphalogowhite.svg" "/images/alphalogo.svg"}}' height='160px' />
+                <img alt='' role='presentation' src='{{if this.session.isAuthenticated "/images/alphalogowhite.svg" "/images/alphalogo.svg"}}' height='160px' />
               </LinkTo>
             </div>
           </div>

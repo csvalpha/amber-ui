@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -14,7 +14,7 @@
   </PageActionsButtons>
 </EmberWormhole>
 
-{{#each groupedModel as |group|}}
+{{#each this.groupedModel as |group|}}
   <div class='card'>
     <div class='card-header'>
       <h5>{{capitalize group.value}}</h5>

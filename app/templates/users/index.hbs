@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -15,7 +15,7 @@
 </EmberWormhole>
 
 <div class='row'>
-  {{#each model as |user|}}
+  {{#each this.model as |user|}}
     {{! only pass id when force reload is required, see http://emberigniter.com/force-store-reload-data-api-backend/ }}
     <LinkTo
       @route='users.user'
@@ -32,5 +32,5 @@
 </div>
 
 <div class='row justify-content-center'>
-  <PageNumbers @info={{model.meta}} />
+  <PageNumbers @info={{this.model.meta}} />
 </div>

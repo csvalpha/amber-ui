@@ -20,16 +20,7 @@ module.exports = {
     browser: true,
   },
   rules: {
-    'arrow-parens': 0,
     camelcase: ['error', { properties: 'always' }],
-    'ember/avoid-leaking-state-in-ember-objects': 0,
-    'ember/use-brace-expansion': 0,
-    'ember/no-controller-access-in-routes': 1,
-    'ember/no-classic-classes': 1,
-    'ember/no-actions-hash': 1,
-    'ember/classic-decorator-no-classic-methods': 1,
-    'ember/require-tagless-components': 1,
-    'ember/no-classic-components': 1,
     'lines-between-class-members': [
       'error',
       'always',

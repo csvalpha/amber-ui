@@ -3,7 +3,7 @@
     <div class='card-header'>
       <h5> Reacties </h5>
     </div>
-    <div class='card-body pb-3' style='overflow: auto;'>
+    <div class='card-body pb-3 overflow-auto'>
       <div class='col'>
         <div>
           {{#each @model.comments as |comment|}}
@@ -22,7 +22,7 @@
       <div class='card-footer'>
         <div class='d-flex new-photo-comment'>
           <Input
-            @value={{content}}
+            @value={{this.content}}
             class='form-control me-2'
             placeholder='Typ hier je reactie'
             aria-label='Reactie'
@@ -32,7 +32,7 @@
           />
           <button
             class='btn btn-default'
-            {{on 'click' submitPhotoComment}}
+            {{on 'click' this.submitPhotoComment}}
             type='button'
           >
             Reageren

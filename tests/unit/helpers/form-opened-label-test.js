@@ -7,24 +7,26 @@ import moment from 'moment';
 module('Unit | Helper | form opened label', function () {
   moment.locale('nl');
 
-  const i18nStub = Service.extend({
-    t: (text) => text,
-  });
+  class I18nStub extends Service {
+    t = (text) => text;
+  }
 
-  const mockForm = EmberObject.extend({
-    respondFrom: moment().subtract(7, 'days').toDate(),
-    respondUntil: moment().add(7, 'days').toDate(),
-  });
+  const mockForm = (properties = {}) =>
+    EmberObject.create({
+      respondFrom: moment().subtract(7, 'days').toDate(),
+      respondUntil: moment().add(7, 'days').toDate(),
+      ...properties,
+    });
 
   test('it computes a label indicating when the form opens or closes', function (assert) {
     const subject = formOpenedLabelHelper.create({
-      i18n: i18nStub.create(),
+      i18n: I18nStub.create(),
     });
 
-    assert.equal(subject.compute([mockForm.create()]), 'Sluit over 7 dagen');
+    assert.equal(subject.compute([mockForm()]), 'Sluit over 7 dagen');
     assert.equal(
       subject.compute([
-        mockForm.create({
+        mockForm({
           respondUntil: moment().subtract(4, 'days').toDate(),
         }),
       ]),
@@ -32,7 +34,7 @@ module('Unit | Helper | form opened label', function () {
     );
     assert.equal(
       subject.compute([
-        mockForm.create({
+        mockForm({
           respondFrom: moment().add(5, 'days').toDate(),
         }),
       ]),

@@ -1,6 +1,6 @@
 <div class='card'>
   <div class='card-header card-header--overlay'>
-    <img class='card-img-top' src={{@roomAdvert.coverPhotoUrlOrDefault}} />
+    <img alt='' role='presentation' class='card-img-top' src={{@roomAdvert.coverPhotoUrlOrDefault}} />
 
     <div class='card-title-bar gradient-overlay'>
 
@@ -29,7 +29,7 @@
         <b>Locatie: </b>
         <a
           href='https://maps.google.com/?q={{@roomAdvert.location}}'
-          target='_blank'
+          target='_blank' rel='noopener noreferrer'
         >
           {{@roomAdvert.location}}
         </a>
@@ -59,7 +59,7 @@
         {{else if (is-email @roomAdvert.contact)}}
           <a href='mailto:{{@roomAdvert.contact}}'>{{@roomAdvert.contact}}</a>
         {{else if (is-url @roomAdvert.contact)}}
-          <a href='{{@roomAdvert.contact}}' target='_blank'>{{@roomAdvert.contact}}</a>
+          <a href='{{@roomAdvert.contact}}' target='_blank' rel='noopener noreferrer'>{{@roomAdvert.contact}}</a>
         {{else}}
           {{@roomAdvert.contact}}
         {{/if}}

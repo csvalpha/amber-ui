@@ -22,7 +22,7 @@ export default function (
       );
 
     // Set the current model.
-    route.set('controller', EmberObject.extend({ model }).create());
+    route.set('controller', EmberObject.create({ model }));
 
     // Deactivate the route.
     route.deactivate();
