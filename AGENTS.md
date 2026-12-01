@@ -205,7 +205,7 @@ module('Integration | Component | model-name/card', function (hooks) {
 ## Mirage Factory Template
 ```js
 // mirage/factories/model-name.js
-import { Factory } from 'ember-cli-mirage';
+import { Factory } from 'miragejs';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
