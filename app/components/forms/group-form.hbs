@@ -81,7 +81,7 @@
                 {{user.fullNameWithNickname}}
               </PowerSelect>
 
-              {{form-control-feedback (get @model.errors 'memberships')}}
+              <FormControlFeedback @errors={{get @model.errors 'memberships'}} />
             </div>
           </div>
         {{/if}}
@@ -106,6 +106,7 @@
                       <td>
                         <Input::DateInput
                           @dateValue={{membership.startDate}}
+                          @onChange={{fn (mut membership.startDate)}}
                           @inputClass='form-control'
                           @disabled={{not
                             (or (can 'update memberships') membership.isNew)
@@ -115,6 +116,7 @@
                       <td>
                         <Input::DateInput
                           @dateValue={{membership.endDate}}
+                          @onChange={{fn (mut membership.endDate)}}
                           @inputClass='form-control'
                           @disabled={{not
                             (or (can 'update memberships') membership.isNew)

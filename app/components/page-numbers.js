@@ -1,17 +1,14 @@
-import Component from '@ember/component';
-import { tracked } from '@glimmer/tracking';
+import Component from '@glimmer/component';
 
 export default class PageNumbers extends Component {
-  @tracked info;
-
   pagesToShow = 5;
 
   get currentPage() {
-    return parseInt(this.info.page, 10);
+    return parseInt(this.args.info.page, 10);
   }
 
   get totalPages() {
-    return parseInt(this.info.totalPages, 10);
+    return parseInt(this.args.info.totalPages, 10);
   }
 
   get previousPage() {

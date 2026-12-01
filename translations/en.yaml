@@ -311,10 +311,6 @@ component:
       contact: Contact
       availableFrom: Available from
       noAds: There are no available rooms at the moment.
-  socialMediaButtons:
-    facebook: Like us on Facebook
-    instagram: Follow us on Instagram
-    youtube: Watch us on YouTube
   userComment:
     anonymous: Anonymous user
 mixin:

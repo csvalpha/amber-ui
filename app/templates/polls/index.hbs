@@ -25,7 +25,7 @@
     <LinkTo @route='polls.poll' @model={{poll.id}} data-test-poll-item={{true}}>
       <div class='row rtable-row'>
         <span class='col-12 col-md rtable-item'>
-          {{form/status-icon poll.form}}
+          <Form::StatusIcon @form={{poll.form}} />
           {{poll.question.question}}
         </span>
         <span class='col-8 col-md-3 text-muted rtable-item'>

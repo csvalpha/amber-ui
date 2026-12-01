@@ -1,47 +1,24 @@
-import Component from '@ember/component';
-import { computed } from '@ember/object';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
 
-const PermissionsTableItemComponent = Component.extend({
-  permission: null,
-  modelPermissions: null,
-  inheritedPermissions: [],
-  editable: null,
-  hasPermission: computed(
-    'permission',
-    'modelPermissions.@each.permission',
-    'modelPermissions.@each.model',
-    {
-      get() {
-        return this.modelPermissions.includes(this.permission);
-      },
-      set(key, value) {
-        if (value && !this.modelPermissions.includes(this.permission)) {
-          this.modelPermissions.pushObject(this.permission);
-        } else if (this.modelPermissions.includes(this.permission)) {
-          this.modelPermissions.removeObject(this.permission);
-        }
+export default class PermissionsTableItemComponent extends Component {
+  get hasPermission() {
+    return this.args.modelPermissions.includes(this.args.permission);
+  }
 
-        return value;
-      },
+  get hasInheritedPermission() {
+    return (this.args.inheritedPermissions ?? []).includes(
+      this.args.permission
+    );
+  }
+
+  @action
+  togglePermission(event) {
+    const { modelPermissions, permission } = this.args;
+    if (event.target.checked && !modelPermissions.includes(permission)) {
+      modelPermissions.pushObject(permission);
+    } else if (!event.target.checked && modelPermissions.includes(permission)) {
+      modelPermissions.removeObject(permission);
     }
-  ),
-  hasInheritedPermission: computed(
-    'permission',
-    'inheritedPermissions.@each.permission',
-    'inheritedPermissions.@each.model',
-    function () {
-      return this.inheritedPermissions.includes(this.permission);
-    }
-  ),
-});
-
-PermissionsTableItemComponent.reopenClass({
-  positionalParams: [
-    'permission',
-    'modelPermissions',
-    'editable',
-    'inheritedPermissions',
-  ],
-});
-
-export default PermissionsTableItemComponent;
+  }
+}

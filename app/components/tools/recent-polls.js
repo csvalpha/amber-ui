@@ -1,13 +1,11 @@
+import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
-import Component from '@ember/component';
-import { computed } from '@ember/object';
 
-export default Component.extend({
-  store: service(),
-  polls: computed(function () {
-    return this.store.query('poll', {
-      sort: '-created_at',
-      page: { number: '1', size: 5 },
-    });
-  }),
-});
+export default class ToolsRecentPollsComponent extends Component {
+  @service store;
+
+  polls = this.store.query('poll', {
+    sort: '-created_at',
+    page: { number: '1', size: 5 },
+  });
+}
