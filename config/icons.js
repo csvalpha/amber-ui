@@ -60,7 +60,6 @@ module.exports = function () {
       'person-circle-plus',
       'phone',
       'plus',
-      'print',
       'quote-left',
       'right-from-bracket',
       'right-to-bracket',
