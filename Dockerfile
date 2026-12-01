@@ -1,9 +1,11 @@
 FROM node:24.23.0-trixie@sha256:2d5b3bbabeb66d5e7085875cd770003ce5f8cb1fec00843ed6f48546a22cdc85 AS base
 
-# Chromium is needed to run the Ember tests in CI (testem launches it as "Chrome")
+# Chromium is needed to run the Ember tests in CI. testem's "Chrome" launcher
+# looks for google-chrome, so link Chromium under that name.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends chromium \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/* \
+  && ln -s /usr/bin/chromium /usr/bin/google-chrome
 
 ARG DEPLOY_TARGET='production'
 ARG BUILD_HASH='unknown'
