@@ -26,6 +26,17 @@
 
   {{#if this.newTagStyle }}
     <div class="photo-tag photo-tag--new" style={{ this.newTagStyle }}>
+      <div class="photo-tag-controls mb-2">
+        <label class="form-check form-check-inline">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            checked={{this.includeOldMembers}}
+            {{on 'change' this.toggleIncludeOldMembers}}
+          />
+          <span class="form-check-label">Oude leden meenemen</span>
+        </label>
+      </div>
       <PowerSelect
         @options={{this.users}}
         @onChange={{this.storeTag}}

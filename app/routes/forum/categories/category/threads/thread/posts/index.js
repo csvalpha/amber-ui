@@ -10,11 +10,13 @@ export default class PostsIndexRoute extends AuthenticatedRoute {
   @service fetch;
   @service router;
 
+  // `global: false` binds the shortcuts to the document instead of the body,
+  // so Mousetrap ignores them while typing in an input or textarea
   keyboardShortcuts = {
-    left: 'goToPreviousPage',
-    up: 'goToPreviousPage',
-    right: 'goToNextPage',
-    down: 'goToNextPage',
+    left: { action: 'goToPreviousPage', global: false },
+    up: { action: 'goToPreviousPage', global: false },
+    right: { action: 'goToNextPage', global: false },
+    down: { action: 'goToNextPage', global: false },
   };
 
   constructor() {
