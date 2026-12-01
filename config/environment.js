@@ -102,17 +102,16 @@ module.exports = function (environment) {
     ENV.APP.flashNoticeDefaultDuration = 1;
   }
 
-  ENV['@sentry/ember'] = {
-    sentry: {
-      dsn: 'https://invalid@sentry.io/12345', // invalid key, will be replaced when run as prod
-      environment: deployTarget,
-      release: process.env.BUILD_HASH,
-    },
+  ENV.sentry = {
+    dsn: 'https://invalid@sentry.io/12345', // invalid key, will be replaced when run as prod
+    environment: deployTarget,
+    // Sentry 11 crashes on boot when release is missing
+    release: process.env.BUILD_HASH || 'unknown',
   };
 
   if (environment === 'production') {
     // here you can enable a production-specific feature
-    ENV['@sentry/ember'].sentry.dsn =
+    ENV.sentry.dsn =
       'https://8936a95696f7453ab03e59264a7fede8@sentry.io/186017';
   }
 
