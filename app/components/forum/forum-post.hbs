@@ -72,7 +72,7 @@
             <FaIcon
               @icon='quote-left'
               class='link-highlight'
-              {{on 'click' quote}}
+              {{on 'click' this.quote}}
             />
           </span>
         {{/if}}
@@ -81,7 +81,7 @@
           <FaIcon
             @icon='code'
             class='link-highlight'
-            {{on 'click' toggleShowMarkdown}}
+            {{on 'click' this.toggleShowMarkdown}}
           />
         </span>
       </span>
