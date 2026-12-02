@@ -43,7 +43,7 @@
     "@sentry/ember": "^11.21.0",
     "bootstrap": "^5.2.3",
     "broccoli-asset-rev": "^3.0.0",
-    "ember-async-data": "^0.7.0",
+    "ember-async-data": "^2.0.1",
     "ember-auto-import": "^2.6.3",
     "ember-bootstrap": "^5.1.1",
     "ember-can": "^4.2.0",

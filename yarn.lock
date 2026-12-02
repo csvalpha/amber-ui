@@ -3634,6 +3634,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ember/test-waiters@npm:^4.1.0":
+  version: 4.1.2
+  resolution: "@ember/test-waiters@npm:4.1.2"
+  dependencies:
+    "@embroider/addon-shim": ^1.9.0
+  checksum: 3b96a9a8dd9951e91fd66629c953789a1de43011eeb0ab9cbe3ab9872ccfe858f3361101d90a30c2db0984d4da93edac91f02935d75207a4d06d7643c0196744
+  languageName: node
+  linkType: hard
+
 "@embroider/addon-shim@npm:^1.0.0":
   version: 1.6.0
   resolution: "@embroider/addon-shim@npm:1.6.0"
@@ -5814,7 +5823,7 @@ __metadata:
     "@sentry/ember": ^11.21.0
     bootstrap: ^5.2.3
     broccoli-asset-rev: ^3.0.0
-    ember-async-data: ^0.7.0
+    ember-async-data: ^2.0.1
     ember-auto-import: ^2.6.3
     ember-bootstrap: ^5.1.1
     ember-can: ^4.2.0
@@ -10911,13 +10920,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-async-data@npm:^0.7.0":
-  version: 0.7.0
-  resolution: "ember-async-data@npm:0.7.0"
+"ember-async-data@npm:^2.0.1":
+  version: 2.0.1
+  resolution: "ember-async-data@npm:2.0.1"
   dependencies:
-    "@ember/test-waiters": ^3.0.0
-    "@embroider/addon-shim": ^1.8.3
-  checksum: c6311efa90462c6c28c73c3babeda5afb4996b6af1496f06608f630fa69b117de1e6443ea56e19307102106e1e50fb6b57f23a22b1f4d73518289cc4ee125bb3
+    "@ember/test-waiters": ^4.1.0
+    "@embroider/addon-shim": ^1.10.0
+    decorator-transforms: ^2.2.2
+  checksum: 168ea2f61f48804e06e846356234bcd9a12bf23e2dd20265f788ecaf726d920f82dddd3d879e6e8ba0ab0a528ad9f87cc84e65a201ad186ce2eddcb2f1653135
   languageName: node
   linkType: hard
 
