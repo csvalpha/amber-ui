@@ -3686,12 +3686,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember/string@npm:^3.0.1":
-  version: 3.1.1
-  resolution: "@ember/string@npm:3.1.1"
-  dependencies:
-    ember-cli-babel: ^7.26.6
-  checksum: a2496735cb8cfc2d9484f7756fbb3e528db0a9bdf3acc8e86cc56491302777d806d1039186bf6c045aa3e40e464fd8d1cdac89fe97da274f3200844a7d3162c9
+"@ember/string@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "@ember/string@npm:4.0.1"
+  checksum: 3a5288847073929f08bdcc1fc71e266c19890463ff604c2f8b78ec58baee1856f6fd3347a8bb4b894a822b7fdb8fb7dae45241d83396bb9ae69f2ca8e8f2bd1e
   languageName: node
   linkType: hard
 
@@ -5920,7 +5918,7 @@ __metadata:
     "@babel/plugin-proposal-decorators": ^7.21.0
     "@ember/optional-features": ^2.0.0
     "@ember/render-modifiers": ^4.0.0
-    "@ember/string": ^3.0.1
+    "@ember/string": ^4.0.1
     "@ember/test-helpers": ^2.9.3
     "@faker-js/faker": ^10.0.0
     "@fortawesome/ember-fontawesome": ^3.1.1
