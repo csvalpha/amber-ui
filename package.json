@@ -43,7 +43,6 @@
     "@sentry/ember": "^11.21.0",
     "bootstrap": "^5.2.3",
     "broccoli-asset-rev": "^3.0.0",
-    "ember-async-data": "^0.7.0",
     "ember-auto-import": "^2.6.3",
     "ember-bootstrap": "^5.1.1",
     "ember-can": "^8.0.0",
@@ -116,7 +115,6 @@
     "stylelint-config-standard": "^41.1.0",
     "stylelint-order": "^9.0.0",
     "stylelint-scss": "^7.5.0",
-    "tracked-built-ins": "^3.1.1",
     "webpack": "^5.78.0"
   },
   "resolutions": {
