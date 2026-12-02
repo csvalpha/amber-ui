@@ -1,44 +1,37 @@
+import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
-import Component from '@ember/component';
-import EmberObject, { computed } from '@ember/object';
+import { tracked } from '@glimmer/tracking';
 
-export default Component.extend({
-  store: service(),
-  editable: false,
-  modelName: null,
-  modelPermissions: null,
-  inheritedPermissions: [],
-  permissions: computed(function () {
-    return this.store.findAll('permission');
-  }),
-  groupedPermissions: computed(
-    'permissions',
-    'permissions.@each.model',
-    'permissions.@each.action',
-    function () {
-      const groups = [];
+export default class PermissionsTableComponent extends Component {
+  @service store;
 
-      this.permissions.then((permissions) => {
-        permissions.forEach((permission) => {
-          const permissionModel = permission.get('model');
-          const modelGroup = groups.findBy('model', permissionModel);
+  @tracked permissions = [];
 
-          if (!modelGroup) {
-            groups.pushObject(
-              EmberObject.create({
-                model: permissionModel,
-                permissions: [],
-              })
-            );
-          }
+  constructor() {
+    super(...arguments);
+    this.loadPermissions();
+  }
 
-          groups
-            .findBy('model', permissionModel)
-            .permissions.pushObject(permission);
-        });
-      });
-
-      return groups;
+  async loadPermissions() {
+    const permissions = await this.store.findAll('permission');
+    if (!this.isDestroying && !this.isDestroyed) {
+      this.permissions = permissions;
     }
-  ),
-});
+  }
+
+  get groupedPermissions() {
+    const groups = [];
+    this.permissions.forEach((permission) => {
+      const model = permission.get('model');
+      let group = groups.find((modelGroup) => modelGroup.model === model);
+      if (!group) {
+        group = { model, permissions: [] };
+        groups.push(group);
+      }
+
+      group.permissions.push(permission);
+    });
+
+    return groups;
+  }
+}

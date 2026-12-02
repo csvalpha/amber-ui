@@ -1,8 +1,8 @@
-import { Factory, trait } from 'ember-cli-mirage';
+import { Factory, trait } from 'miragejs';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
-  name: faker.name.jobArea,
+  name: faker.person.jobArea,
   amountOfThreads: 0,
   withThreads: trait({
     amountOfThreads: 6,

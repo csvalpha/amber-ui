@@ -1,5 +1,7 @@
+{{! Whole-card click target (mouse convenience); the buttons and links inside are the accessible ones }}
+{{! template-lint-disable no-invalid-interactive }}
 <div class="position-relative photo-tags 
-  {{if showTags 'photo-tags--show'}}" 
+  {{if this.showTags 'photo-tags--show'}}" 
   {{on 'click' this.addTag}}
   {{did-insert this.addCloseAddTagListener}}
   {{will-destroy this.removeCloseAddTagListener}}

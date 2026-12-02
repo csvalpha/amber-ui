@@ -5,7 +5,7 @@
 >
   <div class='card' data-test-article-card>
     <div class='card-header card-header--overlay'>
-      <img
+      <img alt='' role='presentation'
         itemprop='image'
         class='card-img-top'
         src={{@article.coverPhotoUrlOrDefault}}
@@ -16,10 +16,9 @@
           <div class='hidden-xs-down'>
             <img
               src='{{@article.avatarThumbUrlOrDefault}}'
-              class='profile-picture-medium profile-picture-margin'
+              class='profile-picture-medium profile-picture-margin d-inline'
               alt='{{@article.authorName}}'
               height='60px'
-              style='display: inline;'
             />
           </div>
         {{/if}}
@@ -72,22 +71,19 @@
         {{#if @showExcerpt}}
           {{clean-markdown @article.excerpt}}
         {{else}}
-          {{markdown-to-html
-            @article.contentCamofied
-            extensions='youtubeEmbed bootstrapTable'
-          }}
+          <MarkdownToHtml @markdown={{@article.contentCamofied}} @extensions='youtubeEmbed bootstrapTable' />
         {{/if}}
       </p>
       <meta
         itemprop='dateModified'
         content={{moment-format @article.updatedAt}}
       />
-      <meta
+      <span
         itemprop='publisher'
         itemscope
         itemtype='https://schema.org/Organization'
         itemref='organisation-alpha'
-      />
+      ></span>
     </div>
 
     <div class='card-footer'>

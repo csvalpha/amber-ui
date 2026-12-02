@@ -1,15 +1,16 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <div class='row'>
-  {{#each model as |vacancy|}}
+  {{#each this.model as |vacancy|}}
     <div class='article-col col-md-6 mb-3'>
       <LinkTo @route='vacancies.vacancy' @model={{vacancy.id}}>
         <div class='article-card d-flex'>
           <div class='card mb-0'>
             <div class='card-header card-header--overlay'>
               <img
+                alt='' role='presentation'
                 itemprop='image'
                 class='card-img-top'
                 src={{vacancy.coverPhotoUrlOrDefault}}
@@ -19,10 +20,9 @@
                 <div class='hidden-xs-down'>
                   <img
                     src='{{vacancy.avatarThumbUrlOrDefault}}'
-                    class='profile-picture-medium profile-picture-margin'
+                    class='profile-picture-medium profile-picture-margin d-inline'
                     alt='{{vacancy.authorName}}'
                     height='60px'
-                    style='display: inline;'
                   />
                 </div>
 
@@ -71,24 +71,26 @@
               <div class='card-text pb-2 h-100 d-flex flex-column' itemprop='vacancyBody'>
                 {{! Table without style }}
                 <table class='mb-4'>
-                  {{#if vacancy.deadline}}
-                    <tr>
-                      <th class="pe-3">Deadline:</th>
-                      <td>{{moment-format vacancy.deadline 'DD-MM-YYYY'}}</td>
-                    </tr>
-                  {{/if}}
-                  {{#if vacancy.workload}}
-                    <tr>
-                      <th class="pe-3">Werklast:</th>
-                      <td>{{vacancy.workload}}</td>
-                    </tr>
-                  {{/if}}
-                  {{#if vacancy.workloadPeak}}
-                    <tr>
-                      <th class="pe-3">Piekmoment:</th>
-                      <td>{{vacancy.workloadPeak}}</td>
-                    </tr>
-                  {{/if}}
+                  <tbody>
+                    {{#if vacancy.deadline}}
+                      <tr>
+                        <th class="pe-3">Deadline:</th>
+                        <td>{{moment-format vacancy.deadline 'DD-MM-YYYY'}}</td>
+                      </tr>
+                    {{/if}}
+                    {{#if vacancy.workload}}
+                      <tr>
+                        <th class="pe-3">Werklast:</th>
+                        <td>{{vacancy.workload}}</td>
+                      </tr>
+                    {{/if}}
+                    {{#if vacancy.workloadPeak}}
+                      <tr>
+                        <th class="pe-3">Piekmoment:</th>
+                        <td>{{vacancy.workloadPeak}}</td>
+                      </tr>
+                    {{/if}}
+                  </tbody>
                 </table>
                 <div class="flex-grow-1" />
                 <LinkTo
@@ -106,7 +108,7 @@
     </div>
   {{/each}}
 
-  {{#if (eq model.length 0)}}
+  {{#if (eq this.model.length 0)}}
     <div class='col-12'>
       <div class='alert alert-warning' role='alert'>
         Momenteel zijn er geen vacatures.
@@ -116,5 +118,5 @@
 </div>
 
 <div class='row justify-content-center'>
-  <PageNumbers @info={{model.meta}} />
+  <PageNumbers @info={{this.model.meta}} />
 </div>

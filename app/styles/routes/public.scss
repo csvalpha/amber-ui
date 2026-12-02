@@ -2,7 +2,7 @@
   .public-title {
     margin-bottom: 1rem;
     text-align: center;
-    font-family: "Libre Franklin", sans-serif;
+    font-family: 'Libre Franklin', sans-serif;
     font-size: 3rem;
 
     &.public-title-smaller {
@@ -26,21 +26,22 @@
     font-size: 1.2rem;
   }
 
-  .red-container{
+  .red-container {
     position: relative;
     left: 50%;
     margin-left: -50vw;
-    background: linear-gradient(90deg, rgba(0 0 0 / 40%) 0%, $brand-secondary 100%), $brand-secondary;
+    background: linear-gradient(90deg, rgb(0 0 0 / 40%) 0%, $brand-secondary 100%), $brand-secondary;
     padding: 1rem;
     width: 100vw;
     max-width: 100vw;
 
 
-    .public-title,.public-title-smaller{
+    .public-title,
+    .public-title-smaller {
       color: $brand-cream;
     }
 
-    .public-title-border{
+    .public-title-border {
       border-color: $brand-primary-dark;
     }
   }

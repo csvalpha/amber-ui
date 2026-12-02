@@ -19,7 +19,7 @@ $card-border: 0 solid $gray-300;
   margin-bottom: $card-spacer-y;
   border: $card-border;
   box-shadow: $card-box-shadow;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 
   &:hover {
     text-decoration: none;
@@ -28,7 +28,7 @@ $card-border: 0 solid $gray-300;
 }
 
 .card-text {
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 
   img {
     max-width: 100%;

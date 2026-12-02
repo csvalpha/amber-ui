@@ -33,8 +33,6 @@
 @import 'components/public/index/sponsor-banner';
 @import 'components/public/index/youtube-videos';
 @import 'components/sidebar';
-@import 'components/social-media-buttons';
-@import 'components/tools/room-presence';
 @import 'components/tools/upcoming-birthdays';
 @import 'components/tools/upcoming-activities';
 @import 'components/tools/forum-tool';
@@ -63,7 +61,6 @@
 // The styling is used in one route only
 // The filename should have the same name as the route
 @import 'routes/418-im-a-teapot';
-@import 'routes/activities/print-enrolled';
 @import 'routes/articles';
 @import 'routes/groups';
 @import 'routes/index';

@@ -1,6 +1,6 @@
+import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
-import Component from '@ember/component';
 
-export default Component.extend({
-  session: service('session'),
-});
+export default class FooterNavComponent extends Component {
+  @service session;
+}

@@ -1,27 +1,28 @@
-import Component from '@ember/component';
-import { action, set } from '@ember/object';
+import Component from '@glimmer/component';
+import { action } from '@ember/object';
+import { tracked } from '@glimmer/tracking';
 
 export default class MdEditorToolbarComponent extends Component {
-  modalOpen = false;
-  modalOption = null;
-  modalInput = null;
-
-  @action
-  toggleEditMode() {
-    this.toggleProperty('editMode');
-  }
+  @tracked modalOpen = false;
+  @tracked modalOption = null;
+  @tracked modalInput = null;
 
   @action
   openModal(option) {
-    set(this, 'modalOpen', true);
-    set(this, 'modalOption', option);
+    this.modalOpen = true;
+    this.modalOption = option;
+  }
+
+  @action
+  closeModal() {
+    this.modalOpen = false;
   }
 
   @action
   submitModal() {
-    this.applyStyleOption(this.modalOption, this.modalInput);
-    set(this, 'modalOpen', false);
-    set(this, 'modalInput', null);
+    this.args.applyStyleOption(this.modalOption, this.modalInput);
+    this.modalOpen = false;
+    this.modalInput = null;
   }
 
   styleOptions = {

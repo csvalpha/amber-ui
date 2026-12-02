@@ -1,6 +1,6 @@
 <h5>Privacyinstellingen</h5>
 <form class='form' {{on 'submit' (prevent-default @onSubmit)}}>
-  {{#if isOwnUser}}
+  {{#if this.isOwnUser}}
     <div class='mb-3 row align-items-center'>
       <label class='col-sm-6 col-form-label form-label'>
         Profieldetails (contactgegevens, studie, geboortedatum en dieetwensen)
@@ -8,11 +8,12 @@
       </label>
       <div class='col-sm-6'>
         <Input::SelectInput
-          @class='form-control'
+          class='form-control'
           @required={{true}}
-          @options={{userDetailsPreferenceTypes}}
+          @options={{this.userDetailsPreferenceTypes}}
           @placeholder=''
           @value={{@model.userDetailsSharingPreference}}
+          @onChange={{fn (mut @model.userDetailsSharingPreference)}}
         />
       </div>
     </div>
@@ -26,7 +27,7 @@
         <Input
           @type='checkbox'
           @checked={{@model.allowSofiaSharing}}
-          disabled={{canChangeSofiaSettings}}
+          disabled={{this.canChangeSofiaSettings}}
           class='form-check-input'
           id="share-with-streep-check"
         />
@@ -46,14 +47,15 @@
       Mediabeleidvoorkeur
     </label>
     <div class='col-sm-6'>
-      {{input/select-input
-        data-test-picturePublicationPreferenceTypes=true
+      <Input::SelectInput
+        data-test-picturePublicationPreferenceTypes
         class='form-control'
-        required=true
-        options=picturePublicationPreferenceTypes
-        placeholder='Mediabeleidvoorkeur'
-        value=@model.picturePublicationPreference
-      }}
+        @required={{true}}
+        @options={{this.picturePublicationPreferenceTypes}}
+        @placeholder='Mediabeleidvoorkeur'
+        @value={{@model.picturePublicationPreference}}
+        @onChange={{fn (mut @model.picturePublicationPreference)}}
+      />
     </div>
   </div>
 
@@ -62,13 +64,13 @@
       Gegevens mogen gedeeld worden met IFES
     </label>
     <div class='col-2 col-sm-6'>
-      {{input
-        data-test-ifesDataSharingPreference=true
-        type='checkbox'
-        checked=@model.ifesDataSharingPreference
+      <Input
+        data-test-ifesDataSharingPreference
+        @type='checkbox'
+        @checked={{@model.ifesDataSharingPreference}}
         class='form-check-input'
         id="share-with-ifes-check"
-      }}
+      />
     </div>
   </div>
 
@@ -77,17 +79,17 @@
       Gegevens (naam, afbeelding, studie) mogen gedeeld worden in de almanak
     </label>
     <div class='col-2 col-sm-6'>
-      {{input
-        data-test-infoInAlmanak=true
-        type='checkbox'
-        checked=@model.infoInAlmanak
+      <Input
+        data-test-infoInAlmanak
+        @type='checkbox'
+        @checked={{@model.infoInAlmanak}}
         class='form-check-input'
         id="share-with-almanak-check"
-      }}
+      />
     </div>
   </div>
 
-  {{#if formActionsVisible}}
+  {{#if this.formActionsVisible}}
     <ModelForm::FormActions
       @errors={{@model.errors}}
       @errorMessage={{this.errorMessage}}

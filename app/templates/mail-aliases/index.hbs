@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -24,7 +24,7 @@
     <span class='col-2'> Laatst ontvangen </span>
   </div>
 
-  {{#each model as |mailAlias|}}
+  {{#each this.model as |mailAlias|}}
     <LinkTo @route='mail-aliases.mail-alias' @model={{mailAlias.id}}>
       <div class='row rtable-row'>
         <span class='col-12 col-md-3 rtable-item'> {{mailAlias.email}} </span>
@@ -44,7 +44,7 @@
           <span class='d-inline d-md-none text-muted'>
             SMTP:
           </span>
-          {{boolean-tag mailAlias.smtpEnabled}}
+          <BooleanTag @value={{mailAlias.smtpEnabled}} />
         </span>
 
         <span class='col-12 col-md-2 rtable-item'>

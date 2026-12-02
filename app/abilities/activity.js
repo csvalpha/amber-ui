@@ -1,7 +1,10 @@
 import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
+import { inject as service } from '@ember/service';
 
 export default class Activity extends Ability {
+  @service session;
+
   get canCreate() {
     return this.session.hasPermission('activity.create');
   }
@@ -27,19 +30,6 @@ export default class Activity extends Ability {
       this.session.hasPermission('activity.update') ||
       this.isActivityOwner(this.model)
     );
-  }
-
-  get canGenerateAlias() {
-    const { form } = this.model;
-    return (
-      !isNone(form) &&
-      form.get('hasResponses') &&
-      this.isActivityOwner(this.model)
-    );
-  }
-
-  get canPrintEnrolledMembers() {
-    return this.canGenerateAlias;
   }
 
   isActivityOwner(activity) {

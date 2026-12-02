@@ -1,4 +1,19 @@
-export default function () {
+import {
+  discoverEmberDataModels,
+  applyEmberDataSerializers,
+} from 'ember-cli-mirage';
+import { createServer } from 'miragejs';
+
+export default function (config) {
+  return createServer({
+    ...config,
+    models: { ...discoverEmberDataModels(config.store), ...config.models },
+    serializers: applyEmberDataSerializers(config.serializers),
+    routes,
+  });
+}
+
+function routes() {
   this.passthrough('/write-coverage');
 
   this.namespace = '/api/v1';
@@ -30,8 +45,6 @@ export default function () {
   this.resource('activities');
   this.resource('daily_verse');
   this.resource('groups');
-  this.resource('board_room_presences');
-  this.resource('study_room_presences');
   this.resource('photo_albums');
   this.resource('photo_comments');
   this.resource('photo_tags');

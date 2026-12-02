@@ -46,9 +46,9 @@ export default class Thread extends Model {
 
   set isOpen(value) {
     if (value) {
-      this.set('closedAt', null);
+      this.closedAt = null;
     } else {
-      this.set('closedAt', new Date());
+      this.closedAt = new Date();
     }
   }
 

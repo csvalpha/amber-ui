@@ -1,4 +1,4 @@
-{{#if session.isAuthenticated}}
+{{#if this.session.isAuthenticated}}
   <Index::Authenticated @articles={{this.model}} />
 {{else}}
   <Index::Public />

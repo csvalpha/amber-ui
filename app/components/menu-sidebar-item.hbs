@@ -1,19 +1,23 @@
-{{#if hasPermission}}
-  <div {{on 'mouseover' this.showPopup}} {{on 'mouseout' this.hidePopup}}>
-    {{#if (and link linkArgument)}}
+{{#if @hasPermission}}
+  <div role='button'
+    {{on 'mouseover' this.showPopup}}
+    {{on 'mouseout' this.hidePopup}}
+    ...attributes
+  >
+    {{#if (and @link @linkArgument)}}
       <LinkTo
-        @route={{link}}
-        @model={{linkArgument}}
+        @route={{@link}}
+        @model={{@linkArgument}}
         {{on 'click' this.closeAfterNavigation}}
       >
-        <MenuSidebarLink @minor={{minor}} @title={{title}} @icon={{icon}} />
+        <MenuSidebarLink @minor={{@minor}} @title={{@title}} @icon={{@icon}} />
       </LinkTo>
-    {{else if link}}
-      <LinkTo @route={{link}} {{on 'click' this.closeAfterNavigation}}>
-        <MenuSidebarLink @minor={{minor}} @title={{title}} @icon={{icon}} />
+    {{else if @link}}
+      <LinkTo @route={{@link}} {{on 'click' this.closeAfterNavigation}}>
+        <MenuSidebarLink @minor={{@minor}} @title={{@title}} @icon={{@icon}} />
       </LinkTo>
     {{else}}
-      <MenuSidebarLink @minor={{minor}} @title={{title}} @icon={{icon}} />
+      <MenuSidebarLink @minor={{@minor}} @title={{@title}} @icon={{@icon}} />
     {{/if}}
   </div>
 {{/if}}

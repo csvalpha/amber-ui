@@ -1,7 +1,7 @@
-import { Factory } from 'ember-cli-mirage';
+import { Factory } from 'miragejs';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
   option: faker.lorem.sentence,
-  position: faker.datatype.number,
+  position: faker.number.int,
 });

@@ -14,7 +14,7 @@
     <button {{on "click" this.cancel}} type="button" class='btn btn-default'>
       Annuleren
     </button>
-    {{#if errorMessage}}
+    {{#if this.errorMessage}}
       <div class='text-danger'>{{this.errorMessage}}</div>
     {{/if}}
   </div>

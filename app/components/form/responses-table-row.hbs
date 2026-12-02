@@ -1,44 +1,46 @@
-{{#if showCheckbox}}
-  <td>
-    <FaIcon @icon='square' @prefix='far' />
-  </td>
-{{/if}}
-
-<td>
-  {{#if (can 'destroy form/response')}}
-    {{#if response.form.canRespond}}
-      <LinkTo
-        @route='form.responses.response.destroy'
-        @model={{response.id}}
-        class='no-print'
-      >
-        <FaIcon @icon='trash' />
-      </LinkTo>
-    {{/if}}
+<tr ...attributes>
+  {{#if @showCheckbox}}
+    <td>
+      <FaIcon @icon='square' @prefix='far' />
+    </td>
   {{/if}}
 
-  <LinkTo @route='users.user' @model={{response.user.id}}>
-    {{response.user.fullNameWithNickname}}
-  </LinkTo>
-</td>
-
-{{#each form.sortedQuestions as |question|}}
   <td>
-    {{#let (load response.groupedAnswersPromise) as |groupedAnswers|}}
-      {{#let groupedAnswers.value as |answers|}}
-        {{#each (get answers question.id) as |answer|}}
-          <p> {{if answer.option answer.option.option answer.answer}} </p>
-        {{/each}}
+    {{#if (can 'destroy form/response')}}
+      {{#if @response.form.canRespond}}
+        <LinkTo
+          @route='form.responses.response.destroy'
+          @model={{@response.id}}
+          class='no-print'
+        >
+          <FaIcon @icon='trash' />
+        </LinkTo>
+      {{/if}}
+    {{/if}}
+
+    <LinkTo @route='users.user' @model={{@response.user.id}}>
+      {{@response.user.fullNameWithNickname}}
+    </LinkTo>
+  </td>
+
+  {{#each @form.sortedQuestions as |question|}}
+    <td>
+      {{#let (load @response.groupedAnswersPromise) as |groupedAnswers|}}
+        {{#let groupedAnswers.value as |answers|}}
+          {{#each (get answers question.id) as |answer|}}
+            <p> {{if answer.option answer.option.option answer.answer}} </p>
+          {{/each}}
+        {{/let}}
       {{/let}}
-    {{/let}}
-  </td>
-{{/each}}
+    </td>
+  {{/each}}
 
-{{#if showAllergyInfo}}
-  <td>
-    {{response.user.foodPreferences}}
-  </td>
-  <td>
-    {{boolean-tag response.user.vegetarian}}
-  </td>
-{{/if}}
+  {{#if @showAllergyInfo}}
+    <td>
+      {{@response.user.foodPreferences}}
+    </td>
+    <td>
+      <BooleanTag @value={{@response.user.vegetarian}} />
+    </td>
+  {{/if}}
+</tr>

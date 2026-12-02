@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <TabbedView @tabItems={{this.tabItems}}>
@@ -7,24 +7,26 @@
     <div class='col'>
       <ul class='nav nav-tabs d-flex'>
         <li class='nav-item'>
-          <a
+          <button
+            type='button'
             class='nav-link
               {{if this.currentMembershipsSelected "active"}}
-              {{if (not this.currentMembershipsExist) "disabled"}}'
-            {{on 'click' selectCurrentMemberships}}
+              {{unless this.currentMembershipsExist "disabled"}}'
+            {{on 'click' this.selectCurrentMemberships}}
           >
             Huidige groepen
-          </a>
+          </button>
         </li>
         <li class='nav-item'>
-          <a
+          <button
+            type='button'
             class='nav-link
               {{if this.oldMembershipsSelected "active"}}
-              {{if (not this.oldMembershipsExist) "disabled"}}'
-            {{on 'click' selectOldMemberships}}
+              {{unless this.oldMembershipsExist "disabled"}}'
+            {{on 'click' this.selectOldMemberships}}
           >
             Voorheen
-          </a>
+          </button>
         </li>
         <div class="flex-grow-1 d-flex justify-content-end">
           <FilterBar
@@ -41,7 +43,7 @@
             <div class='form-check'>
               <Input
                 @type='checkbox'
-                @checked={{showAdministrativeGroups}}
+                @checked={{this.showAdministrativeGroups}}
                 class='form-check-input'
                 id="show-administrative-groups-check"
               />
@@ -56,7 +58,7 @@
   </div>
 
   <div class='card-body row'>
-    {{#each filteredModelsWithAdministrative as |membership|}}
+    {{#each this.filteredModelsWithAdministrative as |membership|}}
       <LinkTo
         @route='groups.group'
         @model={{membership.group.id}}

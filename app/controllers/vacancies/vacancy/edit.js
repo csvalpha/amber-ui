@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 
 export default class VacancyEditController extends EditController {
+  @service store;
   @service abilities;
   @service session;
 

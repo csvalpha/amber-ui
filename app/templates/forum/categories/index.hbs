@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <div class='card'>
@@ -16,7 +16,7 @@
     >
       <div class='row rtable-row'>
         <span class='col-12 col-md rtable-item'>
-          {{forum/status-icon thread}}
+          <Forum::StatusIcon @thread={{thread}} />
           {{thread.title}}
         </span>
         <span class='col-6 col-md-3 text-muted rtable-item'>

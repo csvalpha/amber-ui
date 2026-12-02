@@ -1,4 +1,4 @@
-import { Factory } from 'ember-cli-mirage';
+import { Factory } from 'miragejs';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
@@ -12,6 +12,6 @@ export default Factory.extend({
       return (index === !0 ? '-' : '') + char.toLowerCase();
     });
   },
-  createdAt: () => faker.date.recent(14),
+  createdAt: () => faker.date.recent({ days: 14 }),
   publiclyVisible: false,
 });

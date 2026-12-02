@@ -7,15 +7,15 @@
       Weet je zeker dat je deze gebruiker wil verwijderen?
     </p>
 
-    {{#if errorMessage}}
+    {{#if this.errorMessage}}
       <div class='text-danger'>{{this.errorMessage}}</div>
     {{/if}}
   </div>
   <div class='card-footer'>
-    <button {{on 'click' destroyModel}} class='btn btn-danger' type='button'>
+    <button {{on 'click' this.destroyModel}} class='btn btn-danger' type='button'>
       Verwijderen
     </button>
-    <button {{on 'click' cancel}} class="btn btn-default" type="button">Annuleren</button>
+    <button {{on 'click' this.cancel}} class="btn btn-default" type="button">Annuleren</button>
   </div>
 </div>
 
@@ -25,90 +25,92 @@
   </div>
   <div class='table-responsive'>
     <table class='table table-striped'>
-      <tr>
-        <td>Id</td>
-        <td>{{@model.id}}</td>
-      </tr>
-      <tr>
-        <td>Gebruikersnaam</td>
-        <td>{{@model.username}}</td>
-      </tr>
-      <tr>
-        <td>Email</td>
-        <td>{{@model.email}}</td>
-      </tr>
-      <tr>
-        <td>Voornaam</td>
-        <td>{{@model.firstName}}</td>
-      </tr>
-      <tr>
-        <td>Tussenvoegsel</td>
-        <td>{{@model.lastNamePrefix}}</td>
-      </tr>
-      <tr>
-        <td>Achternaam</td>
-        <td>{{@model.lastName}}</td>
-      </tr>
-      <tr>
-        <td>Bijnaam</td>
-        <td>{{@model.nickname}}</td>
-      </tr>
-      <tr>
-        <td>Geboortedatum</td>
-        <td>{{@model.birthday}}</td>
-      </tr>
-      <tr>
-        <td>Adres</td>
-        <td>{{@model.address}}</td>
-      </tr>
-      <tr>
-        <td>Postcode</td>
-        <td>{{@model.postcode}}</td>
-      </tr>
-      <tr>
-        <td>Stad</td>
-        <td>{{@model.city}}</td>
-      </tr>
-      <tr>
-        <td>Telefoon</td>
-        <td>{{@model.phoneNumber}}</td>
-      </tr>
-      <tr>
-        <td>Allergiën</td>
-        <td>{{@model.foodPreferences}}</td>
-      </tr>
-      <tr>
-        <td>IBAN</td>
-        <td>{{@model.iban}}</td>
-      </tr>
-      <tr>
-        <td>IBAN houder</td>
-        <td>{{@model.ibanHolder}}</td>
-      </tr>
-      <tr>
-        <td>Studie</td>
-        <td>{{@model.study}}</td>
-      </tr>
-      <tr>
-        <td>Start studie</td>
-        <td>{{@model.startStudy}}</td>
-      </tr>
-      <tr>
-        <td>Ingeschakeld</td>
-        <td>{{@model.enabled}}</td>
-      </tr>
-      <tr>
-        <td>Activatiedatum</td>
-        <td>{{@model.activatedAt}}</td>
-      </tr>
-      <tr>
-        <td>Aangemaakt</td>
-        <td>{{@model.createdAt}}</td>
-      </tr>
-      <tr>
-        <td>Laatst gewijzigd</td>
-        <td>{{@model.updatedAt}}</td>
-      </tr>
+      <tbody>
+        <tr>
+          <td>Id</td>
+          <td>{{@model.id}}</td>
+        </tr>
+        <tr>
+          <td>Gebruikersnaam</td>
+          <td>{{@model.username}}</td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td>{{@model.email}}</td>
+        </tr>
+        <tr>
+          <td>Voornaam</td>
+          <td>{{@model.firstName}}</td>
+        </tr>
+        <tr>
+          <td>Tussenvoegsel</td>
+          <td>{{@model.lastNamePrefix}}</td>
+        </tr>
+        <tr>
+          <td>Achternaam</td>
+          <td>{{@model.lastName}}</td>
+        </tr>
+        <tr>
+          <td>Bijnaam</td>
+          <td>{{@model.nickname}}</td>
+        </tr>
+        <tr>
+          <td>Geboortedatum</td>
+          <td>{{@model.birthday}}</td>
+        </tr>
+        <tr>
+          <td>Adres</td>
+          <td>{{@model.address}}</td>
+        </tr>
+        <tr>
+          <td>Postcode</td>
+          <td>{{@model.postcode}}</td>
+        </tr>
+        <tr>
+          <td>Stad</td>
+          <td>{{@model.city}}</td>
+        </tr>
+        <tr>
+          <td>Telefoon</td>
+          <td>{{@model.phoneNumber}}</td>
+        </tr>
+        <tr>
+          <td>Allergiën</td>
+          <td>{{@model.foodPreferences}}</td>
+        </tr>
+        <tr>
+          <td>IBAN</td>
+          <td>{{@model.iban}}</td>
+        </tr>
+        <tr>
+          <td>IBAN houder</td>
+          <td>{{@model.ibanHolder}}</td>
+        </tr>
+        <tr>
+          <td>Studie</td>
+          <td>{{@model.study}}</td>
+        </tr>
+        <tr>
+          <td>Start studie</td>
+          <td>{{@model.startStudy}}</td>
+        </tr>
+        <tr>
+          <td>Ingeschakeld</td>
+          <td>{{@model.enabled}}</td>
+        </tr>
+        <tr>
+          <td>Activatiedatum</td>
+          <td>{{@model.activatedAt}}</td>
+        </tr>
+        <tr>
+          <td>Aangemaakt</td>
+          <td>{{@model.createdAt}}</td>
+        </tr>
+        <tr>
+          <td>Laatst gewijzigd</td>
+          <td>{{@model.updatedAt}}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </div>

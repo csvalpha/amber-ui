@@ -1,16 +1,16 @@
-<div class='btn-toolbar' role='toolbar' aria-label='Editor toolbar'>
+<div class='btn-toolbar' role='toolbar' aria-label='Editor toolbar' ...attributes>
   <div class='btn-group' role='group'>
     <button
       type='button'
       class='btn btn-secondary'
-      {{on 'click' this.toggleEditMode}}
+      {{on 'click' @toggleEditMode}}
     >
-      {{if editMode 'Voorbeeld' 'Bewerk'}}
+      {{if @editMode 'Voorbeeld' 'Bewerk'}}
     </button>
   </div>
 
-  {{#if editMode}}
-    {{#each styleOptions.groups as |group|}}
+  {{#if @editMode}}
+    {{#each this.styleOptions.groups as |group|}}
       {{#if group.dropdown}}
         <BsDropdown as |dd|>
           <dd.button @type='secondary'>
@@ -23,7 +23,7 @@
                 <button
                   type='button'
                   class='dropdown-item'
-                  {{on 'click' (fn this.applyStyleOption opt)}}
+                  {{on 'click' (fn @applyStyleOption opt)}}
                 >
                   <FaIcon
                     @icon={{opt.faIconName}}
@@ -57,7 +57,7 @@
                 type='button'
                 class='btn btn-secondary'
                 title='{{opt.name}}'
-                {{on 'click' (fn this.applyStyleOption opt)}}
+                {{on 'click' (fn @applyStyleOption opt)}}
               >
                 <FaIcon @icon={{opt.faIconName}} @prefix={{opt.faIconPrefix}} />
               </button>
@@ -69,34 +69,38 @@
   {{/if}}
 
   <div class='btn-group'>
-    <a href='https://commonmark.org/help/' target='_blank'>
-      <button type='button' class='btn btn-secondary' title='Help'>
-        <FaIcon @icon='circle-question' />
-      </button>
+    <a
+      href='https://commonmark.org/help/'
+      target='_blank'
+      rel='noopener noreferrer'
+      class='btn btn-secondary'
+      title='Help'
+    >
+      <FaIcon @icon='circle-question' />
     </a>
   </div>
 </div>
 
 <BsModal
   @onSubmit={{this.submitModal}}
-  @onHidden={{fn (mut modalOpen) false}}
+  @onHidden={{this.closeModal}}
   @fade={{true}}
-  @open={{modalOpen}} as |Modal|
+  @open={{this.modalOpen}} as |Modal|
 >
   <Modal.header>
-    <h4 class="modal-title">{{modalOption.name}}</h4>
+    <h4 class="modal-title">{{this.modalOption.name}}</h4>
   </Modal.header>
   <Modal.body>
-    {{modalOption.modal.question}}
+    {{this.modalOption.modal.question}}
     <br />
     <Input
       @type='text'
       class='form-control'
       id='md-editor-modal-input'
-      @value={{modalInput}}
+      @value={{this.modalInput}}
     />
   </Modal.body>
-  <Modal.footer as |footer|>
+  <Modal.footer>
     <BsButton @onClick={{Modal.close}} @type="default">Sluiten</BsButton>
     <BsButton @onClick={{Modal.submit}} @type="primary">Invoegen</BsButton>
   </Modal.footer>

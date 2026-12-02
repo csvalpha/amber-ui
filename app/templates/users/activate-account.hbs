@@ -1,7 +1,7 @@
 <div class='row'>
   <div class='col-md-6 offset-md-3 login-form-holder'>
     <div class='card login-form'>
-      <form {{on 'submit' (prevent-default resetPassword)}}>
+      <form {{on 'submit' (prevent-default this.resetPassword)}}>
         <div class='card-body'>
           <h4 class='card-title'>Account activeren</h4>
           {{#if this.successMessage}}

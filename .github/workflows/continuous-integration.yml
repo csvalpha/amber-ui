@@ -65,7 +65,7 @@ jobs:
           EXIT_STATUS=$?
           docker run app yarn lint:hbs || EXIT_STATUS=$?
           docker run app yarn lint:js || EXIT_STATUS=$?
-          docker run app /bin/bash -c 'yarn lint:scss -f github | sed "s|$(pwd)/||g" ; exit ${PIPESTATUS[0]}' || \
+          docker run app /bin/bash -c 'yarn lint:scss -f unix | sed "s|$(pwd)/||g" ; exit ${PIPESTATUS[0]}' || \
             EXIT_STATUS=$?
           exit $EXIT_STATUS
 

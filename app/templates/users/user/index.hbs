@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <TabbedView @tabItems={{this.tabItems}}>
@@ -71,7 +71,7 @@
             </tr>
             <tr>
               <td>Vegetariër</td>
-              <td data-test-vegetarian>{{boolean-tag @model.vegetarian}}</td>
+              <td data-test-vegetarian><BooleanTag @value={{@model.vegetarian}} /></td>
             </tr>
             <tr>
               <td>Voorkeur voor publicatie van afbeeldingen (mediabeleid)</td>
@@ -83,7 +83,7 @@
             </tr>
             <tr>
               <td>Bezit BE rijbewijs</td>
-              <td data-test-trailer-drivers-license>{{boolean-tag @model.trailerDriversLicense}}</td>
+              <td data-test-trailer-drivers-license><BooleanTag @value={{@model.trailerDriversLicense}} /></td>
             </tr>
           </tbody>
         </table>
@@ -91,6 +91,6 @@
     </div>
   </div>
   <div class='col-md-5 col-xs-12'>
-    <img class='card-img-rounded' src='{{@model.avatarUrlOrDefault}}' />
+    <img alt='{{@model.fullName}}' class='card-img-rounded' src='{{@model.avatarUrlOrDefault}}' />
   </div>
 </TabbedView>

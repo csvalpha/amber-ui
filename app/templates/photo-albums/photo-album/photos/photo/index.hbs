@@ -1,9 +1,9 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <div class='col col-md-auto page-action'>
       <button
         class='btn btn-primary'
-        {{on 'click' goToPreviousPhoto}}
+        {{on 'click' this.goToPreviousPhoto}}
         type='button'
       >
         <FaIcon @icon='arrow-left' />
@@ -12,7 +12,7 @@
     <div class='col col-md-auto page-action'>
       <button 
         class='btn btn-primary' 
-        {{on 'click' goToNextPhoto}} 
+        {{on 'click' this.goToNextPhoto}} 
         type='button'
       >
         <FaIcon @icon='arrow-right' />

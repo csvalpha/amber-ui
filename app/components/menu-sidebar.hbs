@@ -1,47 +1,47 @@
 <div
   class='menu-sidebar
-    {{if layoutManager.leftSideBarOpen "left-sidebar-open"}}
-    {{if layoutManager.leftSideBarExpanded "expanded"}}'
+    {{if this.layoutManager.leftSideBarOpen "left-sidebar-open"}}
+    {{if this.layoutManager.leftSideBarExpanded "expanded"}}'
 >
   <EmberWormhole @to='ember-wormhole-destination'>
-    <div
+    <div role='button'
       class='close-left-sidebar-panel
-        {{if layoutManager.leftSideBarOpen "open"}}'
-      {{on 'click' layoutManager.toggleLeftSidebar}}
+        {{if this.layoutManager.leftSideBarOpen "open"}}'
+      {{on 'click' this.layoutManager.toggleLeftSidebar}}
     >
     </div>
   </EmberWormhole>
 
   <div class='menu-items-holder'>
     {{! the first sidebar item is a dropdown, otherwise show login item }}
-    {{#if session.isAuthenticated}}
-      <div
+    {{#if this.session.isAuthenticated}}
+      <div role='button'
         class='menu-sidebar-item link
-          {{if layoutManager.profileMenuOpen "profile-menu-open"}}'
-        {{on 'click' layoutManager.toggleProfileMenu}}
+          {{if this.layoutManager.profileMenuOpen "profile-menu-open"}}'
+        {{on 'click' this.layoutManager.toggleProfileMenu}}
       >
-        <img
+        <img alt='' role='presentation'
           class='menu-sidebar-item-icon profile-picture profile-picture-xs'
-          src={{session.currentUser.avatarThumbUrlOrDefault}}
+          src={{this.session.currentUser.avatarThumbUrlOrDefault}}
         />
         <span
           class='menu-sidebar-item-text
-            {{if layoutManager.leftSideBarExpanded "visible"}}'
+            {{if this.layoutManager.leftSideBarExpanded "visible"}}'
         >
-          {{session.currentUser.firstName}}
+          {{this.session.currentUser.firstName}}
         </span>
 
         <FaIcon @icon='angle-down' class='ms-3 profile-menu-arrow' />
       </div>
 
-      <div class='profile-menu {{if layoutManager.profileMenuOpen "open"}}'>
+      <div class='profile-menu {{if this.layoutManager.profileMenuOpen "open"}}'>
         <MenuSidebarItem
           @link='users.user'
           @hasPermission={{can 'show own users'}}
           @icon='user'
           @title={{t 'mixin.menuItems.profile'}}
           @minor={{true}}
-          @linkArgument={{session.currentUser.id}}
+          @linkArgument={{this.session.currentUser.id}}
         />
         <MenuSidebarItem
           @link='mail-aliases'
@@ -87,7 +87,7 @@
         />
 
         {{! Link to SOFIA }}
-        <a class='link' href={{this.sofiaUrl}} target='_blank'>
+        <a class='link' href={{this.sofiaUrl}} target='_blank' rel='noopener noreferrer'>
           <MenuSidebarItem
             @link=''
             @hasPermission={{true}}
@@ -98,7 +98,7 @@
         </a>
 
         {{! Link to alpha nextcloud }}
-        <a class='link' href='https://nextcloud.csvalpha.nl' target='_blank'>
+        <a class='link' href='https://nextcloud.csvalpha.nl' target='_blank' rel='noopener noreferrer'>
           <MenuSidebarItem
             @link=''
             @hasPermission={{true}}
@@ -109,7 +109,7 @@
         </a>
 
         {{! Logout }}
-        <a class='link' {{on 'click' this.invalidateSession}}>
+        <div role='button' class='link' {{on 'click' this.invalidateSession}}>
           <MenuSidebarItem
             @link=''
             @hasPermission={{true}}
@@ -117,7 +117,7 @@
             @title={{t 'tag.button.signout'}}
             @minor={{true}}
           />
-        </a>
+        </div>
       </div>
 
 
@@ -188,12 +188,6 @@
         @title={{t 'mixin.menuItems.staticPages'}}
       />
       <MenuSidebarItem
-        @link='books'
-        @hasPermission={{can 'show books'}}
-        @icon='book'
-        @title={{t 'mixin.menuItems.books'}}
-      />
-      <MenuSidebarItem
         @link='sog'
         @hasPermission={{can 'show sog'}}
         @icon='gamepad'
@@ -216,7 +210,7 @@
         <span class='menu-sidebar-item-icon'>
           <FaIcon @icon='people-group' @fixedWidth={{true}} />
         </span>
-        <span class='menu-sidebar-item-text {{if layoutManager.leftSideBarExpanded "visible"}}'>
+        <span class='menu-sidebar-item-text {{if this.layoutManager.leftSideBarExpanded "visible"}}'>
           {{t "component.headerNav.aboutUs"}}
         </span>
       </div>
@@ -233,7 +227,7 @@
           @icon='circle-info'
           @title={{t 'mixin.menuItems.board'}}
         />
-        {{#each-in staticPages as |id title|}}
+        {{#each-in this.staticPages as |id title|}}
           <MenuSidebarItem
           @link='static-pages.static-page'
           @linkArgument={{id}}
@@ -268,9 +262,9 @@
   </div>
 
   <div class='menu-sidebar-item d-none d-md-flex'>
-    <span
+    <span role='button'
       class='menu-sidebar-item-icon expand-menu-sidebar-btn link'
-      {{on 'click' layoutManager.toggleLeftSidebarExpansion}}
+      {{on 'click' this.layoutManager.toggleLeftSidebarExpansion}}
     >
       <FaIcon @icon='chevron-right' />
     </span>

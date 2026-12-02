@@ -1,10 +1,11 @@
 <div class='md-editor-and-toolbar'>
   <MdEditor::MdEditorToolbar
-    @editMode={{mut editMode}}
+    @editMode={{this.editMode}}
+    @toggleEditMode={{this.toggleEditMode}}
     @applyStyleOption={{this.applyStyle}}
   />
 
-  {{#if editMode}}
+  {{#if this.editMode}}
     <Textarea
       id={{@textareaId}}
       @value={{@content}}
@@ -17,7 +18,7 @@
       artikel hebt opgeslagen.
     </div>
     <div class="px-2">
-      {{markdown-to-html @content extensions='youtubeEmbed bootstrapTable'}}
+      <MarkdownToHtml @markdown={{@content}} @extensions='youtubeEmbed bootstrapTable' />
     </div>
   {{/if}}
 </div>

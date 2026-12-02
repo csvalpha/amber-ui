@@ -40,6 +40,6 @@ export default class Photo extends Model {
 
   // Getters
   get hasExif() {
-    return exif.filter((field) => this.get(`exif${field}`) !== null).length > 0;
+    return exif.filter((field) => this[`exif${field}`] !== null).length > 0;
   }
 }

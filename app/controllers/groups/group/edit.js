@@ -7,6 +7,7 @@ import { capitalize } from '@ember/string';
 import { inject as service } from '@ember/service';
 
 export default class GroupEditController extends EditController {
+  @service store;
   @service session;
 
   successMessage = 'Groep aangepast!';

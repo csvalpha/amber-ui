@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <div class='card'>
@@ -8,10 +8,7 @@
   </div>
   <div class='card-body'>
     <p>
-      {{markdown-to-html
-        @model.contentCamofied
-        extensions='youtubeEmbed bootstrapTable'
-      }}
+      <MarkdownToHtml @markdown={{@model.contentCamofied}} @extensions='youtubeEmbed bootstrapTable' />
     </p>
   </div>
 </div>

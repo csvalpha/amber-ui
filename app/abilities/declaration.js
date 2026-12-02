@@ -1,9 +1,12 @@
 import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
+import { inject as service } from '@ember/service';
 
 // Mirrors DeclarationPolicy in amber-api: members manage their own pending
 // declarations, the treasurer (declaration.* permissions) handles all of them.
 export default class Declaration extends Ability {
+  @service session;
+
   get canShow() {
     return this.session.isAuthenticated;
   }

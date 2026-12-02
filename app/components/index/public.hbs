@@ -1,4 +1,4 @@
-<div class="public">
+<div class="public" ...attributes>
   <Public::Index::Header/>
 
   <Public::Index::AboutAlpha />
@@ -6,8 +6,8 @@
   <Public::Index::YoutubeVideos />
 
   <div class="row">
-    <Public::Index::Activities @doubleActivityColumns={{doubleActivityColumns}} @activities={{activities}} @class="col-12 {{if doubleActivityColumns 'col-lg-8' 'col-lg-5'}}" />
-    <Public::Index::PhotoAlbums @doubleActivityColumns={{doubleActivityColumns}} @class="col-12 {{if doubleActivityColumns 'col-lg-4' 'col-lg-7'}}" />
+    <Public::Index::Activities @doubleActivityColumns={{this.doubleActivityColumns}} @activities={{this.activities}} class="col-12 {{if this.doubleActivityColumns 'col-lg-8' 'col-lg-5'}}" />
+    <Public::Index::PhotoAlbums @doubleActivityColumns={{this.doubleActivityColumns}} class="col-12 {{if this.doubleActivityColumns 'col-lg-4' 'col-lg-7'}}" />
   </div>
 
   <Public::Index::SponsorBanner />

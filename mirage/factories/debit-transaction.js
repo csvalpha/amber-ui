@@ -1,9 +1,9 @@
-import { Factory } from 'ember-cli-mirage';
+import { Factory } from 'miragejs';
 import { faker } from '@faker-js/faker';
 
 export default Factory.extend({
   description: faker.lorem.sentence,
-  amount: () => faker.datatype.number(250),
+  amount: () => faker.number.int(250),
 
   afterCreate(transaction, server) {
     transaction.user = server.create('user');

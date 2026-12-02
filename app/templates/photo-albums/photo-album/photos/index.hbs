@@ -1,23 +1,23 @@
 <EmberWormhole @to='navbar-wormhole'>
-  {{#page-actions-buttons pageActions}}
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     {{#if this.session.isAuthenticated}}
       <div class='col col-md-auto page-action'>
-        <button class='btn btn-primary' {{on 'click' downloadAlbum}} type='button'>
+        <button class='btn btn-primary' {{on 'click' this.downloadAlbum}} type='button'>
           <FaIcon @icon='download' />
           <span class='d-none d-md-inline'>Fotoalbum downloaden</span>
         </button>
       </div>
     {{/if}}
-  {{/page-actions-buttons}}
+  </PageActionsButtons>
 </EmberWormhole>
 
-<h3 class="row ps-1">{{model.title}}</h3>
+<h3 class="row ps-1">{{this.model.title}}</h3>
 {{#if (can 'show group')}}
-  <p class="row ps-1">{{model.group.name}}</p>
+  <p class="row ps-1">{{this.model.group.name}}</p>
 {{/if}}
 
 <div class='row'>
-  {{#each sortedPhotos as |photo|}}
+  {{#each this.sortedPhotos as |photo|}}
     {{#if this.session.isAuthenticated}}
       <div class='col-md-3 col-xs-6 photo-album-image-card'>
         <LinkTo
@@ -36,17 +36,17 @@
               {{/if}}
             </span>
           {{/if}}
-          <img class='image' src='{{photo.imageThumbUrl}}' />
+          <img alt='Foto' class='image' src='{{photo.imageThumbUrl}}' />
         </LinkTo>
       </div>
     {{else}}
       <div class='col-md-3 col-xs-6 photo-album-image-card'>
-        <img class='image' src='{{photo.imageThumbUrl}}' />
+        <img alt='Foto' class='image' src='{{photo.imageThumbUrl}}' />
       </div>
     {{/if}}
   {{else}}
     <div class='alert alert-warning'>
-      <LinkTo @route='photo-albums.photo-album.edit' @model={{model.id}}>
+      <LinkTo @route='photo-albums.photo-album.edit' @model={{this.model.id}}>
         Geen foto's gevonden, wil je die toevoegen?
       </LinkTo>
     </div>

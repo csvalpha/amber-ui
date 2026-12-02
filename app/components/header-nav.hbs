@@ -1,6 +1,6 @@
-<nav class='header-nav navbar pb-0 pt-0 {{if (not this.session.isAuthenticated) "public"}}' aria-label='breadcrumb'>
+<nav class='header-nav navbar pb-0 pt-0 {{unless this.session.isAuthenticated "public"}}' aria-label='breadcrumb'>
   <div class="container-fluid d-flex justify-content-between">
-    <span
+    <span role='button'
       class='{{if this.session.isAuthenticated "half-toggle" "pe-2"}} left-sidebar-toggle d-block d-md-none link'
       {{on 'click' this.toggleLeftSidebar}}
     >
@@ -8,14 +8,14 @@
     </span>
 
     {{#if this.session.isAuthenticated }}
-      <span {{on 'click' this.handleLogoAction}} class='navbar-brand'>
+      <span role='button' {{on 'click' this.handleLogoAction}} class='navbar-brand'>
         <div class='header-logo'> </div>
       </span>
     {{else}}
       <div class='public-header-logo'> </div>
     {{/if}}
 
-    <div class='d-flex col ps-0 pe-0 navbar-contents-holder {{if (not this.session.isAuthenticated) "public"}}'>
+    <div class='d-flex col ps-0 pe-0 navbar-contents-holder {{unless this.session.isAuthenticated "public"}}'>
       <div class='navbar-overflow-wrapper'>
         <div class='navbar-nav col d-flex flex-row'>
           {{#if this.session.isAuthenticated}}

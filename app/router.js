@@ -44,9 +44,6 @@ Router.map(function () {
     this.route('activity', { path: ':id' }, function () {
       this.route('edit');
       this.route('destroy');
-
-      this.route('generate-alias');
-      this.route('print-enrolled');
     });
   });
 
@@ -60,15 +57,6 @@ Router.map(function () {
     this.route('new');
 
     this.route('article', { path: ':id' }, function () {
-      this.route('edit');
-      this.route('destroy');
-    });
-  });
-
-  this.route('books', function () {
-    this.route('new');
-
-    this.route('book', { path: ':id' }, function () {
       this.route('edit');
       this.route('destroy');
     });

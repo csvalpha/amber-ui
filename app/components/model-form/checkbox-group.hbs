@@ -1,21 +1,31 @@
-<legend class={{if (not-eq inputLayout 'vertical') 'col-form-legend col-sm-2'}}>
-  {{label}}{{if required ' *'}}
-</legend>
-<div class={{if (not-eq inputLayout 'vertical') 'col-sm-10'}}>
-  {{#each options as |opt|}}
-    <div class='form-check mb-2'>
-      <ModelForm::CheckboxButton
-          @class={{concat 'form-check-input ' inputValidityClass}}
-          @name={{inputIdentifier}}
-          @id={{concat inputIdentifier '-' opt.value}}
+<fieldset class='mb-3 {{if this.usesGrid "row"}}' ...attributes>
+  <legend
+    class={{if (not-eq @inputLayout 'vertical') 'col-form-legend col-sm-2'}}
+  >
+    {{@label}}{{if @required ' *'}}
+  </legend>
+  <div class={{if (not-eq @inputLayout 'vertical') 'col-sm-10'}}>
+    {{#each @options as |opt|}}
+      <div class='form-check mb-2'>
+        <ModelForm::CheckboxButton
+          class={{concat 'form-check-input ' this.inputValidityClass}}
+          id={{concat this.inputIdentifier '-' opt.value}}
+          @name={{this.inputIdentifier}}
           @value={{opt.value}}
-          @groupValue={{mut (get model property)}}
-          @required={{requiredAndNothingSelected}}
-          @disabled={{disabled}}
+          @groupValue={{this.value}}
+          @onChange={{this.setValue}}
+          @required={{this.requiredAndNothingSelected}}
+          @disabled={{@disabled}}
         />
-      <label class='form-check-label' for='{{inputIdentifier}}-{{opt.value}}'>{{opt.label}}</label>
-    </div>
-  {{/each}}
+        <label
+          class='form-check-label'
+          for='{{this.inputIdentifier}}-{{opt.value}}'
+        >
+          {{opt.label}}
+        </label>
+      </div>
+    {{/each}}
 
-  {{form-control-feedback (get @model.errors property)}}
-</div>
+    <FormControlFeedback @errors={{get @model.errors @property}} />
+  </div>
+</fieldset>

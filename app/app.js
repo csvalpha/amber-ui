@@ -2,10 +2,11 @@ import Application from '@ember/application';
 import Resolver from 'ember-resolver';
 import loadInitializers from 'ember-load-initializers';
 import config from 'amber-ui/config/environment';
-import { InitSentryForEmber } from '@sentry/ember';
+import * as Sentry from '@sentry/ember';
+import './font-awesome';
 
 if (config.environment === 'production') {
-  InitSentryForEmber();
+  Sentry.init(config.sentry);
 }
 
 export default class App extends Application {

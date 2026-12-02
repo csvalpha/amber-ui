@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}} />
+  <PageActionsButtons @pageActions={{this.pageActions}} />
 </EmberWormhole>
 
 <div class='row'>
@@ -20,15 +20,12 @@
           <div class='card-body'>
             <i class='card-subtitle'>{{@model.recognitionPeriod}}</i>
             <p class='card-text'>
-              {{markdown-to-html
-                @model.descriptionCamofied
-                extensions='youtubeEmbed bootstrapTable'
-              }}
+              <MarkdownToHtml @markdown={{@model.descriptionCamofied}} @extensions='youtubeEmbed bootstrapTable' />
             </p>
           </div>
         </div>
         <div class='col-md-5 col-xs-12 order-1 order-md-2 p-md-2 pe-md-4'>
-          <img class='card-img-rounded groups-avatar' src='{{@model.avatarUrlOrDefault}}' />
+          <img alt='{{@model.name}}' class='card-img-rounded groups-avatar' src='{{@model.avatarUrlOrDefault}}' />
         </div>
       </div>
     </div>
@@ -44,24 +41,26 @@
             <div class='col order-2 order-md-1'>
               <ul class='nav nav-tabs d-flex'>
                 <li class='nav-item'>
-                  <a
+                  <button
+                    type='button'
                     class='nav-link
                       {{if this.currentMembershipsSelected "active"}}
-                      {{if (not this.currentMembershipsExist) "disabled"}}'
-                    {{on 'click' selectCurrentMemberships}}
+                      {{unless this.currentMembershipsExist "disabled"}}'
+                    {{on 'click' this.selectCurrentMemberships}}
                   >
                     Leden
-                  </a>
+                  </button>
                 </li>
                 <li class='nav-item'>
-                  <a
+                  <button
+                    type='button'
                     class='nav-link
                       {{if this.oldMembershipsSelected "active"}}
-                      {{if (not this.oldMembershipsExist) "disabled"}}'
-                    {{on 'click' selectOldMemberships}}
+                      {{unless this.oldMembershipsExist "disabled"}}'
+                    {{on 'click' this.selectOldMemberships}}
                   >
                     Oud-leden
-                  </a>
+                  </button>
                 </li>
                 <div class="flex-grow-1 d-flex justify-content-end">
                   <FilterBar
@@ -82,7 +81,7 @@
         </div>
         <div class='card-body'>
           <div class='row'>
-            {{#each filteredModels as |membership|}}
+            {{#each this.filteredModels as |membership|}}
               <LinkTo
                 @route='users.user'
                 @model={{membership.user.id}}

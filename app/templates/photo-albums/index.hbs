@@ -1,5 +1,5 @@
 <EmberWormhole @to='navbar-wormhole'>
-  <PageActionsButtons @pageActions={{pageActions}}>
+  <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
       @filter={{this.search}}
@@ -15,10 +15,10 @@
 </EmberWormhole>
 
 <div class='row'>
-  {{#each model as |album|}}
+  {{#each this.model as |album|}}
     <div class='col-md-6'>
       <LinkTo @route='photo-albums.photo-album' @model={{album.id}}>
-        {{cards/photo-album-card album}}
+        <Cards::PhotoAlbumCard @album={{album}} />
       </LinkTo>
     </div>
   {{else}}
@@ -31,5 +31,5 @@
 </div>
 
 <div class='row justify-content-center'>
-  <PageNumbers @info={{model.meta}} />
+  <PageNumbers @info={{this.model.meta}} />
 </div>

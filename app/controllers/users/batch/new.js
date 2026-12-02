@@ -6,6 +6,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class BatchNewController extends NewController {
+  @service store;
   @service fetch;
 
   @tracked importFile = null;
@@ -38,7 +39,7 @@ export default class BatchNewController extends NewController {
   fileLoaded(file) {
     this.newUsers.clear();
     this.importErrors.clear();
-    this.set('importFile', file.data);
+    this.importFile = file.data;
   }
 
   @action
@@ -54,7 +55,7 @@ export default class BatchNewController extends NewController {
       this.importErrors.clear();
 
       JSON.parse(json.users).forEach((jsonObject) => {
-        this.set('properties', Object.keys(jsonObject));
+        this.properties = Object.keys(jsonObject);
         this.newUsers.pushObject(jsonObject);
       });
 

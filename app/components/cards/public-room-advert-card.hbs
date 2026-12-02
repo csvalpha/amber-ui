@@ -1,14 +1,16 @@
+{{! Whole-card click target (mouse convenience); the buttons and links inside are the accessible ones }}
+{{! template-lint-disable no-invalid-interactive }}
 <div class='col-md-12 room-advert-card {{if @collapsed "collapsed mb-5 col-xl-10 mx-xl-auto"}}' {{on "click" (fn this.open @roomAdvert)}}>
   <div class='d-flex justify-content-center'>
     <div class='card mb-0 w-100 {{if @collapsed "mx-lg-5"}}'>
-      {{#if (not @collapsed)}}
+      {{#unless @collapsed}}
         <div class="advert-modal-header card-header card-header--overlay">
-          <img class="card-img-top" src="{{@roomAdvert.coverPhotoUrl}}">
+          <img alt='' role='presentation' class="card-img-top" src="{{@roomAdvert.coverPhotoUrl}}">
           <div class="card-title-bar gradient-overlay">
             <h1 class="card-title title ms-3 mb-2">{{@roomAdvert.houseName}}</h1>
           </div>
         </div>
-      {{/if}}
+      {{/unless}}
       <div class='card-body m-4 fs-5'>
         <div class="row">
           <div class="pe-4 col-12 col-md-6 mb-3">
@@ -19,50 +21,49 @@
               </div>
             {{/if}}
             <table>
-              {{#if @roomAdvert.location}}
+              <tbody>
+                {{#if @roomAdvert.location}}
+                  <tr>
+                    <th class="pe-3 text-secondary">{{t 'component.public.roomForum.location'}}</th>
+                    <td>
+                      <a
+                        href='https://maps.google.com/?q={{@roomAdvert.location}}'
+                        target='_blank' rel='noopener noreferrer'
+                      >
+                        {{@roomAdvert.location}}
+                      </a>
+                    </td>
+                  </tr>
+                {{/if}}
+                {{#if @roomAdvert.availableFrom}}
+                  <tr>
+                    <th class="pe-3 text-secondary">{{t 'component.public.roomForum.availableFrom'}}</th>
+                    <td>{{moment-format @roomAdvert.availableFrom 'DD-M-YYYY'}}</td>
+                  </tr>
+                {{/if}}
                 <tr>
-                  <th class="pe-3 text-secondary">{{t 'component.public.roomForum.location'}}</th>
+                  <th class="pe-3 text-secondary">{{t 'component.public.roomForum.contact'}}</th>
                   <td>
-                    <a
-                      href='https://maps.google.com/?q={{@roomAdvert.location}}'
-                      target='_blank'
-                    >
-                      {{@roomAdvert.location}}
-                    </a>
+                    {{#if (is-phone @roomAdvert.contact)}}
+                      <a href='tel:{{@roomAdvert.contact}}'>{{@roomAdvert.contact}}</a>
+                    {{else if (is-email @roomAdvert.contact)}}
+                      <a href='mailto:{{@roomAdvert.contact}}'>{{@roomAdvert.contact}}</a>
+                    {{else if (is-url @roomAdvert.contact)}}
+                      <a href='{{@roomAdvert.contact}}' target='_blank' rel='noopener noreferrer'>{{@roomAdvert.contact}}</a>
+                    {{else}}
+                      {{@roomAdvert.contact}}
+                    {{/if}}
                   </td>
                 </tr>
-              {{/if}}
-              {{#if @roomAdvert.availableFrom}}
-                <tr>
-                  <th class="pe-3 text-secondary">{{t 'component.public.roomForum.availableFrom'}}</th>
-                  <td>{{moment-format @roomAdvert.availableFrom 'DD-M-YYYY'}}</td>
-                </tr>
-              {{/if}}
-              <tr>
-                <th class="pe-3 text-secondary">{{t 'component.public.roomForum.contact'}}</th>
-                <td>
-                  {{#if (is-phone @roomAdvert.contact)}}
-                    <a href='tel:{{@roomAdvert.contact}}'>{{@roomAdvert.contact}}</a>
-                  {{else if (is-email @roomAdvert.contact)}}
-                    <a href='mailto:{{@roomAdvert.contact}}'>{{@roomAdvert.contact}}</a>
-                  {{else if (is-url @roomAdvert.contact)}}
-                    <a href='{{@roomAdvert.contact}}' target='_blank'>{{@roomAdvert.contact}}</a>
-                  {{else}}
-                    {{@roomAdvert.contact}}
-                  {{/if}}
-                </td>
-              </tr>
+              </tbody>
             </table>
           </div>
           {{#if (and @roomAdvert.coverPhotoUrl @collapsed)}}
-            <img src={{@roomAdvert.coverPhotoUrl}} class='col-12 col-md-6 mb-3 object-fit-cover'/>
+            <img alt='' role='presentation' src={{@roomAdvert.coverPhotoUrl}} class='col-12 col-md-6 mb-3 object-fit-cover'/>
           {{/if}}
         </div>
         <p class='card-text description overflow-hidden mb-1' data-test-room-advert-description>
-          {{markdown-to-html
-            @roomAdvert.descriptionCamofied
-            extensions='youtubeEmbed bootstrapTable'
-          }}
+          <MarkdownToHtml @markdown={{@roomAdvert.descriptionCamofied}} @extensions='youtubeEmbed bootstrapTable' />
           <div class="{{if @collapsed "fade-to-white-background"}}"></div>
         </p>
         {{#if @collapsed}}
