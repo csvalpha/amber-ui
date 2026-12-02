@@ -9,7 +9,7 @@ module('Unit | Component | form/response/response form', function (hooks) {
   setupMirage(hooks);
 
   test('x', function (assert) {
-    assert.equal(1, 1);
+    assert.strictEqual(1, 1);
   });
 
   // This test is not working at the moment, so it's skipped
@@ -49,33 +49,48 @@ module('Unit | Component | form/response/response form', function (hooks) {
     component.set('response', response);
     //
     component.send('updateMultipleChoiceAnswers', question, []);
-    assert.equal(question.get('linkedAnswers.length'), 0);
+    assert.strictEqual(question.get('linkedAnswers.length'), 0);
     //
     component.send('updateMultipleChoiceAnswers', question, [optionIds[0]]);
-    assert.equal(question.get('linkedAnswers.length'), 1);
+    assert.strictEqual(question.get('linkedAnswers.length'), 1);
     assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[0]));
-    assert.equal(question.get('linkedAnswers')[0].get('response'), response);
+    assert.strictEqual(
+      question.get('linkedAnswers')[0].get('response'),
+      response
+    );
 
     component.send(
       'updateMultipleChoiceAnswers',
       question,
       optionIds.slice(0, 2)
     );
-    assert.equal(question.get('linkedAnswers.length'), 2);
+    assert.strictEqual(question.get('linkedAnswers.length'), 2);
     assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[0]));
     assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[1]));
-    assert.equal(question.get('linkedAnswers')[0].get('response'), response);
-    assert.equal(question.get('linkedAnswers')[1].get('response'), response);
+    assert.strictEqual(
+      question.get('linkedAnswers')[0].get('response'),
+      response
+    );
+    assert.strictEqual(
+      question.get('linkedAnswers')[1].get('response'),
+      response
+    );
 
     component.send(
       'updateMultipleChoiceAnswers',
       question,
       optionIds.slice(1, 3)
     );
-    assert.equal(question.get('linkedAnswers.length'), 2);
+    assert.strictEqual(question.get('linkedAnswers.length'), 2);
     assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[1]));
     assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[2]));
-    assert.equal(question.get('linkedAnswers')[0].get('response'), response);
-    assert.equal(question.get('linkedAnswers')[1].get('response'), response);
+    assert.strictEqual(
+      question.get('linkedAnswers')[0].get('response'),
+      response
+    );
+    assert.strictEqual(
+      question.get('linkedAnswers')[1].get('response'),
+      response
+    );
   });
 });

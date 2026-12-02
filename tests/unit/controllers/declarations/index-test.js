@@ -10,7 +10,7 @@ module('Unit | Controller | declarations/index', function (hooks) {
       controller.statusOptions.map((option) => option.value),
       ['pending', 'approved', 'partially_paid', 'paid', 'rejected']
     );
-    assert.equal(
+    assert.strictEqual(
       controller.statusOptions.find((option) => option.value === 'paid').label,
       'Uitbetaald'
     );
@@ -21,8 +21,8 @@ module('Unit | Controller | declarations/index', function (hooks) {
     controller.page = 3;
 
     controller.setStatus({ target: { value: 'approved' } });
-    assert.equal(controller.status, 'approved');
-    assert.equal(controller.page, 1);
+    assert.strictEqual(controller.status, 'approved');
+    assert.strictEqual(controller.page, 1);
 
     controller.setStatus({ target: { value: '' } });
     assert.strictEqual(controller.status, null);

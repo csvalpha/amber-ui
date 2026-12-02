@@ -31,7 +31,7 @@ export default function (assert, route, modelType, properties) {
 
   // All properties should be rolled back.
   properties.forEach((property) => {
-    assert.equal(
+    assert.strictEqual(
       model.get(property),
       oldValues[property],
       `the property '${property}' should be rolled back`

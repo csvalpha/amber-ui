@@ -9,14 +9,14 @@ module('Unit | Helper | youtube regex', function () {
   const linkUrl = '[link](https://www.youtube.com/watch?v=Sr0g_A00Vvo)';
 
   test('youtube is recognized', function (assert) {
-    assert.equal(youtubeRegex.exec(youtubeUrl)[3], youtubeID);
+    assert.strictEqual(youtubeRegex.exec(youtubeUrl)[3], youtubeID);
   });
 
   test('non youtube is not recognized', function (assert) {
-    assert.equal(youtubeRegex.exec(nonYoutubeUrl), null);
+    assert.strictEqual(youtubeRegex.exec(nonYoutubeUrl), null);
   });
 
   test('link to youtube is not recognized', function (assert) {
-    assert.equal(youtubeRegex.exec(linkUrl), null);
+    assert.strictEqual(youtubeRegex.exec(linkUrl), null);
   });
 });

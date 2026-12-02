@@ -17,7 +17,7 @@ module('Unit | Model | permission', function (hooks) {
     assert.expect(1);
     run(() => {
       permission.setProperties({ name: 'form/closed-question.read' });
-      assert.equal(permission.get('model'), 'form/closed-question');
+      assert.strictEqual(permission.get('model'), 'form/closed-question');
     });
   });
 
@@ -25,7 +25,7 @@ module('Unit | Model | permission', function (hooks) {
     assert.expect(1);
     run(() => {
       permission.setProperties({ name: 'form/closed-question.read' });
-      assert.equal(permission.get('action'), 'read');
+      assert.strictEqual(permission.get('action'), 'read');
     });
   });
 });

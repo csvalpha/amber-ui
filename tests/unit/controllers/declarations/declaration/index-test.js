@@ -85,7 +85,7 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
     await controller.approve();
 
     assert.strictEqual(controller.errorMessage, null);
-    assert.equal(model.reloads, 1);
+    assert.strictEqual(model.reloads, 1);
     assert.deepEqual(flashes, [['success', 'Declaratie goedgekeurd!']]);
   });
 
@@ -100,11 +100,11 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
 
     await controller.approve();
 
-    assert.equal(
+    assert.strictEqual(
       controller.errorMessage,
       'Goedkeuren mislukt, probeer het opnieuw.'
     );
-    assert.equal(model.reloads, 0);
+    assert.strictEqual(model.reloads, 0);
   });
 
   test('approve explains a missing mandate', async function (assert) {
@@ -126,7 +126,7 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
     await controller.approve();
 
     assert.false(controller.missingMandate);
-    assert.equal(
+    assert.strictEqual(
       controller.errorMessage,
       'Goedkeuren mislukt: er ging iets mis.'
     );
@@ -142,8 +142,8 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
     await controller.markManuallyPaid();
 
     assert.strictEqual(controller.errorMessage, null);
-    assert.equal(model.reloads, 1);
-    assert.equal(flashes[0][0], 'success');
+    assert.strictEqual(model.reloads, 1);
+    assert.strictEqual(flashes[0][0], 'success');
   });
 
   test('markManuallyPaid does nothing when not confirmed', async function (assert) {
@@ -173,11 +173,11 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
 
     await controller.markManuallyPaid();
 
-    assert.equal(
+    assert.strictEqual(
       controller.errorMessage,
       'Markeren mislukt, probeer het opnieuw.'
     );
-    assert.equal(model.reloads, 0);
+    assert.strictEqual(model.reloads, 0);
   });
 
   test('markManuallyPaid shows the API errors', async function (assert) {
@@ -188,7 +188,10 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
 
     await controller.markManuallyPaid();
 
-    assert.equal(controller.errorMessage, 'Markeren mislukt: Al uitbetaald');
+    assert.strictEqual(
+      controller.errorMessage,
+      'Markeren mislukt: Al uitbetaald'
+    );
   });
 
   test('a failed reload is not reported as a failed marking', async function (assert) {

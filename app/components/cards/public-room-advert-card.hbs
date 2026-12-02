@@ -5,7 +5,7 @@
     <div class='card mb-0 w-100 {{if @collapsed "mx-lg-5"}}'>
       {{#unless @collapsed}}
         <div class="advert-modal-header card-header card-header--overlay">
-          <img alt='' role='presentation' class="card-img-top" src="{{@roomAdvert.coverPhotoUrl}}">
+          <img alt='' class="card-img-top" src="{{@roomAdvert.coverPhotoUrl}}">
           <div class="card-title-bar gradient-overlay">
             <h1 class="card-title title ms-3 mb-2">{{@roomAdvert.houseName}}</h1>
           </div>
@@ -59,7 +59,7 @@
             </table>
           </div>
           {{#if (and @roomAdvert.coverPhotoUrl @collapsed)}}
-            <img alt='' role='presentation' src={{@roomAdvert.coverPhotoUrl}} class='col-12 col-md-6 mb-3 object-fit-cover'/>
+            <img alt='' src={{@roomAdvert.coverPhotoUrl}} class='col-12 col-md-6 mb-3 object-fit-cover' />
           {{/if}}
         </div>
         <p class='card-text description overflow-hidden mb-1' data-test-room-advert-description>

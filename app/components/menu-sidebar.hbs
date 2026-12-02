@@ -20,8 +20,7 @@
           {{if this.layoutManager.profileMenuOpen "profile-menu-open"}}'
         {{on 'click' this.layoutManager.toggleProfileMenu}}
       >
-        <img alt='' role='presentation'
-          class='menu-sidebar-item-icon profile-picture profile-picture-xs'
+        <img alt='' class='menu-sidebar-item-icon profile-picture profile-picture-xs'
           src={{this.session.currentUser.avatarThumbUrlOrDefault}}
         />
         <span

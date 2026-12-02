@@ -11,7 +11,7 @@ module('Integration | Component | advertisement tool', function (hooks) {
 
     await render(hbs`{{advertisement-tool}}`);
 
-    assert.equal(
+    assert.strictEqual(
       this.element.querySelectorAll('.advertisement-item').length,
       18 // Number of advertisements times two
     );

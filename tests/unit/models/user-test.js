@@ -20,7 +20,7 @@ module('Unit | Model | user', function (hooks) {
         lastName: 'Vries',
         lastNamePrefix: 'de',
       });
-      assert.equal(user.get('fullName'), 'Henk de Vries');
+      assert.strictEqual(user.get('fullName'), 'Henk de Vries');
     });
   });
 
@@ -32,7 +32,7 @@ module('Unit | Model | user', function (hooks) {
         lastName: 'Vries',
         lastNamePrefix: null,
       });
-      assert.equal(user.get('fullName'), 'Henk Vries');
+      assert.strictEqual(user.get('fullName'), 'Henk Vries');
     });
   });
 
@@ -40,20 +40,20 @@ module('Unit | Model | user', function (hooks) {
     assert.expect(4);
     run(() => {
       user.setProperties({ birthday: new Date() });
-      assert.equal(user.get('age'), 0);
+      assert.strictEqual(user.get('age'), 0);
 
       user.setProperties({ birthday: moment().subtract(20, 'years').toDate() });
-      assert.equal(user.get('age'), 20);
+      assert.strictEqual(user.get('age'), 20);
 
       user.setProperties({
         birthday: moment().subtract(20, 'years').subtract(1, 'day').toDate(),
       });
-      assert.equal(user.get('age'), 20);
+      assert.strictEqual(user.get('age'), 20);
 
       user.setProperties({
         birthday: moment().subtract(20, 'years').add(1, 'day').toDate(),
       });
-      assert.equal(user.get('age'), 19);
+      assert.strictEqual(user.get('age'), 19);
     });
   });
 
@@ -61,20 +61,20 @@ module('Unit | Model | user', function (hooks) {
     assert.expect(4);
     run(() => {
       user.setProperties({ birthday: new Date() });
-      assert.equal(user.get('upcomingBirthdayAge'), 1);
+      assert.strictEqual(user.get('upcomingBirthdayAge'), 1);
 
       user.setProperties({ birthday: moment().subtract(20, 'years').toDate() });
-      assert.equal(user.get('upcomingBirthdayAge'), 21);
+      assert.strictEqual(user.get('upcomingBirthdayAge'), 21);
 
       user.setProperties({
         birthday: moment().subtract(20, 'years').subtract(1, 'day').toDate(),
       });
-      assert.equal(user.get('upcomingBirthdayAge'), 21);
+      assert.strictEqual(user.get('upcomingBirthdayAge'), 21);
 
       user.setProperties({
         birthday: moment().subtract(20, 'years').add(1, 'day').toDate(),
       });
-      assert.equal(user.get('upcomingBirthdayAge'), 20);
+      assert.strictEqual(user.get('upcomingBirthdayAge'), 20);
     });
   });
 

@@ -36,7 +36,7 @@ module('Unit | Route | users/index', function (hooks) {
 
     andThen(() => {
       // Assert that the model() method returns all models
-      assert.equal(models.get('length'), 3);
+      assert.strictEqual(models.get('length'), 3);
     });
   }); */
 });
