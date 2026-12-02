@@ -17,7 +17,7 @@ export default function (assert, route, modelType) {
   });
 
   // There should be no new model.
-  assert.equal(
+  assert.strictEqual(
     route.store.peekAll(modelType).get('length'),
     count,
     `There should be no new ${modelType} in the store after deactivation`

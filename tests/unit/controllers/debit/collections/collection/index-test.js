@@ -62,10 +62,10 @@ module(
       const controller = setupController(this.owner, {
         pendingDeclarationCredits: [{ amount: '12.50' }, { amount: '7.25' }],
       });
-      assert.equal(controller.pendingCreditsTotal, 19.75);
+      assert.strictEqual(controller.pendingCreditsTotal, 19.75);
 
       controller.model = { pendingDeclarationCredits: null };
-      assert.equal(controller.pendingCreditsTotal, 0);
+      assert.strictEqual(controller.pendingCreditsTotal, 0);
     });
 
     test('a successful finalize reloads and downloads the sepa file', async function (assert) {
@@ -76,7 +76,7 @@ module(
 
       assert.false(controller.isFinalizing);
       assert.strictEqual(controller.finalizeErrors, null);
-      assert.equal(flashes[0][0], 'success');
+      assert.strictEqual(flashes[0][0], 'success');
       assert.deepEqual(controller.transitions, [
         ['debit.collections.collection.sepa', '5'],
       ]);
@@ -97,7 +97,7 @@ module(
       resolvePost({ ok: true });
       await first;
 
-      assert.equal(calls, 1);
+      assert.strictEqual(calls, 1);
       assert.false(controller.isFinalizing);
     });
 
@@ -170,7 +170,7 @@ module(
 
       await controller.finalize();
 
-      assert.equal(calls, 0);
+      assert.strictEqual(calls, 0);
     });
   }
 );

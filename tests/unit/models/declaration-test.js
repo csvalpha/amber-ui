@@ -15,7 +15,7 @@ module('Unit | Model | declaration', function (hooks) {
 
   test('statusLabel', function (assert) {
     run(() => declaration.setProperties({ status: 'partially_paid' }));
-    assert.equal(declaration.statusLabel, 'Gedeeltelijk uitbetaald');
+    assert.strictEqual(declaration.statusLabel, 'Gedeeltelijk uitbetaald');
   });
 
   test('isSettleable', function (assert) {
@@ -39,11 +39,11 @@ module('Unit | Model | declaration', function (hooks) {
     run(() =>
       declaration.setProperties({ receipt: 'data:image/png;base64,abc' })
     );
-    assert.equal(declaration.receiptPreview, 'data:image/png;base64,abc');
+    assert.strictEqual(declaration.receiptPreview, 'data:image/png;base64,abc');
 
     run(() =>
       declaration.setProperties({ receipt: 'data:application/pdf;base64,abc' })
     );
-    assert.equal(declaration.receiptPreview, null);
+    assert.strictEqual(declaration.receiptPreview, null);
   });
 });

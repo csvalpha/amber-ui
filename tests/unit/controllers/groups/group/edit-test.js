@@ -6,15 +6,15 @@ module('Unit | Controller | groups/group/edit', function (hooks) {
 
   test('test if groupKindOptions contains options with capitalized labels', function (assert) {
     const controller = this.owner.lookup('controller:groups/group/edit');
-    assert.equal(
+    assert.strictEqual(
       controller.groupKindOptions.findBy('value', 'bestuur').label,
       'Bestuur'
     );
-    assert.equal(
+    assert.strictEqual(
       controller.groupKindOptions.findBy('value', 'commissie').label,
       'Commissie'
     );
-    assert.equal(
+    assert.strictEqual(
       controller.groupKindOptions.findBy('value', 'huis').label,
       'Huis'
     );

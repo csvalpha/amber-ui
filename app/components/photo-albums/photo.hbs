@@ -1,10 +1,10 @@
 <div class='d-flex justify-content-center align-items-center'>
   {{#if this.showTags}}
     <PhotoTags::PhotoTags @model={{@model}}>
-      <img alt='' role='presentation' src={{@model.imageUrl}} class='photo-large' />
+      <img alt='' src={{@model.imageUrl}} class='photo-large' />
     </PhotoTags::PhotoTags>
   {{else}}
-    <img alt='' role='presentation' src={{@model.imageUrl}} class='photo-large' />
+    <img alt='' src={{@model.imageUrl}} class='photo-large' />
   {{/if}}
 </div>
 

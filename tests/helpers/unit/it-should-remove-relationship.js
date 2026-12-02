@@ -29,7 +29,7 @@ export default function (
   });
 
   // There should be no new model.
-  assert.equal(
+  assert.strictEqual(
     route.store.peekAll(relationshipType).get('length'),
     count,
     `There should be no new ${relationshipType} in the store after deactivation`

@@ -11,10 +11,10 @@ module('Integration | Component | markdown editor', function (hooks) {
 
     this.set('markdownContent', 'This is some text');
     await render(
-      hbs`{{md-editor content=markdownContent textareaId='newForumPost'}}`
+      hbs`<MdEditor @content={{this.markdownContent}} @textareaId='newForumPost' />`
     );
 
-    assert.equal(
+    assert.strictEqual(
       this.element.querySelector('textarea').value,
       'This is some text'
     );

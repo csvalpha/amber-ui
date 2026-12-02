@@ -1,4 +1,7 @@
-import EmberDataStore from '@ember-data/store';
+// The legacy 'ember-data/store' wraps the bare store with the request manager
+// and cache that ember-data 4.12 needs; '@ember-data/store' alone does not.
+// eslint-disable-next-line ember/use-ember-data-rfc-395-imports
+import EmberDataStore from 'ember-data/store';
 
 export default class StoreService extends EmberDataStore {
   perPage = 10;
