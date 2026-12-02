@@ -17259,6 +17259,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jsesc@npm:~0.3.x":
+  version: 0.3.0
+  resolution: "jsesc@npm:0.3.0"
+  bin:
+    jsesc: bin/jsesc
+  checksum: a5222fb2a599e874461ca384b59ecdc6449d52b6dd9d6ce0e878917e49ac6eb304e549cd69cb80bcf710d65aba130b31c795d1f1cd59f490d78e93d743bb6a4b
+  languageName: node
+  linkType: hard
+
 "jsesc@npm:~0.5.0":
   version: 0.5.0
   resolution: "jsesc@npm:0.5.0"
@@ -17905,6 +17914,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lodash.foreach@npm:^4.5.0":
+  version: 4.5.0
+  resolution: "lodash.foreach@npm:4.5.0"
+  checksum: a940386b158ca0d62994db41fc16529eb8ae67138f29ced38e91f912cb5435d1b0ed34b18e6f7b9ddfc32ab676afc6dfec60d1e22633d8e3e4b33413402ab4ad
+  languageName: node
+  linkType: hard
+
 "lodash.isarguments@npm:^3.0.0":
   version: 3.1.0
   resolution: "lodash.isarguments@npm:3.1.0"
@@ -17972,7 +17988,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.template@npm:^4.4.0":
+"lodash.template@npm:^4.4.0, lodash.template@npm:^4.5.0":
   version: 4.5.0
   resolution: "lodash.template@npm:4.5.0"
   dependencies:
@@ -23573,6 +23589,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"source-map@npm:~0.1.x":
+  version: 0.1.43
+  resolution: "source-map@npm:0.1.43"
+  dependencies:
+    amdefine: ">=0.0.4"
+  checksum: 0a230f8cae8a8ea70bd36701c33d01fb0c437b798508a561c896a99b42f5af81a206176a250fc654c7c57a736b8081c4b4a6c9887455f7d2724f847451f1d7d9
+  languageName: node
+  linkType: hard
+
 "source-map@npm:~0.7.2":
   version: 0.7.4
   resolution: "source-map@npm:0.7.4"
@@ -23584,6 +23609,18 @@ __metadata:
   version: 1.4.8
   resolution: "sourcemap-codec@npm:1.4.8"
   checksum: b57981c05611afef31605732b598ccf65124a9fcb03b833532659ac4d29ac0f7bfacbc0d6c5a28a03e84c7510e7e556d758d0bb57786e214660016fb94279316
+  languageName: node
+  linkType: hard
+
+"sourcemap-validator@npm:^1.1.0":
+  version: 1.1.1
+  resolution: "sourcemap-validator@npm:1.1.1"
+  dependencies:
+    jsesc: ~0.3.x
+    lodash.foreach: ^4.5.0
+    lodash.template: ^4.5.0
+    source-map: ~0.1.x
+  checksum: 51b704c08d6899dcb3abbf42cdcf39ccc2199a4c1be201935dd366f15ee8c2e43f684b1eef3c84e08f209280616943fd17feef2542873ca37471205288f13467
   languageName: node
   linkType: hard
 
