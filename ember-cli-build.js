@@ -7,6 +7,7 @@ module.exports = function (defaults) {
   let app = new EmberApp(defaults, {
     // Add options here
     tests: process.env.EMBER_ENV === 'test',
+    sassOptions: { includePaths: ['node_modules'] },
     sourcemaps: {
       enabled: true,
       extensions: ['js'],
@@ -32,7 +33,7 @@ module.exports = function (defaults) {
     },
 
     'ember-bootstrap': {
-      blacklist: ['bs-accordion', 'bs-carousel'],
+      exclude: ['bs-accordion', 'bs-carousel'],
       bootstrapVersion: 5,
       importBootstrapCSS: false,
     },
