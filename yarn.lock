@@ -3735,15 +3735,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember/test-waiters@npm:^4.0.0":
-  version: 4.1.2
-  resolution: "@ember/test-waiters@npm:4.1.2"
-  dependencies:
-    "@embroider/addon-shim": ^1.9.0
-  checksum: 3b96a9a8dd9951e91fd66629c953789a1de43011eeb0ab9cbe3ab9872ccfe858f3361101d90a30c2db0984d4da93edac91f02935d75207a4d06d7643c0196744
-  languageName: node
-  linkType: hard
-
 "@embroider/addon-shim@npm:^1.0.0":
   version: 1.6.0
   resolution: "@embroider/addon-shim@npm:1.6.0"
@@ -5988,7 +5979,7 @@ __metadata:
     stylelint-config-standard: ^41.1.0
     stylelint-order: ^9.0.0
     stylelint-scss: ^7.5.0
-    tracked-built-ins: ^3.1.1
+    tracked-built-ins: ^4.0.0
     webpack: ^5.78.0
   languageName: unknown
   linkType: soft
@@ -12778,16 +12769,6 @@ __metadata:
     ember-cli-babel: ^7.19.0
     ember-cli-htmlbars: ^4.3.1
   checksum: 27991766045bba77515ecf6e9609f580ee38b2e53026206d18155cbeac87e57979e613a73ca2fae51ed79e00ab6bf71aff7ce07e1e7a15851e2f013ff8c06c97
-  languageName: node
-  linkType: hard
-
-"ember-tracked-storage-polyfill@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "ember-tracked-storage-polyfill@npm:1.0.0"
-  dependencies:
-    ember-cli-babel: ^7.26.3
-    ember-cli-htmlbars: ^5.7.1
-  checksum: f0e1df126b17cd58a78e81cf73e6a3fa8b7052e3e7058537cce9f658463b0e7f5c3fa1baebff85e19617f5eab1fa762a9dd1f17738b7baca50ef5481dc20d672
   languageName: node
   linkType: hard
 
@@ -24965,13 +24946,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tracked-built-ins@npm:^3.1.1":
-  version: 3.2.0
-  resolution: "tracked-built-ins@npm:3.2.0"
+"tracked-built-ins@npm:^4.0.0":
+  version: 4.1.2
+  resolution: "tracked-built-ins@npm:4.1.2"
   dependencies:
-    "@embroider/addon-shim": ^1.8.3
-    ember-tracked-storage-polyfill: ^1.0.0
-  checksum: 262c8df5cfa2911a9b2288e1d34aa9b07b6e5673d0138531445e86426253176f51f4c96083f60e564a380df1f489cdd0bc522b75a9b04fdadfe374f543bbed85
+    "@embroider/addon-shim": ^1.10.2
+    decorator-transforms: ^2.0.0
+  checksum: c73a075d3e27df0f30ebbb6bfa163a595d35c7c26628675a0491aac468926cbec8df085b1010b0aef616e8324b880c4adc307633e11d492467e0e667b4ad5315
   languageName: node
   linkType: hard
 
