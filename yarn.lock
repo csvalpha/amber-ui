@@ -211,7 +211,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7.26.0":
+"@babel/core@npm:^7.23.7, @babel/core@npm:^7.25.2, @babel/core@npm:^7.26.0":
   version: 7.29.17
   resolution: "@babel/core@npm:7.29.17"
   dependencies:
@@ -3826,16 +3826,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember/render-modifiers@npm:^2.0.0":
-  version: 2.0.4
-  resolution: "@ember/render-modifiers@npm:2.0.4"
+"@ember/render-modifiers@npm:^2.0.0 || ^3.0.0":
+  version: 3.0.0
+  resolution: "@ember/render-modifiers@npm:3.0.0"
   dependencies:
+    "@babel/core": ^7.25.2
     "@embroider/macros": ^1.0.0
-    ember-cli-babel: ^7.26.11
+    ember-cli-babel: ^8.2.0
     ember-modifier-manager-polyfill: ^1.2.0
   peerDependencies:
-    ember-source: ^3.8 || 4
-  checksum: 6186a013349273f9eb0339a5b2ab7ccc7b9e6429d83b8cabba2842dfc35bd4b77b66979c2f2c25b062a7cdd359c6a500df27154880ac5f04a3ffa52ca6e343d6
+    "@glint/template": ^1.0.2
+    ember-source: ">= 4.0.0"
+  peerDependenciesMeta:
+    "@glint/template":
+      optional: true
+  checksum: f6f44cfd92402c8ee967638286342f22defa2dc1e9b1f852bcd5bf857698e1a15e231b9dda6f9dc098be3469e240d4aca9f0279a75c627867f22eafa6ccf8c17
   languageName: node
   linkType: hard
 
@@ -4365,7 +4370,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@glimmer/tracking@npm:^1.0.0, @glimmer/tracking@npm:^1.0.4":
+"@glimmer/tracking@npm:^1.0.4":
   version: 1.0.4
   resolution: "@glimmer/tracking@npm:1.0.4"
   dependencies:
@@ -6110,7 +6115,7 @@ __metadata:
     broccoli-asset-rev: ^3.0.0
     ember-async-data: ^0.7.0
     ember-auto-import: ^2.6.3
-    ember-bootstrap: ^5.1.1
+    ember-bootstrap: ^6.7.0
     ember-can: ^8.0.0
     ember-cli: ~4.12.3
     ember-cli-babel: ^8.2.0
@@ -7742,6 +7747,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"balanced-match@npm:^4.0.2":
+  version: 4.0.4
+  resolution: "balanced-match@npm:4.0.4"
+  checksum: fb07bb66a0959c2843fc055838047e2a95ccebb837c519614afb067ebfdf2fa967ca8d712c35ced07f2cd26fc6f07964230b094891315ad74f11eba3d53178a0
+  languageName: node
+  linkType: hard
+
 "base64-arraybuffer@npm:~1.0.1":
   version: 1.0.1
   resolution: "base64-arraybuffer@npm:1.0.1"
@@ -8105,6 +8117,15 @@ __metadata:
   dependencies:
     balanced-match: ^1.0.0
   checksum: a197cc5ec3fc468e523c2a0710cea6959caa26a2cc9f94b692f7faf057ef1e9d1de58dfb99bff6c6bed18a24493a741f8d5da63210430384a26f0b73daf3c746
+  languageName: node
+  linkType: hard
+
+"brace-expansion@npm:^5.0.8":
+  version: 5.1.2
+  resolution: "brace-expansion@npm:5.1.2"
+  dependencies:
+    balanced-match: ^4.0.2
+  checksum: 7a369687282ed4b062f870ed7621ee12aeb89315c20e49da1b73efe91e3bdd19d94bbd504e19d19362421cb41a6334b76f393a941bf8c1f9d568d49b9736fcbb
   languageName: node
   linkType: hard
 
@@ -9632,6 +9653,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"chalk@npm:^5.0.0":
+  version: 5.6.2
+  resolution: "chalk@npm:5.6.2"
+  checksum: 4ee2d47a626d79ca27cb5299ecdcce840ef5755e287412536522344db0fc51ca0f6d6433202332c29e2288c6a90a2b31f3bd626bc8c14743b6b6ee28abd3b796
+  languageName: node
+  linkType: hard
+
 "charcodes@npm:^0.2.0":
   version: 0.2.0
   resolution: "charcodes@npm:0.2.0"
@@ -10627,6 +10655,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"csstype@npm:^3.1.3":
+  version: 3.2.4
+  resolution: "csstype@npm:3.2.4"
+  checksum: 8a7c7b6f39bf83064773e90b12dbba23bb9619637ddf71779522489780a5ce1b534323c1dda17be7bb4df5e431e09f6ec0277570ab6b70fb7714034a90a54f1d
+  languageName: node
+  linkType: hard
+
 "cyclist@npm:^1.0.1":
   version: 1.0.1
   resolution: "cyclist@npm:1.0.1"
@@ -11260,7 +11295,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-auto-import@npm:^2.0.0, ember-auto-import@npm:^2.2.3, ember-auto-import@npm:^2.4.0":
+"ember-auto-import@npm:^2.0.0":
   version: 2.4.1
   resolution: "ember-auto-import@npm:2.4.1"
   dependencies:
@@ -11298,7 +11333,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-auto-import@npm:^2.5.0, ember-auto-import@npm:^2.6.0, ember-auto-import@npm:^2.6.1, ember-auto-import@npm:^2.6.3":
+"ember-auto-import@npm:^2.5.0, ember-auto-import@npm:^2.6.0, ember-auto-import@npm:^2.6.1, ember-auto-import@npm:^2.6.3, ember-auto-import@npm:^2.7.2":
   version: 2.13.1
   resolution: "ember-auto-import@npm:2.13.1"
   dependencies:
@@ -11365,44 +11400,40 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-bootstrap@npm:^5.1.1":
-  version: 5.1.1
-  resolution: "ember-bootstrap@npm:5.1.1"
+"ember-bootstrap@npm:^6.7.0":
+  version: 6.7.0
+  resolution: "ember-bootstrap@npm:6.7.0"
   dependencies:
-    "@ember/render-modifiers": ^2.0.0
+    "@ember/render-modifiers": ^2.0.0 || ^3.0.0
     "@embroider/macros": ^1.0.0
     "@embroider/util": ^1.0.0
-    "@glimmer/component": ^1.0.4
-    "@glimmer/tracking": ^1.0.4
     broccoli-debug: ^0.6.3
     broccoli-funnel: ^3.0.8
     broccoli-merge-trees: ^4.2.0
-    chalk: ^4.1.1
-    ember-auto-import: ^2.4.0
-    ember-cli-babel: ^7.26.11
-    ember-cli-build-config-editor: 0.5.1
-    ember-cli-htmlbars: ^6.0.1
+    chalk: ^5.0.0
+    ember-auto-import: ^2.6.3
+    ember-cli-babel: ^8.0.0
+    ember-cli-build-config-editor: ^0.5.1
+    ember-cli-htmlbars: ^7.0.0
     ember-cli-version-checker: ^5.1.2
-    ember-concurrency: ^2.1.2
-    ember-decorators: ^6.1.0
-    ember-element-helper: ^0.6.0
+    ember-concurrency: ^2.1.2 || ^3.0.0 || ^4.0.0
+    ember-element-helper: ^0.6.0 || ^0.7.0 || ^0.8.0
     ember-focus-trap: ^1.0.0
-    ember-in-element-polyfill: ^1.0.1
-    ember-named-blocks-polyfill: ^0.2.4
     ember-on-helper: ^0.1.0
-    ember-popper-modifier: ^2.0.0
-    ember-ref-bucket: ^4.0.0
-    ember-render-helpers: ^0.2.0
-    ember-style-modifier: ^0.8.0
+    ember-popper-modifier: ^2.0.0 || ^3.0.0 || ^4.0.0
+    ember-ref-bucket: ^4.0.0 || ^5.0.0
+    ember-render-helpers: ^2.0.0
+    ember-style-modifier: ^0.8.0 || ^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
     findup-sync: ^5.0.0
-    fs-extra: ^10.0.0
     resolve: ^1.18.1
-    rsvp: ^4.0.1
     silent-error: ^1.0.1
-    tracked-toolbox: ^1.2.3
+    tracked-toolbox: ^1.2.3 || ^2.0.0
   peerDependencies:
-    ember-source: ">=3.24"
-  checksum: f495c8a4bdeab0907593a11adee6bd77b95efd2269ec47fe0116bb2e09fbb7aa059c34cfbe4570172d4e2fa99708fa5b85f66ddda5deffd0468d48390723dbf8
+    "@glimmer/component": ^1.0.4 || ^2.0.0
+    "@glimmer/tracking": ^1.0.4
+    ember-modifier: ^3.2.7 || ^4.0.0
+    ember-source: ">=4.8.0"
+  checksum: cc81f8551f9b2193d3d3cfdf400a83f1d0aac120ed67c1e25e5d8c4325651a3d42f41fc833634d1084f73de18969ce354f00721b61594454cf1fa9bc9a4c59bc
   languageName: node
   linkType: hard
 
@@ -11456,7 +11487,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-babel@npm:7.26.11, ember-cli-babel@npm:^7.0.0, ember-cli-babel@npm:^7.1.3, ember-cli-babel@npm:^7.10.0, ember-cli-babel@npm:^7.13.0, ember-cli-babel@npm:^7.13.2, ember-cli-babel@npm:^7.17.2, ember-cli-babel@npm:^7.19.0, ember-cli-babel@npm:^7.21.0, ember-cli-babel@npm:^7.22.1, ember-cli-babel@npm:^7.23.0, ember-cli-babel@npm:^7.23.1, ember-cli-babel@npm:^7.26.0, ember-cli-babel@npm:^7.26.11, ember-cli-babel@npm:^7.26.3, ember-cli-babel@npm:^7.26.4, ember-cli-babel@npm:^7.26.5, ember-cli-babel@npm:^7.26.6, ember-cli-babel@npm:^7.7.3":
+"ember-cli-babel@npm:7.26.11, ember-cli-babel@npm:^7.0.0, ember-cli-babel@npm:^7.1.3, ember-cli-babel@npm:^7.10.0, ember-cli-babel@npm:^7.13.0, ember-cli-babel@npm:^7.13.2, ember-cli-babel@npm:^7.19.0, ember-cli-babel@npm:^7.22.1, ember-cli-babel@npm:^7.23.0, ember-cli-babel@npm:^7.23.1, ember-cli-babel@npm:^7.26.0, ember-cli-babel@npm:^7.26.11, ember-cli-babel@npm:^7.26.3, ember-cli-babel@npm:^7.26.4, ember-cli-babel@npm:^7.26.5, ember-cli-babel@npm:^7.26.6, ember-cli-babel@npm:^7.7.3":
   version: 7.26.11
   resolution: "ember-cli-babel@npm:7.26.11"
   dependencies:
@@ -11553,7 +11584,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-build-config-editor@npm:0.5.1":
+"ember-cli-build-config-editor@npm:^0.5.1":
   version: 0.5.1
   resolution: "ember-cli-build-config-editor@npm:0.5.1"
   dependencies:
@@ -11761,7 +11792,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-htmlbars@npm:^6.2.0":
+"ember-cli-htmlbars@npm:^6.2.0, ember-cli-htmlbars@npm:^6.3.0":
   version: 6.3.0
   resolution: "ember-cli-htmlbars@npm:6.3.0"
   dependencies:
@@ -11780,6 +11811,27 @@ __metadata:
     silent-error: ^1.1.1
     walk-sync: ^2.2.0
   checksum: 30639ab2afd4cdf4edf677d6dfdef61865ee1be46449b123917c12a3119346f769573f55897ec3bb2a2dd05bd0e3a645ecc0090453d53545902fd21fbce3d057
+  languageName: node
+  linkType: hard
+
+"ember-cli-htmlbars@npm:^7.0.0":
+  version: 7.0.1
+  resolution: "ember-cli-htmlbars@npm:7.0.1"
+  dependencies:
+    "@ember/edition-utils": ^1.2.0
+    babel-plugin-ember-template-compilation: ^2.0.0
+    broccoli-debug: ^0.6.5
+    broccoli-persistent-filter: ^3.1.2
+    broccoli-plugin: ^4.0.3
+    fs-tree-diff: ^2.0.1
+    heimdalljs-logger: ^0.1.10
+    js-string-escape: ^1.0.1
+    silent-error: ^1.1.1
+    walk-sync: ^4.0.1
+  peerDependencies:
+    "@babel/core": ">= 7"
+    ember-source: ">= 4.0.0"
+  checksum: 1d73965407d0cd0182d579ca0f174b1a7e01e29bb620947a1caf0b6f56abbe29bfc694c5d447813c56cf35cdd5875b8cae36a11369ab2a1411fe2278316a3301
   languageName: node
   linkType: hard
 
@@ -12290,16 +12342,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-concurrency@npm:^2.1.2":
-  version: 2.2.1
-  resolution: "ember-concurrency@npm:2.2.1"
+"ember-concurrency@npm:^2.1.2 || ^3.0.0 || ^4.0.0":
+  version: 4.0.6
+  resolution: "ember-concurrency@npm:4.0.6"
   dependencies:
-    "@glimmer/tracking": ^1.0.4
-    ember-cli-babel: ^7.26.6
-    ember-cli-htmlbars: ^5.7.1
-    ember-compatibility-helpers: ^1.2.0
-    ember-destroyable-polyfill: ^2.0.2
-  checksum: 23627a12ecce3ffa8d9785bc75a9373915c1f08e93e548df2a654f5342e7477a3f2b195fdb1a8ee7d29cbb2aa9640b29d8b8f1723ee742ee797c1ac11d2e0477
+    "@babel/helper-module-imports": ^7.22.15
+    "@babel/helper-plugin-utils": ^7.12.13
+    "@babel/types": ^7.12.13
+    "@embroider/addon-shim": ^1.8.7
+    decorator-transforms: ^1.0.1
+  peerDependencies:
+    "@glint/template": ">= 1.0.0"
+  peerDependenciesMeta:
+    "@glint/template":
+      optional: true
+  checksum: 035ebe7999dac0ae5dded104c3067710189d1318c38936fdecfe11eb644214fcca0f3cb1cb6236b15057631681094141f27cabc0763224d1dbde13d0610c81db
   languageName: node
   linkType: hard
 
@@ -12360,7 +12417,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-decorators@npm:^6.1.0, ember-decorators@npm:^6.1.1":
+"ember-decorators@npm:^6.1.1":
   version: 6.1.1
   resolution: "ember-decorators@npm:6.1.1"
   dependencies:
@@ -12392,6 +12449,15 @@ __metadata:
   peerDependencies:
     ember-source: ^3.8 || 4
   checksum: daffb5b291d1ea653558396da59d7081e24e6d9cc44bc6e54ac175bbe32d02e97fb191db63f71554080f81d2cf301a7a2f48ff6834a0567bd20f6ca93f42a8ec
+  languageName: node
+  linkType: hard
+
+"ember-element-helper@npm:^0.6.0 || ^0.7.0 || ^0.8.0":
+  version: 0.8.8
+  resolution: "ember-element-helper@npm:0.8.8"
+  dependencies:
+    "@embroider/addon-shim": ^1.8.3
+  checksum: 9d9dbe10ed62073f68e68bc54bcfe53d2b7eae165e4e69c197676feba5043d0ada808dc87e8e0640a5c71a30323ba11ac99083b9c2ff3fb4435af92866c8dbd5
   languageName: node
   linkType: hard
 
@@ -12459,18 +12525,6 @@ __metadata:
     "@embroider/macros": ^0.50.0 || ^1.0.0
     ember-cli-babel: ^7.26.6
   checksum: 850bc718ad2df98ab08e566f14b857fcad3aa5f31aac2a114bcbde27000dfd727a7af3c428c73a383d1f7243819486c28f0a69a31b44027e50c4f51d8602ef19
-  languageName: node
-  linkType: hard
-
-"ember-in-element-polyfill@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "ember-in-element-polyfill@npm:1.0.1"
-  dependencies:
-    debug: ^4.3.1
-    ember-cli-babel: ^7.23.1
-    ember-cli-htmlbars: ^5.3.1
-    ember-cli-version-checker: ^5.1.2
-  checksum: fda95b1bd56dd2eefea014e9131eb03d5e3f34aa08c4f7b2fd4e717d001aa3a029c7a9d1725975085641924be7924c43f12ecade5642677d405f9566776c1507
   languageName: node
   linkType: hard
 
@@ -12584,7 +12638,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-modifier@npm:^3.1.0, ember-modifier@npm:^3.2.7":
+"ember-modifier@npm:^3.2.7":
   version: 3.2.7
   resolution: "ember-modifier@npm:3.2.7"
   dependencies:
@@ -12597,7 +12651,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.1.0":
+"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.1.0":
   version: 4.3.0
   resolution: "ember-modifier@npm:4.3.0"
   dependencies:
@@ -12621,16 +12675,6 @@ __metadata:
     moment-timezone:
       optional: true
   checksum: 3dcd4bb3580527a2bc5de88726904baf7e4e8ae01f1c7ec32d0437eb06a93e9c897171175ed6620f341f091411a2ce190b02e39007fa0fb0a8b7609ffd15425b
-  languageName: node
-  linkType: hard
-
-"ember-named-blocks-polyfill@npm:^0.2.4":
-  version: 0.2.4
-  resolution: "ember-named-blocks-polyfill@npm:0.2.4"
-  dependencies:
-    ember-cli-babel: ^7.19.0
-    ember-cli-version-checker: ^5.1.1
-  checksum: 7f82b446051acb02b6f342d4f018e9842c92d3f25b96e5f988610d2709d1de73be9e8238d9f99b12470e42d450a3cd770f41f6f991bfb7237e9dead14f6fe389
   languageName: node
   linkType: hard
 
@@ -12665,16 +12709,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-popper-modifier@npm:^2.0.0":
-  version: 2.0.1
-  resolution: "ember-popper-modifier@npm:2.0.1"
+"ember-popper-modifier@npm:^2.0.0 || ^3.0.0 || ^4.0.0":
+  version: 4.1.1
+  resolution: "ember-popper-modifier@npm:4.1.1"
   dependencies:
+    "@babel/core": ^7.23.7
     "@popperjs/core": ^2.4.2
-    ember-auto-import: ^2.2.3
-    ember-cli-babel: ^7.21.0
-    ember-cli-htmlbars: ^6.0.0
-    ember-modifier: ^3.1.0
-  checksum: 94894a949205c4a1cdf03d0c7509c74712ae6286eb99c714686fe143ae095a271132e6711f8826b7b5ede8907ae17c3a85015967f6c6bc6146ed92e0ac0f9291
+    ember-auto-import: ^2.7.2
+    ember-cli-babel: ^8.2.0
+    ember-cli-htmlbars: ^6.3.0
+    ember-modifier: ^4.0.0
+  peerDependencies:
+    ember-source: ">= 4.8.0"
+  checksum: 88c3d212cb55b87adb614ee6b8c5905936c6482ea5a56267becef56b6a9f9c1d3c46897c3f3006204e4d6407308ba78aaebe4d2789be6094c54b451df47c2376
   languageName: node
   linkType: hard
 
@@ -12729,24 +12776,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-ref-bucket@npm:^4.0.0":
-  version: 4.1.0
-  resolution: "ember-ref-bucket@npm:4.1.0"
+"ember-ref-bucket@npm:^4.0.0 || ^5.0.0":
+  version: 5.0.8
+  resolution: "ember-ref-bucket@npm:5.0.8"
   dependencies:
+    ember-auto-import: ^2.5.0
     ember-cli-babel: ^7.26.11
     ember-cli-htmlbars: ^6.0.1
-    ember-modifier: ^3.2.7
-  checksum: 582c3278e318af78b06c4fddf1c11bd9d59f62928440ca15afb53515f624e5215dc35f31e5b8866c507260497099c10d4d89aa9642e1dddba9c70be1c474b6ea
+    ember-modifier: ^3.2.7 || ^4.0.0
+  checksum: ba460c72947b81d11c1eda029eb472643a16a89e742811ac9d5cf707d0e52b6637219f862f593dbf02e42465f22d309eb51a32d58d7cfbd2ddd9149d2fb4059f
   languageName: node
   linkType: hard
 
-"ember-render-helpers@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "ember-render-helpers@npm:0.2.0"
+"ember-render-helpers@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "ember-render-helpers@npm:2.0.0"
   dependencies:
-    ember-cli-babel: ^7.23.0
-    ember-cli-typescript: ^4.0.0
-  checksum: 08a61483d420aea56d60fb956db18c4da5751009d5b1434a2a741f5141f8443228412badb40f29e98ec6b625c0e1423837db3707ccbf4c3df1feb630314ab5db
+    "@embroider/addon-shim": ^1.10.0
+    decorator-transforms: ^2.3.0
+  checksum: 1c0e8bd199684e8118a99f41c32ad76a0ca453116ae749a10b0201721cf375dd267e0cd1bab0c417a3e9a6110478a11c54e85264f837d3fcc79597008f2adcab
   languageName: node
   linkType: hard
 
@@ -12884,16 +12932,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-style-modifier@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "ember-style-modifier@npm:0.8.0"
-  dependencies:
-    ember-cli-babel: ^7.26.6
-    ember-modifier: ^3.2.7
-  checksum: ae105c24d05be275d47eff3563f0df9d59c4047c4b6afcc2903dbbfa87d5833ccd66bf5e6bee6244505cba404289f5f302112bb4d83f4edf9400507bb4ffe877
-  languageName: node
-  linkType: hard
-
 "ember-style-modifier@npm:^0.8.0 || ^1.0.0":
   version: 1.0.0
   resolution: "ember-style-modifier@npm:1.0.0"
@@ -12901,6 +12939,18 @@ __metadata:
     ember-cli-babel: ^7.26.11
     ember-modifier: ^3.2.7
   checksum: e6f2aed248dcc27074c07f7ddb7bce4ca0e824dfef0845aba4b53d8ca4f92080b4dc37cae89593b66fa3aff6b89456718bf36b5b3f85558a132f08c76cc990c6
+  languageName: node
+  linkType: hard
+
+"ember-style-modifier@npm:^0.8.0 || ^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0":
+  version: 4.7.0
+  resolution: "ember-style-modifier@npm:4.7.0"
+  dependencies:
+    "@embroider/addon-shim": ^1.10.0
+    csstype: ^3.1.3
+    decorator-transforms: ^2.3.0
+    ember-modifier: ^3.2.7 || ^4.0.0
+  checksum: 46977f23f0e65b8bbde9ebf19267299a58a69bc1416da1152310a5360be3a49f4bd4cd6c862bb42640b34152863c38ed194a54033aa4db785ea1c24597311246
   languageName: node
   linkType: hard
 
@@ -19043,6 +19093,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"minimatch@npm:^10.0.3":
+  version: 10.2.6
+  resolution: "minimatch@npm:10.2.6"
+  dependencies:
+    brace-expansion: ^5.0.8
+  checksum: 6f3d0ba7654a6d667dc1787a3684192d65e130cbcf02c1b0cf0d0b2f7f69ab41703d4d255dc171632dc25994527a35fb6ea7d44cc6132e4d93de5a2efb210bd1
+  languageName: node
+  linkType: hard
+
 "minimatch@npm:^2.0.1":
   version: 2.0.10
   resolution: "minimatch@npm:2.0.10"
@@ -22884,7 +22943,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rsvp@npm:^4.0.1, rsvp@npm:^4.7.0, rsvp@npm:^4.8.1, rsvp@npm:^4.8.2, rsvp@npm:^4.8.3, rsvp@npm:^4.8.4, rsvp@npm:^4.8.5":
+"rsvp@npm:^4.7.0, rsvp@npm:^4.8.1, rsvp@npm:^4.8.2, rsvp@npm:^4.8.3, rsvp@npm:^4.8.4, rsvp@npm:^4.8.5":
   version: 4.8.5
   resolution: "rsvp@npm:4.8.5"
   checksum: 2d8ef30d8febdf05bdf856ccca38001ae3647e41835ca196bc1225333f79b94ae44def733121ca549ccc36209c9b689f6586905e2a043873262609744da8efc1
@@ -25170,25 +25229,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tracked-maps-and-sets@npm:^2.0.0":
-  version: 2.2.1
-  resolution: "tracked-maps-and-sets@npm:2.2.1"
+"tracked-toolbox@npm:^1.2.3 || ^2.0.0":
+  version: 2.2.0
+  resolution: "tracked-toolbox@npm:2.2.0"
   dependencies:
-    "@glimmer/tracking": ^1.0.0
-    ember-cli-babel: ^7.17.2
-  checksum: 644fbfe5ed327decdcd1450f4ffb7e122d5b909bf369d41e5b5da40d75cb8e7d2b77a59cec07d52bc3cbd6a669a9c525bc24a075881a160d5397a1d0ef399db8
-  languageName: node
-  linkType: hard
-
-"tracked-toolbox@npm:^1.2.3":
-  version: 1.2.3
-  resolution: "tracked-toolbox@npm:1.2.3"
-  dependencies:
+    "@embroider/addon-shim": ^1.10.0
+    decorator-transforms: ^2.3.0
     ember-cache-primitive-polyfill: ^1.0.0
-    ember-cli-babel: ^7.21.0
-    ember-cli-htmlbars: ^5.3.1
-    tracked-maps-and-sets: ^2.0.0
-  checksum: e8f432bef6f426e6994537a6113d40abca60431f4786ab870f4854e5219cc70ad4249b3ce3879b6c67e4f34588fd39a7f245280bedf76f9cee34972e6a6b6cc0
+  checksum: abb2aba42c842b2057012324adfe5da1a76edb7cf1dddf27584557494e149e2949f44e63afe8ea827ef79f8a6d784fc8b6a592f9c609d56cf0a1b9697cdd2df0
   languageName: node
   linkType: hard
 
@@ -25985,6 +26033,17 @@ __metadata:
     matcher-collection: ^2.0.1
     minimatch: ^3.0.4
   checksum: b8701fc893003e4dac62d4fae8e7f411081fb18a9350632e078e9b61880e9a0c7b532385162c8e0b0fb3070f022cf70ac64518bde709b0dec58c13a833182cbc
+  languageName: node
+  linkType: hard
+
+"walk-sync@npm:^4.0.1":
+  version: 4.0.2
+  resolution: "walk-sync@npm:4.0.2"
+  dependencies:
+    ensure-posix-path: ^1.1.1
+    matcher-collection: ^2.0.1
+    minimatch: ^10.0.3
+  checksum: 6c3f815fa96325e5b4394f23f457c306e7694b4a8cb35890336b02a285584dac66c96277776e5a9f59b33efb237c7184dc6aacaa8664fa5b07bddfb965b38bd8
   languageName: node
   linkType: hard
 

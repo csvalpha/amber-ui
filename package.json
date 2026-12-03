@@ -46,7 +46,7 @@
     "broccoli-asset-rev": "^3.0.0",
     "ember-async-data": "^0.7.0",
     "ember-auto-import": "^2.6.3",
-    "ember-bootstrap": "^5.1.1",
+    "ember-bootstrap": "^6.7.0",
     "ember-can": "^8.0.0",
     "ember-cli": "~4.12.3",
     "ember-cli-babel": "^8.2.0",
