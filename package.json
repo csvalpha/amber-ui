@@ -121,7 +121,7 @@
   },
   "resolutions": {
     "@embroider/macros": "^1.20.2",
-    "@ember/test-waiters": "^3.1.0",
+    "ember-simple-auth/@ember/test-waiters": "^3.1.0",
     "fast-sourcemap-concat": "ef4/fast-sourcemap-concat#ec9dc9981503f2e56d2233430681866741bc170c"
   },
   "engines": {
