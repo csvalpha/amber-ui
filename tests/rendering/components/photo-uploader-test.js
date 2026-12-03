@@ -23,4 +23,14 @@ module('Rendering | Component | photo-uploader', function (hooks) {
     await settled();
     assert.dom('.photo-uploader-file').includesText('te groot');
   });
+
+  test('a file of the wrong type is rejected without uploading', async function (assert) {
+    await render(hbs`<PhotoUploader @url='/api/v1/x/dropzone' />`);
+    await selectFiles(
+      'input[type=file]',
+      new File(['abc'], 'doc.pdf', { type: 'application/pdf' })
+    );
+    await settled();
+    assert.dom('.photo-uploader-file').includesText('Alleen jpg of png');
+  });
 });

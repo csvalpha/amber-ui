@@ -1,36 +1,37 @@
-{{#let (file-queue name='photo-uploader' onFileAdded=this.upload) as |queue|}}
+{{#let (file-queue name=this.queueName onFileAdded=this.upload) as |queue|}}
   <FileDropzone @queue={{queue}} as |dropzone|>
-    <label
+    <div
       class='photo-uploader border rounded p-3 w-100 text-center
         {{if dropzone.active "bg-light"}}'
     >
       {{#if dropzone.active}}
         Laat los om te uploaden
       {{else}}
-        Sleep hier nieuwe bestanden naartoe of klik om bestanden te kiezen
+        Sleep hier nieuwe bestanden naartoe of
+        <label class='btn btn-link p-0 align-baseline mb-0'>
+          kies bestanden
+          <input
+            type='file'
+            class='visually-hidden'
+            multiple
+            accept='image/jpeg,image/png'
+            {{queue.selectFile}}
+          />
+        </label>
       {{/if}}
-      <input
-        type='file'
-        hidden
-        multiple
-        accept='image/jpeg,image/png'
-        {{queue.selectFile}}
-      />
-    </label>
+    </div>
   </FileDropzone>
 
   <ul class='list-unstyled mt-2 mb-0'>
-    {{#each queue.files as |file|}}
+    {{#each this.items as |item|}}
       <li class='photo-uploader-file'>
-        {{file.name}}:
-        {{#if (get this.errors file.id)}}
-          <span class='text-danger'>{{get this.errors file.id}}</span>
-        {{else if (eq file.state 'uploaded')}}
+        {{item.name}}:
+        {{#if item.isFailed}}
+          <span class='text-danger'>{{item.message}}</span>
+        {{else if item.isDone}}
           <span class='text-success'>geüpload</span>
-        {{else if (eq file.state 'failed')}}
-          <span class='text-danger'>mislukt</span>
         {{else}}
-          {{file.progress}}%
+          {{item.progress}}%
         {{/if}}
       </li>
     {{/each}}
