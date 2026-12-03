@@ -3711,15 +3711,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember/test-waiters@npm:^3 || ^4":
-  version: 4.1.2
-  resolution: "@ember/test-waiters@npm:4.1.2"
-  dependencies:
-    "@embroider/addon-shim": ^1.9.0
-  checksum: 3b96a9a8dd9951e91fd66629c953789a1de43011eeb0ab9cbe3ab9872ccfe858f3361101d90a30c2db0984d4da93edac91f02935d75207a4d06d7643c0196744
-  languageName: node
-  linkType: hard
-
 "@ember/test-waiters@npm:^3.0.0":
   version: 3.0.0
   resolution: "@ember/test-waiters@npm:3.0.0"
@@ -3732,7 +3723,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember/test-waiters@npm:^3.0.2":
+"@ember/test-waiters@npm:^3.0.2, @ember/test-waiters@npm:^3.1.0":
   version: 3.1.0
   resolution: "@ember/test-waiters@npm:3.1.0"
   dependencies:
