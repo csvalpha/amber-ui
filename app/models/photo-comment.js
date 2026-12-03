@@ -7,6 +7,6 @@ export default class PhotoComment extends Model {
   @attr('date') createdAt;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo photo;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('photo', { async: true, inverse: 'comments' }) photo;
 }

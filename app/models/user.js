@@ -62,16 +62,16 @@ export default class User extends Model {
   @attr avatarThumbUrl;
 
   // Relations
-  @hasMany permissions;
-  @hasMany('permissions') userPermissions;
-  @hasMany memberships;
-  @hasMany groups;
-  @hasMany('debit/mandate') mandates;
-  @hasMany mailAliases;
-  @hasMany('mail-alias') groupMailAliases;
-  @hasMany('photo-tags', { inverse: 'author' }) createdPhotoTags;
-  @hasMany('photo-tags', { inverse: 'taggedUser' }) photoTags;
-  @hasMany('photos') photos;
+  @hasMany('permission', { async: true, inverse: null }) permissions;
+  @hasMany('permission', { async: true, inverse: null }) userPermissions;
+  @hasMany('membership', { async: true, inverse: 'user' }) memberships;
+  @hasMany('group', { async: true, inverse: null }) groups;
+  @hasMany('debit/mandate', { async: true, inverse: 'user' }) mandates;
+  @hasMany('mail-alias', { async: true, inverse: 'user' }) mailAliases;
+  @hasMany('mail-alias', { async: true, inverse: null }) groupMailAliases;
+  @hasMany('photo-tag', { async: true, inverse: 'author' }) createdPhotoTags;
+  @hasMany('photo-tag', { async: true, inverse: 'taggedUser' }) photoTags;
+  @hasMany('photo', { async: true, inverse: 'uploader' }) photos;
 
   // Computed properties
   get fullName() {

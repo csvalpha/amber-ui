@@ -9,9 +9,9 @@ export default class Post extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('user') author;
+  @belongsTo('user', { async: true, inverse: null }) author;
 
-  @belongsTo('forum/thread') thread;
+  @belongsTo('forum/thread', { async: true, inverse: 'posts' }) thread;
 
   // getters
   get isUpdated() {

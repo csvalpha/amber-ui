@@ -7,9 +7,12 @@ export default class Transaction extends Model {
   @attr('date') updatedAt;
 
   // Relationships
-  @belongsTo user;
-  @belongsTo('debit/collection') collection;
-  @belongsTo('declaration', { inverse: 'transactions' }) declaration;
+  @belongsTo('user', { async: true, inverse: null }) user;
+  @belongsTo('debit/collection', { async: true, inverse: 'transactions' })
+  collection;
+
+  @belongsTo('declaration', { async: true, inverse: 'transactions' })
+  declaration;
 
   // Declaration settlements are stored as negative amounts
   get absoluteAmount() {

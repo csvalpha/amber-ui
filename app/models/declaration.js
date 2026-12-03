@@ -42,10 +42,11 @@ export default class Declaration extends Model {
   @attr('date') updatedAt;
 
   // Relationships
-  @belongsTo('user', { inverse: null }) user;
-  @belongsTo('user', { inverse: null }) approvedBy;
-  @belongsTo('user', { inverse: null }) manuallyPaidBy;
-  @hasMany('debit/transaction', { inverse: 'declaration' }) transactions;
+  @belongsTo('user', { async: true, inverse: null }) user;
+  @belongsTo('user', { async: true, inverse: null }) approvedBy;
+  @belongsTo('user', { async: true, inverse: null }) manuallyPaidBy;
+  @hasMany('debit/transaction', { async: true, inverse: 'declaration' })
+  transactions;
 
   get statusLabel() {
     return STATUS_LABELS[this.status];

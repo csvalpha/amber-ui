@@ -11,8 +11,10 @@ export default class Collection extends Model {
   @attr('date') updatedAt;
 
   // Relationships
-  @hasMany('debit/transaction') transactions;
-  @belongsTo('user') author;
+  @hasMany('debit/transaction', { async: true, inverse: 'collection' })
+  transactions;
+
+  @belongsTo('user', { async: true, inverse: null }) author;
 
   get isFinalized() {
     return Boolean(this.finalizedAt);

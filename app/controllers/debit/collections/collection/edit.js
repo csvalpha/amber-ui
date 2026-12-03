@@ -14,10 +14,9 @@ export default class CollectionEditController extends EditController {
   }
 
   @action
-  addUser(user) {
-    this.model
-      .get('transactions')
-      .pushObject(this.store.createRecord('debit/transaction', { user }));
+  async addUser(user) {
+    const transactions = await this.model.transactions;
+    transactions.push(this.store.createRecord('debit/transaction', { user }));
   }
 
   @action
