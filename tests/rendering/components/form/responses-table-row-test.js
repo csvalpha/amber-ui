@@ -9,9 +9,7 @@ module('Rendering | Component | form/responses-table-row', function (hooks) {
   test('it renders the user and the answers of the question', async function (assert) {
     this.owner.setupRouter();
 
-    // One question only: with the same promise loaded twice, ember-async-data
-    // 0.7 never settles in tests.
-    this.form = { sortedQuestions: [{ id: '1' }] };
+    this.form = { sortedQuestions: [{ id: '1' }, { id: '2' }] };
     this.response = {
       id: '10',
       user: { id: '5', fullNameWithNickname: 'Anna A' },
@@ -19,6 +17,7 @@ module('Rendering | Component | form/responses-table-row', function (hooks) {
       // ember-async-data, so this test fails when that package is removed
       groupedAnswersPromise: Promise.resolve({
         1: [{ option: { option: 'Yes' } }, { answer: 'Extra' }],
+        2: [{ answer: 'Second' }],
       }),
     };
 
@@ -29,6 +28,6 @@ module('Rendering | Component | form/responses-table-row', function (hooks) {
     const cells = [...this.element.querySelectorAll('td')].map((cell) =>
       cell.textContent.trim().replace(/\s+/g, ' ')
     );
-    assert.deepEqual(cells, ['Anna A', 'Yes Extra']);
+    assert.deepEqual(cells, ['Anna A', 'Yes Extra', 'Second']);
   });
 });
