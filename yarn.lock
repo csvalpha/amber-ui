@@ -3927,16 +3927,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/addon-shim@npm:^1.5.0":
-  version: 1.8.3
-  resolution: "@embroider/addon-shim@npm:1.8.3"
-  dependencies:
-    "@embroider/shared-internals": ^1.8.3
-    semver: ^7.3.5
-  checksum: 11dfdb956631179656727599eb6d6223369f6a04f0e28ac04b793064338c577a89a77c59254a4a665acc46e174cf87196d0f335ab8049be7fe8a2c71ef695974
-  languageName: node
-  linkType: hard
-
 "@embroider/addon-shim@npm:^1.8.0, @embroider/addon-shim@npm:^1.8.3, @embroider/addon-shim@npm:^1.8.4":
   version: 1.8.4
   resolution: "@embroider/addon-shim@npm:1.8.4"
@@ -4028,22 +4018,6 @@ __metadata:
     semver: ^7.3.5
     typescript-memoize: ^1.0.1
   checksum: 86633012e1327da9b3f3e89299c8e0411a36d7a66d713e401c4c41f3080eea394cb3ec8db18805aa09514e6978e57208d7422b588b16de184448dbadfc1e21b0
-  languageName: node
-  linkType: hard
-
-"@embroider/shared-internals@npm:^1.8.3":
-  version: 1.8.3
-  resolution: "@embroider/shared-internals@npm:1.8.3"
-  dependencies:
-    babel-import-util: ^1.1.0
-    ember-rfc176-data: ^0.3.17
-    fs-extra: ^9.1.0
-    js-string-escape: ^1.0.1
-    lodash: ^4.17.21
-    resolve-package-path: ^4.0.1
-    semver: ^7.3.5
-    typescript-memoize: ^1.0.1
-  checksum: de636225b3e85379caad5bf4cb3c4f8cc8d95d1c9fab05668faf55654ae2cfe1ca2632c5cc4b81f0b52781d4fc5b80879e6cd143801976de46c591430957040f
   languageName: node
   linkType: hard
 
@@ -6133,7 +6107,7 @@ __metadata:
     ember-concurrency: ^5.0.0
     ember-data: ~4.12.8
     ember-fetch: ^8.1.2
-    ember-file-upload: ^8.0.0
+    ember-file-upload: ^10.1.0
     ember-intl: ^5.7.2
     ember-keyboard-shortcuts: ^1.2.0
     ember-linkify: ^4.1.2
@@ -6181,7 +6155,7 @@ __metadata:
     stylelint-config-standard: ^41.1.0
     stylelint-order: ^9.0.0
     stylelint-scss: ^7.5.0
-    tracked-built-ins: ^3.1.1
+    tracked-built-ins: ^4.0.0
     webpack: ^5.78.0
   languageName: unknown
   linkType: soft
@@ -11260,7 +11234,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-auto-import@npm:^2.0.0, ember-auto-import@npm:^2.2.3, ember-auto-import@npm:^2.4.0":
+"ember-auto-import@npm:^2.2.3, ember-auto-import@npm:^2.4.0":
   version: 2.4.1
   resolution: "ember-auto-import@npm:2.4.1"
   dependencies:
@@ -12417,28 +12391,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-file-upload@npm:^8.0.0":
-  version: 8.0.0
-  resolution: "ember-file-upload@npm:8.0.0"
+"ember-file-upload@npm:^10.1.0":
+  version: 10.1.0
+  resolution: "ember-file-upload@npm:10.1.0"
   dependencies:
-    "@ember/test-waiters": ^3.0.0
-    "@embroider/addon-shim": ^1.5.0
-    "@embroider/macros": ^1.0.0
-    ember-auto-import: ^2.0.0
+    "@ember/test-waiters": ^4.0.0
+    "@embroider/addon-shim": ^1.10.2
+    "@embroider/macros": ^1.20.2
   peerDependencies:
-    "@ember/test-helpers": ^2.9.3
-    "@glimmer/component": ^1.1.2
-    "@glimmer/tracking": ^1.1.2
+    "@ember/test-helpers": ^2.9.3 || ^3.0.3 || ^4.0.4 || ^5.0.0
+    "@glimmer/component": ">=1.1.2"
     ember-cli-mirage: "*"
     ember-modifier: ^3.2.7 || ^4.1.0
     miragejs: "*"
-    tracked-built-ins: ^3.1.1
+    tracked-built-ins: ">=3.1.1"
   peerDependenciesMeta:
     ember-cli-mirage:
       optional: true
     miragejs:
       optional: true
-  checksum: 5177a40f7b8c242f5a83e6e1abb07735846e5024a07e57aafda961425812c2f103ccc836fafe5733b8ced105d8a4d6bf900897a2bf587cbc062e7afa96e996bd
+  checksum: b5aaf6522b0e71602dba0bc2508b52127acdff939cdc3a07d0a979903b6e4d503aee736cf80c99ad702a508b704d72de8660e930d5c5cbb0e2b1373b9486e6de
   languageName: node
   linkType: hard
 
@@ -12973,16 +12945,6 @@ __metadata:
     ember-cli-babel: ^7.19.0
     ember-cli-htmlbars: ^4.3.1
   checksum: 27991766045bba77515ecf6e9609f580ee38b2e53026206d18155cbeac87e57979e613a73ca2fae51ed79e00ab6bf71aff7ce07e1e7a15851e2f013ff8c06c97
-  languageName: node
-  linkType: hard
-
-"ember-tracked-storage-polyfill@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "ember-tracked-storage-polyfill@npm:1.0.0"
-  dependencies:
-    ember-cli-babel: ^7.26.3
-    ember-cli-htmlbars: ^5.7.1
-  checksum: f0e1df126b17cd58a78e81cf73e6a3fa8b7052e3e7058537cce9f658463b0e7f5c3fa1baebff85e19617f5eab1fa762a9dd1f17738b7baca50ef5481dc20d672
   languageName: node
   linkType: hard
 
@@ -25160,13 +25122,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tracked-built-ins@npm:^3.1.1":
-  version: 3.2.0
-  resolution: "tracked-built-ins@npm:3.2.0"
+"tracked-built-ins@npm:^4.0.0":
+  version: 4.1.2
+  resolution: "tracked-built-ins@npm:4.1.2"
   dependencies:
-    "@embroider/addon-shim": ^1.8.3
-    ember-tracked-storage-polyfill: ^1.0.0
-  checksum: 262c8df5cfa2911a9b2288e1d34aa9b07b6e5673d0138531445e86426253176f51f4c96083f60e564a380df1f489cdd0bc522b75a9b04fdadfe374f543bbed85
+    "@embroider/addon-shim": ^1.10.2
+    decorator-transforms: ^2.0.0
+  checksum: c73a075d3e27df0f30ebbb6bfa163a595d35c7c26628675a0491aac468926cbec8df085b1010b0aef616e8324b880c4adc307633e11d492467e0e667b4ad5315
   languageName: node
   linkType: hard
 
