@@ -25,6 +25,7 @@
     "test:ember": "ember test"
   },
   "devDependencies": {
+    "@babel/core": "^7.26.0",
     "@babel/eslint-parser": "^7.21.3",
     "@babel/plugin-proposal-decorators": "^7.21.0",
     "@ember/optional-features": "^2.0.0",
@@ -48,7 +49,7 @@
     "ember-bootstrap": "^5.1.1",
     "ember-can": "^8.0.0",
     "ember-cli": "~4.12.3",
-    "ember-cli-babel": "^7.26.11",
+    "ember-cli-babel": "^8.2.0",
     "ember-cli-clean-css": "^3.0.0",
     "ember-cli-code-coverage": "^3.1.0",
     "ember-cli-content-security-policy": "^2.0.3",
@@ -68,7 +69,7 @@
     "ember-concurrency": "^5.0.0",
     "ember-data": "~4.12.8",
     "ember-fetch": "^8.1.2",
-    "ember-file-upload": "^8.0.0",
+    "ember-file-upload": "^10.1.0",
     "ember-intl": "^5.7.2",
     "ember-keyboard-shortcuts": "^1.2.0",
     "ember-linkify": "^4.1.2",
@@ -116,13 +117,14 @@
     "stylelint-config-standard": "^41.1.0",
     "stylelint-order": "^9.0.0",
     "stylelint-scss": "^7.5.0",
-    "tracked-built-ins": "^3.1.1",
+    "tracked-built-ins": "^4.0.0",
     "webpack": "^5.78.0"
   },
   "resolutions": {
     "@embroider/macros": "^1.20.2",
     "ember-simple-auth/@ember/test-waiters": "^3.1.0",
     "ember-async-data/@ember/test-waiters": "^3.1.0",
+    "ember-file-upload/@ember/test-waiters": "^3.1.0",
     "fast-sourcemap-concat": "ef4/fast-sourcemap-concat#ec9dc9981503f2e56d2233430681866741bc170c"
   },
   "engines": {
