@@ -234,7 +234,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/eslint-parser@npm:^7.21.3, @babel/eslint-parser@npm:^7.28.6":
+"@babel/eslint-parser@npm:^7.21.3":
+  version: 7.29.17
+  resolution: "@babel/eslint-parser@npm:7.29.17"
+  dependencies:
+    "@nicolo-ribaudo/eslint-scope-5-internals": 5.1.1-v1
+    eslint-visitor-keys: ^2.1.0
+    semver: ^6.3.1
+  peerDependencies:
+    "@babel/core": ^7.11.0
+    eslint: ^7.5.0 || ^8.0.0 || ^9.0.0
+  checksum: eb788c69c7c4b0e2d1f181f49d22b0f6c8f1125da1adb67cd3392da226b2c46efe544b744d835ebe70f08ec9887cc1f774507269e71c4d4c9be6943b8fff517c
+  languageName: node
+  linkType: hard
+
+"@babel/eslint-parser@npm:^7.28.6":
   version: 7.29.13
   resolution: "@babel/eslint-parser@npm:7.29.13"
   dependencies:
@@ -338,6 +352,15 @@ __metadata:
   dependencies:
     "@babel/types": ^7.18.6
   checksum: 88ccd15ced475ef2243fdd3b2916a29ea54c5db3cd0cfabf9d1d29ff6e63b7f7cd1c27264137d7a40ac2e978b9b9a542c332e78f40eb72abe737a7400788fc1b
+  languageName: node
+  linkType: hard
+
+"@babel/helper-annotate-as-pure@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-annotate-as-pure@npm:7.29.17"
+  dependencies:
+    "@babel/types": ^7.29.17
+  checksum: ecad7a165385af2f82bc27df24f9fb635439772407a831f47e9805fd02e1d32abffdefe072f7f1f60f010e40c24ca461a3a49e7a96050d3119f5e5c54e6d8b25
   languageName: node
   linkType: hard
 
@@ -478,6 +501,23 @@ __metadata:
   peerDependencies:
     "@babel/core": ^7.0.0
   checksum: 26b978bd2e741259c0f4a1cc37521ad58728c50d28fe2fc8041d4381497e13a0b686a10e170246855eaf3af08886862e9d93fc27994ef914e13fca0d73efdcb8
+  languageName: node
+  linkType: hard
+
+"@babel/helper-create-class-features-plugin@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-create-class-features-plugin@npm:7.29.17"
+  dependencies:
+    "@babel/helper-annotate-as-pure": ^7.29.17
+    "@babel/helper-member-expression-to-functions": ^7.29.17
+    "@babel/helper-optimise-call-expression": ^7.29.17
+    "@babel/helper-replace-supers": ^7.29.17
+    "@babel/helper-skip-transparent-expression-wrappers": ^7.29.17
+    "@babel/traverse": ^7.29.17
+    semver: ^6.3.1
+  peerDependencies:
+    "@babel/core": ^7.0.0
+  checksum: 553a644a42b9e3093ec81603af38b653a6e7e1ef5cb07e76f185c81de5ad94dd6ca232f3c39033033f950cb5ac46a097e74d79c2cbfeeeceba787fea3d916239
   languageName: node
   linkType: hard
 
@@ -706,6 +746,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/helper-member-expression-to-functions@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-member-expression-to-functions@npm:7.29.17"
+  dependencies:
+    "@babel/helper-skip-transparent-expression-wrappers": ^7.29.17
+    "@babel/traverse": ^7.29.17
+    "@babel/types": ^7.29.17
+  checksum: 4c26f34f6915e595f95ff174baa6675bdd21e2e9c9dc4e60f5377669e5e5d78e3fadac704fec2a33c3e0dae07d05da470fe4ab7d9b1c02d92c2b48e964baa744
+  languageName: node
+  linkType: hard
+
 "@babel/helper-module-imports@npm:^7.12.13, @babel/helper-module-imports@npm:^7.16.7":
   version: 7.16.7
   resolution: "@babel/helper-module-imports@npm:7.16.7"
@@ -854,6 +905,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/helper-optimise-call-expression@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-optimise-call-expression@npm:7.29.17"
+  dependencies:
+    "@babel/types": ^7.29.17
+  checksum: ca5768c4d794d43f4c279fd5c8a8d5cd0d8aaf4af549b9bfea7e3bfa21b9091a5071bf6918dbbc630d61983ea4e184685716742a2835f525d7d51b61f6994090
+  languageName: node
+  linkType: hard
+
 "@babel/helper-optimise-call-expression@npm:^7.29.7":
   version: 7.29.7
   resolution: "@babel/helper-optimise-call-expression@npm:7.29.7"
@@ -890,6 +950,13 @@ __metadata:
   version: 7.21.5
   resolution: "@babel/helper-plugin-utils@npm:7.21.5"
   checksum: 6f086e9a84a50ea7df0d5639c8f9f68505af510ea3258b3c8ac8b175efdfb7f664436cb48996f71791a1350ba68f47ad3424131e8e718c5e2ad45564484cbb36
+  languageName: node
+  linkType: hard
+
+"@babel/helper-plugin-utils@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-plugin-utils@npm:7.29.17"
+  checksum: b21ec406dc72639f5cc97e423440dba34233332be83e14ace0a0fe90793656679c38a1ede4c4220c58028c313afd06a30f9d6ff9365db63f8fa8b20cc3e116a9
   languageName: node
   linkType: hard
 
@@ -957,6 +1024,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/helper-replace-supers@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-replace-supers@npm:7.29.17"
+  dependencies:
+    "@babel/helper-member-expression-to-functions": ^7.29.17
+    "@babel/helper-optimise-call-expression": ^7.29.17
+    "@babel/traverse": ^7.29.17
+  peerDependencies:
+    "@babel/core": ^7.0.0
+  checksum: 3b7b4d305152cbe5306094862a8acc51da7e8981a5c8ce1375dedcaa9b048835b499b2df961c2f7ed635250bb54a9b7d7444fe325a7a7c81a4a678c1ce1d1b2f
+  languageName: node
+  linkType: hard
+
 "@babel/helper-simple-access@npm:^7.17.7":
   version: 7.17.7
   resolution: "@babel/helper-simple-access@npm:7.17.7"
@@ -1009,6 +1089,16 @@ __metadata:
     "@babel/traverse": ^7.29.13
     "@babel/types": ^7.29.11
   checksum: b8c6e97c95bae5cf59f2e20da344d2e54383adb417a82b74d687c04a6ca13be5a39d4003d6dbfbd5b6f2ac2412264974ac18294044a2669d9f44035868255418
+  languageName: node
+  linkType: hard
+
+"@babel/helper-skip-transparent-expression-wrappers@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-skip-transparent-expression-wrappers@npm:7.29.17"
+  dependencies:
+    "@babel/traverse": ^7.29.17
+    "@babel/types": ^7.29.17
+  checksum: 566dfbe711acfc9b485751378b470319d470a41fdf3daea1daf006bc94488cd08e45eb50163c72da5c97c2ed53eb693a0bdec8da8be97ca2ab18b013bd1d416d
   languageName: node
   linkType: hard
 
@@ -1482,7 +1572,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-proposal-decorators@npm:^7.21.0, @babel/plugin-proposal-decorators@npm:^7.29.7":
+"@babel/plugin-proposal-decorators@npm:^7.21.0":
+  version: 7.29.17
+  resolution: "@babel/plugin-proposal-decorators@npm:7.29.17"
+  dependencies:
+    "@babel/helper-create-class-features-plugin": ^7.29.17
+    "@babel/helper-plugin-utils": ^7.29.17
+    "@babel/plugin-syntax-decorators": ^7.29.17
+  peerDependencies:
+    "@babel/core": ^7.0.0-0
+  checksum: 98d1b909ea92ecbaf69b43d9b454fceb5767a3ddfc2a48ed0f0ca04cf8f6ff539baa700a310f99fccae53fcc89336be0b9798c91eca68c56c25b184b67b878e9
+  languageName: node
+  linkType: hard
+
+"@babel/plugin-proposal-decorators@npm:^7.29.7":
   version: 7.29.7
   resolution: "@babel/plugin-proposal-decorators@npm:7.29.7"
   dependencies:
@@ -1729,6 +1832,17 @@ __metadata:
   peerDependencies:
     "@babel/core": ^7.0.0-0
   checksum: 3a49c261fb62a00f72626937eed23a0d293d10225362163d61909c83c91cfa759a8d498b6c7a8847592437a7d14ddc28407d7b8781ec9addac6a70980d41bb22
+  languageName: node
+  linkType: hard
+
+"@babel/plugin-syntax-decorators@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/plugin-syntax-decorators@npm:7.29.17"
+  dependencies:
+    "@babel/helper-plugin-utils": ^7.29.17
+  peerDependencies:
+    "@babel/core": ^7.0.0-0
+  checksum: 92b92da0f00fd56f192d3029882cce1d3a44ae660786ecfa18be4074c0f0151ebcf8fd6bf1b84511eb4336644d69ae53309a122511609a88ad669c0add855e8c
   languageName: node
   linkType: hard
 
@@ -3489,7 +3603,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@csstools/css-calc@npm:^3.4.3":
+"@csstools/css-calc@npm:^3.4.3, @csstools/css-calc@npm:^3.4.4":
   version: 3.4.4
   resolution: "@csstools/css-calc@npm:3.4.4"
   peerDependencies:
@@ -3508,7 +3622,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@csstools/css-syntax-patches-for-csstree@npm:^1.1.15, @csstools/css-syntax-patches-for-csstree@npm:^1.1.16":
+"@csstools/css-syntax-patches-for-csstree@npm:^1.1.15, @csstools/css-syntax-patches-for-csstree@npm:^1.1.17":
   version: 1.1.17
   resolution: "@csstools/css-syntax-patches-for-csstree@npm:1.1.17"
   peerDependencies:
@@ -3527,7 +3641,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@csstools/media-query-list-parser@npm:^5.0.2":
+"@csstools/media-query-list-parser@npm:^5.0.2, @csstools/media-query-list-parser@npm:^5.0.3":
   version: 5.0.3
   resolution: "@csstools/media-query-list-parser@npm:5.0.3"
   peerDependencies:
@@ -3813,16 +3927,16 @@ __metadata:
   linkType: hard
 
 "@ember/optional-features@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@ember/optional-features@npm:2.0.0"
+  version: 2.3.0
+  resolution: "@ember/optional-features@npm:2.3.0"
   dependencies:
-    chalk: ^4.1.0
-    ember-cli-version-checker: ^5.1.1
-    glob: ^7.1.6
+    chalk: ^4.1.2
+    ember-cli-version-checker: ^5.1.2
+    glob: ^7.1.7
     inquirer: ^7.3.3
     mkdirp: ^1.0.4
     silent-error: ^1.1.1
-  checksum: 8fce4edc03b95c364770468398b5163791f36d2c305a7ed7221506558d13d114b79a5e5a58fe98d260b38cff4eece2c2fd87ccdff1bc10a7de8270ab3b3f49d1
+  checksum: 4432ee2d37145614693926e29a144a29d3d9e1b73a58fcbbc7da58a6f30577bdc8a48c69c6bc2aedb48111c8e37f1102aac0c12ace1c68c2de1dcaba5930381f
   languageName: node
   linkType: hard
 
@@ -3927,7 +4041,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/addon-shim@npm:^1.8.0, @embroider/addon-shim@npm:^1.8.4":
+"@embroider/addon-shim@npm:^1.8.0":
   version: 1.8.4
   resolution: "@embroider/addon-shim@npm:1.8.4"
   dependencies:
@@ -4794,6 +4908,140 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@parcel/watcher-android-arm64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-android-arm64@npm:2.6.0"
+  conditions: os=android & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-darwin-arm64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-darwin-arm64@npm:2.6.0"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-darwin-x64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-darwin-x64@npm:2.6.0"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-freebsd-x64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-freebsd-x64@npm:2.6.0"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-linux-arm-glibc@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-linux-arm-glibc@npm:2.6.0"
+  conditions: os=linux & cpu=arm & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-linux-arm-musl@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-linux-arm-musl@npm:2.6.0"
+  conditions: os=linux & cpu=arm & libc=musl
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-linux-arm64-glibc@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-linux-arm64-glibc@npm:2.6.0"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-linux-arm64-musl@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-linux-arm64-musl@npm:2.6.0"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-linux-x64-glibc@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-linux-x64-glibc@npm:2.6.0"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-linux-x64-musl@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-linux-x64-musl@npm:2.6.0"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-win32-arm64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-win32-arm64@npm:2.6.0"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher-win32-x64@npm:2.6.0":
+  version: 2.6.0
+  resolution: "@parcel/watcher-win32-x64@npm:2.6.0"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@parcel/watcher@npm:^2.4.1":
+  version: 2.6.0
+  resolution: "@parcel/watcher@npm:2.6.0"
+  dependencies:
+    "@parcel/watcher-android-arm64": 2.6.0
+    "@parcel/watcher-darwin-arm64": 2.6.0
+    "@parcel/watcher-darwin-x64": 2.6.0
+    "@parcel/watcher-freebsd-x64": 2.6.0
+    "@parcel/watcher-linux-arm-glibc": 2.6.0
+    "@parcel/watcher-linux-arm-musl": 2.6.0
+    "@parcel/watcher-linux-arm64-glibc": 2.6.0
+    "@parcel/watcher-linux-arm64-musl": 2.6.0
+    "@parcel/watcher-linux-x64-glibc": 2.6.0
+    "@parcel/watcher-linux-x64-musl": 2.6.0
+    "@parcel/watcher-win32-arm64": 2.6.0
+    "@parcel/watcher-win32-x64": 2.6.0
+    detect-libc: ^2.0.3
+    is-glob: ^4.0.3
+    node-addon-api: ^7.0.0
+    node-gyp: latest
+    picomatch: ^4.0.4
+  dependenciesMeta:
+    "@parcel/watcher-android-arm64":
+      optional: true
+    "@parcel/watcher-darwin-arm64":
+      optional: true
+    "@parcel/watcher-darwin-x64":
+      optional: true
+    "@parcel/watcher-freebsd-x64":
+      optional: true
+    "@parcel/watcher-linux-arm-glibc":
+      optional: true
+    "@parcel/watcher-linux-arm-musl":
+      optional: true
+    "@parcel/watcher-linux-arm64-glibc":
+      optional: true
+    "@parcel/watcher-linux-arm64-musl":
+      optional: true
+    "@parcel/watcher-linux-x64-glibc":
+      optional: true
+    "@parcel/watcher-linux-x64-musl":
+      optional: true
+    "@parcel/watcher-win32-arm64":
+      optional: true
+    "@parcel/watcher-win32-x64":
+      optional: true
+  checksum: 5c0869c2c0bbce6898148f619488aeb768760e025d601be45277e1d00829328379228c50b7346daf26ed8cc62868634ccbc9aee16c6b64df160c3efe8ecc2742
+  languageName: node
+  linkType: hard
+
 "@popperjs/core@npm:^2.4.2":
   version: 2.11.5
   resolution: "@popperjs/core@npm:2.11.5"
@@ -4808,87 +5056,87 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/browser-utils@npm:11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/browser-utils@npm:11.21.0"
+"@sentry/browser-utils@npm:11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/browser-utils@npm:11.23.0"
   dependencies:
-    "@sentry/conventions": ^0.36.0
-    "@sentry/core": 11.21.0
+    "@sentry/conventions": ^0.37.0
+    "@sentry/core": 11.23.0
     web-vitals: ^6.2.3
-  checksum: 15beb23512482eed8ff46a0888aa02c7fdf6eba553f84f8ed846d7fa28000b23378cbadae0185d36f60f937f3ea8fd5d38018083349d94642c020f7e101a7d52
+  checksum: 95a7a996e99f4f0023ce0f340f0751d1fe4b249371ce24ad26de3da8a824d71f463a85dd284319fdd7725680d2ee0494241c6e0db66e75399141992f28735b0f
   languageName: node
   linkType: hard
 
-"@sentry/browser@npm:11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/browser@npm:11.21.0"
+"@sentry/browser@npm:11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/browser@npm:11.23.0"
   dependencies:
-    "@sentry/browser-utils": 11.21.0
-    "@sentry/conventions": ^0.36.0
-    "@sentry/core": 11.21.0
-    "@sentry/feedback": 11.21.0
-    "@sentry/replay": 11.21.0
-    "@sentry/replay-canvas": 11.21.0
-  checksum: f55cd9fbff98d7d153b1cef360d29940308e184134889c2ed8816a8b225cc376e5939a79f11420ada27bb6e21322bb22a40a6361afa9f3a4c20e495a1d9a9290
+    "@sentry/browser-utils": 11.23.0
+    "@sentry/conventions": ^0.37.0
+    "@sentry/core": 11.23.0
+    "@sentry/feedback": 11.23.0
+    "@sentry/replay": 11.23.0
+    "@sentry/replay-canvas": 11.23.0
+  checksum: 3cea206320bba6cb19c0f99fec02a11e6e759a9e8baadbd264a7fda948703bf53ee270d7986529eeeddfe65b0a97c0c08bd5d607cc2b966567e74fdd542477b6
   languageName: node
   linkType: hard
 
-"@sentry/conventions@npm:^0.36.0":
-  version: 0.36.0
-  resolution: "@sentry/conventions@npm:0.36.0"
-  checksum: 76cd5b57eccc68f2ef5ade3448f8cf91f804498ecc463d513b676e0b25d2866ac981198adef1348357e2f3b4573b6a5d5e8b9344abdd2238b7cc3ee175f9fd24
+"@sentry/conventions@npm:^0.37.0":
+  version: 0.37.0
+  resolution: "@sentry/conventions@npm:0.37.0"
+  checksum: 4a762fd9c74c9e3da3ae281481d468a4b5baf2d4947eab4d8ed15cec3edc7b4907f7362d3fb68fc143db29f05ff88f74be8b59878d17383eff319dcabed8f1cc
   languageName: node
   linkType: hard
 
-"@sentry/core@npm:11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/core@npm:11.21.0"
+"@sentry/core@npm:11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/core@npm:11.23.0"
   dependencies:
-    "@sentry/conventions": ^0.36.0
-  checksum: 29ee781663d3ae905647732367c2ece2826392831482fea038ff275ff227f717f62b3b3b711f21db3847a3d7987cfa2eeb39faa764146c7d7d47901750c63ac0
+    "@sentry/conventions": ^0.37.0
+  checksum: fff67ca7941ca7940edb736de28bfcf87643c8353cdc53ff9ec1c8a8a9d442c7acf5727b018ec3fecd699bc0a8c2daddc59946e76fbc3cb318aded6dbaa2843f
   languageName: node
   linkType: hard
 
 "@sentry/ember@npm:^11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/ember@npm:11.21.0"
+  version: 11.23.0
+  resolution: "@sentry/ember@npm:11.23.0"
   dependencies:
     "@embroider/addon-shim": ^1.11.0
     "@embroider/macros": ^1.20.2
-    "@sentry/browser": 11.21.0
-    "@sentry/conventions": ^0.36.0
-    "@sentry/core": 11.21.0
+    "@sentry/browser": 11.23.0
+    "@sentry/conventions": ^0.37.0
+    "@sentry/core": 11.23.0
     decorator-transforms: ^2.3.2
-  checksum: 030b61e78fce0b7496f3494579de5b816e1851ee5a3a04313d64008df0324365992ce21ee3ecbc67262b8dadfa74fa5176aff1b136a6668d6e8525f8b05e0eb2
+  checksum: 97f8c06af12d955033a4143e1f1f9cfa1643f728c082335443c4fe0a32ce8c3516f65f1dfdc5be84b60ace7938623c1637858cc0c93f8cd836ebc601ace5a977
   languageName: node
   linkType: hard
 
-"@sentry/feedback@npm:11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/feedback@npm:11.21.0"
+"@sentry/feedback@npm:11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/feedback@npm:11.23.0"
   dependencies:
-    "@sentry/core": 11.21.0
-  checksum: 523a115c38f40f3be168efda6e9787dece79886b865861ee31a4e86e26477aad08af410e79635fccf805a2b984426a00931918bcc0250f21c746fe7b251c7c6d
+    "@sentry/core": 11.23.0
+  checksum: ddfcf7a8b4b8fe22e2c7e3bb1871b32a10bc4d5982268a92b2cd68baadad8938d80fc4128323747ff51cdcea0a45108a41d2bc27bc9f10a1c3c212047ca53c56
   languageName: node
   linkType: hard
 
-"@sentry/replay-canvas@npm:11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/replay-canvas@npm:11.21.0"
+"@sentry/replay-canvas@npm:11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/replay-canvas@npm:11.23.0"
   dependencies:
-    "@sentry/core": 11.21.0
-    "@sentry/replay": 11.21.0
-  checksum: 3d95fc9d0d056f78cb85ae2a27a6e5a7faa1719279d8c5df220969d8e138ad122a2e5a21b0ce4a6d29f79849a87e19d0d3ca1813bd49f8b60c0ddab2957cec8a
+    "@sentry/core": 11.23.0
+    "@sentry/replay": 11.23.0
+  checksum: cd909e56dbb7a494bae2f5eac5fdb2b549dfa6df48d8ae050255656789867d7b1b7bf630fcc0519455cf7419363a663d8d1593da0d063b8bbcdeac90bfd7205c
   languageName: node
   linkType: hard
 
-"@sentry/replay@npm:11.21.0":
-  version: 11.21.0
-  resolution: "@sentry/replay@npm:11.21.0"
+"@sentry/replay@npm:11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/replay@npm:11.23.0"
   dependencies:
-    "@sentry/browser-utils": 11.21.0
-    "@sentry/core": 11.21.0
-  checksum: e88d3385413256e0e2f3937ecf08a0b76bac6d8593102f7ba655fefeb43e67c5fa2f20f3852ad457e06bec0eda27e3642db43e179eaae5a0b0d3335904c2f563
+    "@sentry/browser-utils": 11.23.0
+    "@sentry/core": 11.23.0
+  checksum: 52a9abc1650eca464c8cde2b936719b1350fefe31f9e643b0b013a5c8e5a879ad15c3e88cf2e49bbaf5fa17d00356af0123d02d57c15cac74f160a2989a374fc
   languageName: node
   linkType: hard
 
@@ -7484,11 +7732,11 @@ __metadata:
   linkType: hard
 
 "bootstrap@npm:^5.2.3":
-  version: 5.2.3
-  resolution: "bootstrap@npm:5.2.3"
+  version: 5.3.9
+  resolution: "bootstrap@npm:5.3.9"
   peerDependencies:
-    "@popperjs/core": ^2.11.6
-  checksum: 0211805dec6a190c0911d142966df30fdb4b4139a04cc6c23dd83c6045ea3cb0a966b360ab2e701e7b3ad96ff01e05fdc0914be97b41bd876b11e457a8bdc6a3
+    "@popperjs/core": ^2.11.8
+  checksum: b158efee8f1fee6f8747fc7175ecd164df24ccaf90a547fdd6b28eef9bb188e1c2f3ec2f25b7da8d438e7818e9dcbf7966d3b0df77b2807c11bc2c0954f74da7
   languageName: node
   linkType: hard
 
@@ -9053,25 +9301,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chokidar@npm:>=3.0.0 <4.0.0, chokidar@npm:^3.4.1":
-  version: 3.5.2
-  resolution: "chokidar@npm:3.5.2"
-  dependencies:
-    anymatch: ~3.1.2
-    braces: ~3.0.2
-    fsevents: ~2.3.2
-    glob-parent: ~5.1.2
-    is-binary-path: ~2.1.0
-    is-glob: ~4.0.1
-    normalize-path: ~3.0.0
-    readdirp: ~3.6.0
-  dependenciesMeta:
-    fsevents:
-      optional: true
-  checksum: d1fda32fcd67d9f6170a8468ad2630a3c6194949c9db3f6a91b16478c328b2800f433fb5d2592511b6cb145a47c013ea1cce60b432b1a001ae3ee978a8bffc2d
-  languageName: node
-  linkType: hard
-
 "chokidar@npm:^2.1.8":
   version: 2.1.8
   resolution: "chokidar@npm:2.1.8"
@@ -9092,6 +9321,34 @@ __metadata:
     fsevents:
       optional: true
   checksum: 0c43e89cbf0268ef1e1f41ce8ec5233c7ba022c6f3282c2ef6530e351d42396d389a1148c5a040f291cf1f4083a4c6b2f51dad3f31c726442ea9a337de316bcf
+  languageName: node
+  linkType: hard
+
+"chokidar@npm:^3.4.1":
+  version: 3.5.2
+  resolution: "chokidar@npm:3.5.2"
+  dependencies:
+    anymatch: ~3.1.2
+    braces: ~3.0.2
+    fsevents: ~2.3.2
+    glob-parent: ~5.1.2
+    is-binary-path: ~2.1.0
+    is-glob: ~4.0.1
+    normalize-path: ~3.0.0
+    readdirp: ~3.6.0
+  dependenciesMeta:
+    fsevents:
+      optional: true
+  checksum: d1fda32fcd67d9f6170a8468ad2630a3c6194949c9db3f6a91b16478c328b2800f433fb5d2592511b6cb145a47c013ea1cce60b432b1a001ae3ee978a8bffc2d
+  languageName: node
+  linkType: hard
+
+"chokidar@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "chokidar@npm:5.0.0"
+  dependencies:
+    readdirp: ^5.0.0
+  checksum: 48c0d510d84c228acae24dcf4418d55193ae0fd6cf2d114a3cf893ea68cca95f1876e1b02353a275b0b0b5f933f7c5b5bf126063211c0c8c30b213dd03328897
   languageName: node
   linkType: hard
 
@@ -10370,6 +10627,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"detect-libc@npm:^2.0.3":
+  version: 2.1.2
+  resolution: "detect-libc@npm:2.1.2"
+  checksum: 471740d52365084c4b2ae359e507b863f2b1d79b08a92835ebdf701918e08fc9cfba175b3db28483ca33b155e1311a91d69dc42c6d192b476f41a9e1f094ce6a
+  languageName: node
+  linkType: hard
+
 "detect-newline@npm:3.1.0":
   version: 3.1.0
   resolution: "detect-newline@npm:3.1.0"
@@ -11209,8 +11473,8 @@ __metadata:
   linkType: hard
 
 "ember-cli-page-object@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "ember-cli-page-object@npm:2.0.0"
+  version: 2.3.2
+  resolution: "ember-cli-page-object@npm:2.3.2"
   dependencies:
     "@embroider/addon-shim": ^1.8.0
     "@ro0gr/ceibo": ^2.2.0
@@ -11218,11 +11482,11 @@ __metadata:
     jquery: ^3.5.1
   peerDependencies:
     "@ember/jquery": "*"
-    "@ember/test-helpers": ^2.5.0
+    "@ember/test-helpers": ">= 2.5.0"
   peerDependenciesMeta:
     "@ember/jquery":
       optional: true
-  checksum: a7e90a76a50eda4300c9605d087146892c078d1c05c7125a3da79db9621902bb81af506afd51046f6c8d1be2381c38db2e22fe2175c43c7600e7644a28b9866b
+  checksum: c7c65f74a2a258458f2715aa9b118b72055aaf0896422c651dce9787ada90be51b65656927f57ec9061be323417c53df8268fe60093eb485fa5f93f7dd44a033
   languageName: node
   linkType: hard
 
@@ -12182,16 +12446,15 @@ __metadata:
   linkType: hard
 
 "ember-sortable@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "ember-sortable@npm:5.0.0"
+  version: 5.5.2
+  resolution: "ember-sortable@npm:5.5.2"
   dependencies:
-    "@embroider/addon-shim": ^1.8.4
+    "@embroider/addon-shim": ^1.8.9
   peerDependencies:
-    "@ember/test-helpers": ^2.6.0
-    "@ember/test-waiters": ^3.0.1
-    ember-modifier: ^3.2.0 || ^4.0.0
-    ember-source: ^3.28.0 || ^4.0.0
-  checksum: 4054230aa1027f72ed2f43250a1bd2fc0189904d537ac292b151d795978daf431e80aeb5c8eae86c137e6c21f9551131f2c7e4ba4e6c69a3e2745a08a0248a59
+    "@ember/test-helpers": ^2.6.0 || >= 3.0.0
+    "@ember/test-waiters": ">= 3.0.1"
+    ember-modifier: ^3.2.0 || >= 4.0.0
+  checksum: 7b22d31fa2c5e041afc133b1c03d251ecb3915bd09e1df6eb938e6a0078a2c5ccf33660adc595ba73ddc6a99ed1620d39574cf6931f745cbae57f0c01f7630d2
   languageName: node
   linkType: hard
 
@@ -12352,12 +12615,12 @@ __metadata:
   linkType: hard
 
 "ember-wormhole@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "ember-wormhole@npm:0.6.0"
+  version: 0.6.1
+  resolution: "ember-wormhole@npm:0.6.1"
   dependencies:
     ember-cli-babel: ^7.22.1
     ember-cli-htmlbars: ^5.3.1
-  checksum: e49975babc0d9b79b18bca00916fe2bbb77253948e1074c291e0a2f22b97f049c68a6d5e4ddef703a69e7a390c56fa6e52c128848c75da7507af3f022debb3db
+  checksum: f43bbfc9455959ee007af2f7249c607c20918c02300c334d87d7f4ba123f2888a3cbc91b5c5ce8d50353e49193a14f355131823b2daf2555c0bcd97dfdec7467
   languageName: node
   linkType: hard
 
@@ -14652,6 +14915,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"glob@npm:^7.1.7":
+  version: 7.2.3
+  resolution: "glob@npm:7.2.3"
+  dependencies:
+    fs.realpath: ^1.0.0
+    inflight: ^1.0.4
+    inherits: 2
+    minimatch: ^3.1.1
+    once: ^1.3.0
+    path-is-absolute: ^1.0.0
+  checksum: 29452e97b38fa704dabb1d1045350fb2467cf0277e155aa9ff7077e90ad81d1ea9d53d3ee63bd37c05b09a065e90f16aec4a65f5b8de401d1dac40bc5605d133
+  languageName: node
+  linkType: hard
+
 "glob@npm:^8.0.1, glob@npm:^8.1.0":
   version: 8.1.0
   resolution: "glob@npm:8.1.0"
@@ -15579,10 +15856,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"immutable@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "immutable@npm:4.0.0"
-  checksum: 4b5e9181e4d5fa06728a481835ec09c86367e5d03268666c95b522b7644ab891098022e4479a43c4c81a68f2ed82f10751ce5d33e208d7b873b6e7f9dfaf4d87
+"immutable@npm:^5.1.5":
+  version: 5.2.1
+  resolution: "immutable@npm:5.2.1"
+  checksum: 4f8f850dda98c932bd5dfaedb657728efe8c9ee1c802c052f782ae475fb397a9ddbc2a828fe1b4af06040cbfbc8f6976e0c20e013aad69120e266dce6c14c5f3
   languageName: node
   linkType: hard
 
@@ -18367,7 +18644,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^3.0.5, minimatch@npm:^3.1.2":
+"minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2":
   version: 3.1.5
   resolution: "minimatch@npm:3.1.5"
   dependencies:
@@ -18729,7 +19006,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"morgan@npm:^1.10.0, morgan@npm:^1.3.2":
+"morgan@npm:^1.10.0":
   version: 1.10.0
   resolution: "morgan@npm:1.10.0"
   dependencies:
@@ -18739,6 +19016,19 @@ __metadata:
     on-finished: ~2.3.0
     on-headers: ~1.0.2
   checksum: fb41e226ab5a1abf7e8909e486b387076534716d60207e361acfb5df78b84d703a7b7ea58f3046a9fd0b83d3c94bfabde32323341a1f1b26ce50680abd2ea5dd
+  languageName: node
+  linkType: hard
+
+"morgan@npm:^1.3.2":
+  version: 1.12.1
+  resolution: "morgan@npm:1.12.1"
+  dependencies:
+    basic-auth: ~2.0.1
+    debug: 2.6.9
+    depd: ~2.0.0
+    on-finished: ~2.4.1
+    on-headers: ~1.1.0
+  checksum: 847daa272de93c824c10140916808946c2f507ca75d8ddc8106dfea6dd65f1ccb1fb8c05f7638072bef6bbe992f1fed4e4e11eaa7cbd4beb6f08dc934141c4fe
   languageName: node
   linkType: hard
 
@@ -18909,6 +19199,15 @@ __metadata:
     lower-case: ^2.0.2
     tslib: ^2.0.3
   checksum: 0b2ebc113dfcf737d48dde49cfebf3ad2d82a8c3188e7100c6f375e30eafbef9e9124aadc3becef237b042fd5eb0aad2fd78669c20972d045bbe7fea8ba0be5c
+  languageName: node
+  linkType: hard
+
+"node-addon-api@npm:^7.0.0":
+  version: 7.1.1
+  resolution: "node-addon-api@npm:7.1.1"
+  dependencies:
+    node-gyp: latest
+  checksum: 46051999e3289f205799dfaf6bcb017055d7569090f0004811110312e2db94cb4f8654602c7eb77a60a1a05142cc2b96e1b5c56ca4622c41a5c6370787faaf30
   languageName: node
   linkType: hard
 
@@ -19756,6 +20055,13 @@ __metadata:
   version: 1.0.2
   resolution: "on-headers@npm:1.0.2"
   checksum: 2bf13467215d1e540a62a75021e8b318a6cfc5d4fc53af8e8f84ad98dbcea02d506c6d24180cd62e1d769c44721ba542f3154effc1f7579a8288c9f7873ed8e5
+  languageName: node
+  linkType: hard
+
+"on-headers@npm:~1.1.0":
+  version: 1.1.0
+  resolution: "on-headers@npm:1.1.0"
+  checksum: 98aa64629f986fb8cc4517dd8bede73c980e31208cba97f4442c330959f60ced3dc6214b83420491f5111fc7c4f4343abe2ea62c85f505cf041d67850f238776
   languageName: node
   linkType: hard
 
@@ -20662,7 +20968,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.5.32, postcss@npm:^8.5.33":
+"postcss@npm:^8.5.32, postcss@npm:^8.5.33, postcss@npm:^8.5.34":
   version: 8.5.34
   resolution: "postcss@npm:8.5.34"
   dependencies:
@@ -21383,6 +21689,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"readdirp@npm:^5.0.0":
+  version: 5.1.1
+  resolution: "readdirp@npm:5.1.1"
+  checksum: 0444f42c718cb57833e91e69affe4ed376f1e2c53b20e469314e2b5b005eee022b409473de25603b7a6d5c2453bfa5db0f130ff3739213afdd17e4a312755188
+  languageName: node
+  linkType: hard
+
 "readdirp@npm:~3.6.0":
   version: 3.6.0
   resolution: "readdirp@npm:3.6.0"
@@ -21640,9 +21953,9 @@ __metadata:
   linkType: hard
 
 "remove-markdown@npm:^0.5.0":
-  version: 0.5.0
-  resolution: "remove-markdown@npm:0.5.0"
-  checksum: c3c9051e7e7d7c5560e7d70a5093704d868fa57d244eb89533fe7bf960bce68e7901197616c6b296cb22f47af6c15a6bce693467f35709fe399379ea1125e536
+  version: 0.5.5
+  resolution: "remove-markdown@npm:0.5.5"
+  checksum: 2e429168c23bafe0bd45b9b95511bdfb2ff98a8795afc0e830b1f854c0863c331a5696646fbad92c2cc50ca150cd91bb9803fe50d27bb606d50eaee851f9ec9f
   languageName: node
   linkType: hard
 
@@ -22326,15 +22639,19 @@ __metadata:
   linkType: hard
 
 "sass@npm:^1.62.1":
-  version: 1.62.1
-  resolution: "sass@npm:1.62.1"
+  version: 1.108.2
+  resolution: "sass@npm:1.108.2"
   dependencies:
-    chokidar: ">=3.0.0 <4.0.0"
-    immutable: ^4.0.0
+    "@parcel/watcher": ^2.4.1
+    chokidar: ^5.0.0
+    immutable: ^5.1.5
     source-map-js: ">=0.6.2 <2.0.0"
+  dependenciesMeta:
+    "@parcel/watcher":
+      optional: true
   bin:
     sass: sass.js
-  checksum: 1b1b3584b38a63dd94156b65f13b90e3f84b170a38c3d5e3fa578b7a32a37aeb349b4926b0eaf9448d48e955e86b1ee01b13993f19611dad8068af07a607c13b
+  checksum: e0289ee017930ae8da8df16ef6ce987463d7cd008140961d63bf5ffaee38537adc5026a8a48eabfc743360d122e0de00f4a6f45d7a67b4a5442caba5a8b7f4de
   languageName: node
   linkType: hard
 
@@ -23807,14 +24124,14 @@ __metadata:
   linkType: hard
 
 "stylelint@npm:^18.1.0":
-  version: 18.1.0
-  resolution: "stylelint@npm:18.1.0"
+  version: 18.2.0
+  resolution: "stylelint@npm:18.2.0"
   dependencies:
-    "@csstools/css-calc": ^3.4.3
+    "@csstools/css-calc": ^3.4.4
     "@csstools/css-parser-algorithms": ^4.0.2
-    "@csstools/css-syntax-patches-for-csstree": ^1.1.16
+    "@csstools/css-syntax-patches-for-csstree": ^1.1.17
     "@csstools/css-tokenizer": ^4.0.2
-    "@csstools/media-query-list-parser": ^5.0.2
+    "@csstools/media-query-list-parser": ^5.0.3
     "@csstools/selector-resolve-nested": ^4.0.2
     "@csstools/selector-specificity": ^6.0.1
     colord: ^2.13.0
@@ -23823,7 +24140,7 @@ __metadata:
     ignore: ^7.0.14
     import-meta-resolve: ^4.2.0
     picomatch: ^4.0.7
-    postcss: ^8.5.33
+    postcss: ^8.5.34
     postcss-safe-parser: ^7.1.0
     postcss-selector-parser: ^7.2.1
     postcss-value-parser: ^4.2.0
@@ -23831,7 +24148,7 @@ __metadata:
     write-file-atomic: ^8.0.0
   bin:
     stylelint: bin/stylelint.mjs
-  checksum: bdaafb5e9ca80de3f68a364e7d7678c9478a88eaeedf06b582320cd74841a792feeae0629b73b1545d7dc5121bcad2583176602671fd38f64f6ede985dc51feb
+  checksum: eca220d888d06013911187913a48a43f3ddc923863422f6461dad3b666bb4c20bb5d3c75cfe9d7da09aba3b59f2d4da1064cdda7eba727d053faef4eeb03bc60
   languageName: node
   linkType: hard
 
