@@ -44,7 +44,7 @@
     "@sentry/ember": "^11.21.0",
     "bootstrap": "^5.2.3",
     "broccoli-asset-rev": "^3.0.0",
-    "ember-async-data": "^0.7.0",
+    "ember-async-data": "^2.0.0",
     "ember-auto-import": "^2.6.3",
     "ember-basic-dropdown": "^8.9.0",
     "ember-bootstrap": "^6.7.0",
@@ -70,7 +70,7 @@
     "ember-concurrency": "^5.0.0",
     "ember-data": "~4.12.8",
     "ember-fetch": "^8.1.2",
-    "ember-file-upload": "^8.0.0",
+    "ember-file-upload": "^10.1.0",
     "ember-intl": "^5.7.2",
     "ember-keyboard-shortcuts": "^1.2.0",
     "ember-linkify": "^4.1.2",
@@ -118,12 +118,14 @@
     "stylelint-config-standard": "^41.1.0",
     "stylelint-order": "^9.0.0",
     "stylelint-scss": "^7.5.0",
-    "tracked-built-ins": "^3.1.1",
+    "tracked-built-ins": "^4.0.0",
     "webpack": "^5.78.0"
   },
   "resolutions": {
     "@embroider/macros": "^1.20.2",
     "ember-simple-auth/@ember/test-waiters": "^3.1.0",
+    "ember-async-data/@ember/test-waiters": "^3.1.0",
+    "ember-file-upload/@ember/test-waiters": "^3.1.0",
     "fast-sourcemap-concat": "ef4/fast-sourcemap-concat#ec9dc9981503f2e56d2233430681866741bc170c"
   },
   "engines": {

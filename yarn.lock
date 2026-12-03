@@ -3912,24 +3912,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/addon-shim@npm:^1.10.0, @embroider/addon-shim@npm:^1.10.2, @embroider/addon-shim@npm:^1.11.0, @embroider/addon-shim@npm:^1.7.1, @embroider/addon-shim@npm:^1.8.7, @embroider/addon-shim@npm:^1.8.9, @embroider/addon-shim@npm:^1.9.0":
+"@embroider/addon-shim@npm:^1.10.0, @embroider/addon-shim@npm:^1.10.2, @embroider/addon-shim@npm:^1.11.0, @embroider/addon-shim@npm:^1.7.1, @embroider/addon-shim@npm:^1.8.3, @embroider/addon-shim@npm:^1.8.7, @embroider/addon-shim@npm:^1.8.9, @embroider/addon-shim@npm:^1.9.0":
   version: 1.11.0
   resolution: "@embroider/addon-shim@npm:1.11.0"
   checksum: 1d4762d94ba3a527ac5428d0dd67e7e7a6a8a80fee036e82ea48046e4b617940f381a45d51d7eb4ec08d8703965aca20f2dd380dd2b3dc42eea6d1f49caee1aa
   languageName: node
   linkType: hard
 
-"@embroider/addon-shim@npm:^1.5.0":
-  version: 1.8.3
-  resolution: "@embroider/addon-shim@npm:1.8.3"
-  dependencies:
-    "@embroider/shared-internals": ^1.8.3
-    semver: ^7.3.5
-  checksum: 11dfdb956631179656727599eb6d6223369f6a04f0e28ac04b793064338c577a89a77c59254a4a665acc46e174cf87196d0f335ab8049be7fe8a2c71ef695974
-  languageName: node
-  linkType: hard
-
-"@embroider/addon-shim@npm:^1.8.0, @embroider/addon-shim@npm:^1.8.3, @embroider/addon-shim@npm:^1.8.4":
+"@embroider/addon-shim@npm:^1.8.0, @embroider/addon-shim@npm:^1.8.4":
   version: 1.8.4
   resolution: "@embroider/addon-shim@npm:1.8.4"
   dependencies:
@@ -4020,22 +4010,6 @@ __metadata:
     semver: ^7.3.5
     typescript-memoize: ^1.0.1
   checksum: 86633012e1327da9b3f3e89299c8e0411a36d7a66d713e401c4c41f3080eea394cb3ec8db18805aa09514e6978e57208d7422b588b16de184448dbadfc1e21b0
-  languageName: node
-  linkType: hard
-
-"@embroider/shared-internals@npm:^1.8.3":
-  version: 1.8.3
-  resolution: "@embroider/shared-internals@npm:1.8.3"
-  dependencies:
-    babel-import-util: ^1.1.0
-    ember-rfc176-data: ^0.3.17
-    fs-extra: ^9.1.0
-    js-string-escape: ^1.0.1
-    lodash: ^4.17.21
-    resolve-package-path: ^4.0.1
-    semver: ^7.3.5
-    typescript-memoize: ^1.0.1
-  checksum: de636225b3e85379caad5bf4cb3c4f8cc8d95d1c9fab05668faf55654ae2cfe1ca2632c5cc4b81f0b52781d4fc5b80879e6cd143801976de46c591430957040f
   languageName: node
   linkType: hard
 
@@ -6051,7 +6025,7 @@ __metadata:
     "@sentry/ember": ^11.21.0
     bootstrap: ^5.2.3
     broccoli-asset-rev: ^3.0.0
-    ember-async-data: ^0.7.0
+    ember-async-data: ^2.0.0
     ember-auto-import: ^2.6.3
     ember-basic-dropdown: ^8.9.0
     ember-bootstrap: ^6.7.0
@@ -6077,7 +6051,7 @@ __metadata:
     ember-concurrency: ^5.0.0
     ember-data: ~4.12.8
     ember-fetch: ^8.1.2
-    ember-file-upload: ^8.0.0
+    ember-file-upload: ^10.1.0
     ember-intl: ^5.7.2
     ember-keyboard-shortcuts: ^1.2.0
     ember-linkify: ^4.1.2
@@ -6125,7 +6099,7 @@ __metadata:
     stylelint-config-standard: ^41.1.0
     stylelint-order: ^9.0.0
     stylelint-scss: ^7.5.0
-    tracked-built-ins: ^3.1.1
+    tracked-built-ins: ^4.0.0
     webpack: ^5.78.0
   languageName: unknown
   linkType: soft
@@ -11155,13 +11129,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-async-data@npm:^0.7.0":
-  version: 0.7.0
-  resolution: "ember-async-data@npm:0.7.0"
+"ember-async-data@npm:^2.0.0":
+  version: 2.0.1
+  resolution: "ember-async-data@npm:2.0.1"
   dependencies:
-    "@ember/test-waiters": ^3.0.0
-    "@embroider/addon-shim": ^1.8.3
-  checksum: c6311efa90462c6c28c73c3babeda5afb4996b6af1496f06608f630fa69b117de1e6443ea56e19307102106e1e50fb6b57f23a22b1f4d73518289cc4ee125bb3
+    "@ember/test-waiters": ^4.1.0
+    "@embroider/addon-shim": ^1.10.0
+    decorator-transforms: ^2.2.2
+  checksum: 168ea2f61f48804e06e846356234bcd9a12bf23e2dd20265f788ecaf726d920f82dddd3d879e6e8ba0ab0a528ad9f87cc84e65a201ad186ce2eddcb2f1653135
   languageName: node
   linkType: hard
 
@@ -11199,44 +11174,6 @@ __metadata:
     walk-sync: ^0.3.3
     webpack: ^4.43.0
   checksum: 8230c3ff6fd222eee7179e0e5c2ea0268702b66400a4b51de4dbc608bdfa8d2236125999b7bfa25dc36acb51d9eb93bcc45aea5783bdf95ad74f7e898014013d
-  languageName: node
-  linkType: hard
-
-"ember-auto-import@npm:^2.0.0":
-  version: 2.4.1
-  resolution: "ember-auto-import@npm:2.4.1"
-  dependencies:
-    "@babel/core": ^7.16.7
-    "@babel/plugin-proposal-class-properties": ^7.16.7
-    "@babel/plugin-proposal-decorators": ^7.16.7
-    "@babel/preset-env": ^7.16.7
-    "@embroider/macros": ^1.0.0
-    "@embroider/shared-internals": ^1.0.0
-    babel-loader: ^8.0.6
-    babel-plugin-ember-modules-api-polyfill: ^3.5.0
-    babel-plugin-htmlbars-inline-precompile: ^5.2.1
-    babel-plugin-syntax-dynamic-import: ^6.18.0
-    broccoli-debug: ^0.6.4
-    broccoli-funnel: ^3.0.8
-    broccoli-merge-trees: ^4.2.0
-    broccoli-plugin: ^4.0.0
-    broccoli-source: ^3.0.0
-    css-loader: ^5.2.0
-    debug: ^4.3.1
-    fs-extra: ^10.0.0
-    fs-tree-diff: ^2.0.0
-    handlebars: ^4.3.1
-    js-string-escape: ^1.0.1
-    lodash: ^4.17.19
-    mini-css-extract-plugin: ^2.5.2
-    parse5: ^6.0.1
-    resolve: ^1.20.0
-    resolve-package-path: ^4.0.3
-    semver: ^7.3.4
-    style-loader: ^2.0.0
-    typescript-memoize: ^1.0.0-alpha.3
-    walk-sync: ^3.0.0
-  checksum: c352e0979a93073f16c968334c5968fa0ae06a062f383871ac26fdcfa63a8da9efd0100518c8df1f77a894ba985afb43f36a8beb097b8839076d0fa176636b42
   languageName: node
   linkType: hard
 
@@ -12284,28 +12221,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-file-upload@npm:^8.0.0":
-  version: 8.0.0
-  resolution: "ember-file-upload@npm:8.0.0"
+"ember-file-upload@npm:^10.1.0":
+  version: 10.1.0
+  resolution: "ember-file-upload@npm:10.1.0"
   dependencies:
-    "@ember/test-waiters": ^3.0.0
-    "@embroider/addon-shim": ^1.5.0
-    "@embroider/macros": ^1.0.0
-    ember-auto-import: ^2.0.0
+    "@ember/test-waiters": ^4.0.0
+    "@embroider/addon-shim": ^1.10.2
+    "@embroider/macros": ^1.20.2
   peerDependencies:
-    "@ember/test-helpers": ^2.9.3
-    "@glimmer/component": ^1.1.2
-    "@glimmer/tracking": ^1.1.2
+    "@ember/test-helpers": ^2.9.3 || ^3.0.3 || ^4.0.4 || ^5.0.0
+    "@glimmer/component": ">=1.1.2"
     ember-cli-mirage: "*"
     ember-modifier: ^3.2.7 || ^4.1.0
     miragejs: "*"
-    tracked-built-ins: ^3.1.1
+    tracked-built-ins: ">=3.1.1"
   peerDependenciesMeta:
     ember-cli-mirage:
       optional: true
     miragejs:
       optional: true
-  checksum: 5177a40f7b8c242f5a83e6e1abb07735846e5024a07e57aafda961425812c2f103ccc836fafe5733b8ced105d8a4d6bf900897a2bf587cbc062e7afa96e996bd
+  checksum: b5aaf6522b0e71602dba0bc2508b52127acdff939cdc3a07d0a979903b6e4d503aee736cf80c99ad702a508b704d72de8660e930d5c5cbb0e2b1373b9486e6de
   languageName: node
   linkType: hard
 
@@ -12780,16 +12715,6 @@ __metadata:
     ember-cli-version-checker: ^5.1.2
     strip-test-selectors: 0.1.0
   checksum: f07bc04160bcdfca9511dfd212a0fedfdc470038104ae97c41594345e3a96f4a643c791245221967057ab9a923d21260943daf9ddd934daf368b4ffb3d670ba8
-  languageName: node
-  linkType: hard
-
-"ember-tracked-storage-polyfill@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "ember-tracked-storage-polyfill@npm:1.0.0"
-  dependencies:
-    ember-cli-babel: ^7.26.3
-    ember-cli-htmlbars: ^5.7.1
-  checksum: f0e1df126b17cd58a78e81cf73e6a3fa8b7052e3e7058537cce9f658463b0e7f5c3fa1baebff85e19617f5eab1fa762a9dd1f17738b7baca50ef5481dc20d672
   languageName: node
   linkType: hard
 
@@ -24958,13 +24883,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tracked-built-ins@npm:^3.1.1":
-  version: 3.2.0
-  resolution: "tracked-built-ins@npm:3.2.0"
+"tracked-built-ins@npm:^4.0.0":
+  version: 4.1.2
+  resolution: "tracked-built-ins@npm:4.1.2"
   dependencies:
-    "@embroider/addon-shim": ^1.8.3
-    ember-tracked-storage-polyfill: ^1.0.0
-  checksum: 262c8df5cfa2911a9b2288e1d34aa9b07b6e5673d0138531445e86426253176f51f4c96083f60e564a380df1f489cdd0bc522b75a9b04fdadfe374f543bbed85
+    "@embroider/addon-shim": ^1.10.2
+    decorator-transforms: ^2.0.0
+  checksum: c73a075d3e27df0f30ebbb6bfa163a595d35c7c26628675a0491aac468926cbec8df085b1010b0aef616e8324b880c4adc307633e11d492467e0e667b4ad5315
   languageName: node
   linkType: hard
 
