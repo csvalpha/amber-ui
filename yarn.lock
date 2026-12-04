@@ -4022,7 +4022,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/addon-shim@npm:^1.10.0, @embroider/addon-shim@npm:^1.10.2, @embroider/addon-shim@npm:^1.11.0, @embroider/addon-shim@npm:^1.7.1, @embroider/addon-shim@npm:^1.8.3, @embroider/addon-shim@npm:^1.8.6, @embroider/addon-shim@npm:^1.8.7, @embroider/addon-shim@npm:^1.8.9, @embroider/addon-shim@npm:^1.9.0":
+"@embroider/addon-shim@npm:^1.10.0, @embroider/addon-shim@npm:^1.10.2, @embroider/addon-shim@npm:^1.10.3, @embroider/addon-shim@npm:^1.11.0, @embroider/addon-shim@npm:^1.7.1, @embroider/addon-shim@npm:^1.8.3, @embroider/addon-shim@npm:^1.8.6, @embroider/addon-shim@npm:^1.8.7, @embroider/addon-shim@npm:^1.8.9, @embroider/addon-shim@npm:^1.9.0":
   version: 1.11.0
   resolution: "@embroider/addon-shim@npm:1.11.0"
   checksum: 1d4762d94ba3a527ac5428d0dd67e7e7a6a8a80fee036e82ea48046e4b617940f381a45d51d7eb4ec08d8703965aca20f2dd380dd2b3dc42eea6d1f49caee1aa
@@ -6414,7 +6414,7 @@ __metadata:
     broccoli-asset-rev: ^3.0.0
     ember-async-data: ^2.0.0
     ember-auto-import: ^2.8.1
-    ember-basic-dropdown: ^8.9.0
+    ember-basic-dropdown: ^9.1.0
     ember-bootstrap: ^6.7.0
     ember-can: ^8.0.0
     ember-cli: ~5.12.0
@@ -10464,7 +10464,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"decorator-transforms@npm:^2.0.0, decorator-transforms@npm:^2.2.2, decorator-transforms@npm:^2.3.0, decorator-transforms@npm:^2.3.2":
+"decorator-transforms@npm:^2.0.0, decorator-transforms@npm:^2.2.2, decorator-transforms@npm:^2.3.0, decorator-transforms@npm:^2.3.2, decorator-transforms@npm:^2.4.0":
   version: 2.4.0
   resolution: "decorator-transforms@npm:2.4.0"
   dependencies:
@@ -10957,22 +10957,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-basic-dropdown@npm:^8.9.0":
-  version: 8.11.1
-  resolution: "ember-basic-dropdown@npm:8.11.1"
+"ember-basic-dropdown@npm:^9.1.0":
+  version: 9.1.0
+  resolution: "ember-basic-dropdown@npm:9.1.0"
   dependencies:
-    "@embroider/addon-shim": ^1.10.2
-    "@embroider/macros": ^1.19.5
-    "@embroider/util": ^1.13.5
-    decorator-transforms: ^2.3.0
-    ember-element-helper: ^0.8.8
-    ember-modifier: ^4.2.2
-    ember-style-modifier: ^4.5.1
-    ember-truth-helpers: ^4.0.3 || ^5.0.0
+    "@embroider/addon-shim": ^1.10.3
+    decorator-transforms: ^2.4.0
+    ember-element-helper: ^1.0.0
+    ember-modifier: ^4.3.0
+    ember-style-modifier: ^4.6.0
+    ember-truth-helpers: ^5.0.0
   peerDependencies:
-    "@ember/test-helpers": ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
-    "@glimmer/component": ^1.1.2 || ^2.0.0
-  checksum: f65360c4a52f908f3fc303555fa021da049be4a6c6f669334d77ebbee903deef2538035ec1ba372c6a52c03dadb967d830657f9ecee7b3ba8a0e3e90364490f8
+    "@ember/test-helpers": ^5.7.0
+    "@embroider/macros": ^1.21.3
+    "@glimmer/component": ^2.1.1
+  checksum: d9eb4f6ff886df3fe3dd624448c16f8ea4b5e4fe7393d331dbc79489f88dc15a70cabfacddea6b6ce8b4d6536002ff4becc0665690fef1dd9040e3d412fff98d
   languageName: node
   linkType: hard
 
@@ -11859,6 +11858,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ember-element-helper@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "ember-element-helper@npm:1.0.0"
+  dependencies:
+    "@embroider/addon-shim": ^1.8.9
+    "@embroider/macros": ^1.20.1
+    decorator-transforms: ^2.2.2
+  checksum: 4dc5eb39504684809fc4510671fb1095886dd3032ff7b4a83370060136614c0e8152504c7dcf3387d85e8cc779b110482cb03de8c9f6147430f4bb9e30d11158
+  languageName: node
+  linkType: hard
+
 "ember-eslint-parser@npm:^0.5.9":
   version: 0.5.13
   resolution: "ember-eslint-parser@npm:0.5.13"
@@ -12027,7 +12037,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.2.2":
+"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.2.2, ember-modifier@npm:^4.3.0":
   version: 4.3.0
   resolution: "ember-modifier@npm:4.3.0"
   dependencies:
@@ -12323,7 +12333,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-style-modifier@npm:^0.8.0 || ^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0, ember-style-modifier@npm:^4.5.1":
+"ember-style-modifier@npm:^0.8.0 || ^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0, ember-style-modifier@npm:^4.6.0":
   version: 4.7.0
   resolution: "ember-style-modifier@npm:4.7.0"
   dependencies:
