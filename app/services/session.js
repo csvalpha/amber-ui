@@ -1,5 +1,8 @@
 import { inject as service } from '@ember/service';
 import BaseSessionService from 'ember-simple-auth/services/session';
+import Configuration from 'ember-simple-auth/configuration';
+import ApplicationSessionStore from 'amber-ui/session-stores/application';
+import OAuth2Authenticator from 'amber-ui/authenticators/oauth2';
 import { tracked } from '@glimmer/tracking';
 import { isNone } from '@ember/utils';
 import { debug } from '@ember/debug';
@@ -12,6 +15,27 @@ export default class SessionService extends BaseSessionService {
   @service fetch;
   @service store;
   @tracked currentUser;
+
+  // ember-simple-auth 9 no longer looks up session, store and authenticators
+  // through the resolver; they are created here (useResolver: false in config).
+  createConfiguration(owner) {
+    const ENV = owner.resolveRegistration('config:environment');
+    return Configuration.load({
+      ...ENV['ember-simple-auth'],
+      rootURL: ENV.rootURL || ENV.baseURL,
+    });
+  }
+
+  createSessionStore(owner) {
+    // In tests the default ephemeral store is used
+    return ENV.environment === 'test'
+      ? super.createSessionStore(owner)
+      : new ApplicationSessionStore(owner);
+  }
+
+  createAuthenticators(owner) {
+    return [new OAuth2Authenticator(owner)];
+  }
 
   async handleAuthentication() {
     super.handleAuthentication(...arguments);
