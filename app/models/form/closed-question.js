@@ -1,5 +1,6 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { all } from 'rsvp';
+import { sortBy } from 'amber-ui/utils/array';
 
 export default class ClosedQuestion extends Model {
   @attr question;
@@ -23,7 +24,7 @@ export default class ClosedQuestion extends Model {
   }
 
   get sortedOptions() {
-    return this.options.sortBy('position');
+    return sortBy(this.options, 'position');
   }
 
   // Methods

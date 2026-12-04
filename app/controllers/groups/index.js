@@ -1,5 +1,6 @@
 import FilterableAndSortableController from 'amber-ui/controllers/application/filterable-and-sortable';
 import { tracked } from '@glimmer/tracking';
+import { firstObject } from 'amber-ui/utils/array';
 
 export default class GroupsIndexController extends FilterableAndSortableController {
   @tracked sortedAttribute = 'name';
@@ -69,7 +70,7 @@ export default class GroupsIndexController extends FilterableAndSortableControll
   get selectedGroupKind() {
     return this.search
       ? 'zoekresultaten'
-      : this._selectedGroupKindOverride || this.groupKinds.firstObject;
+      : this._selectedGroupKindOverride || firstObject(this.groupKinds);
   }
 
   set selectedGroupKind(value) {

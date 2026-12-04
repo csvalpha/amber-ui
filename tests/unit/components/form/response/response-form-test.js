@@ -1,8 +1,8 @@
 import EmberObject from '@ember/object';
-import { A } from '@ember/array';
 import { module, skip, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
 import { setupMirage } from 'ember-cli-mirage/test-support';
+import { findBy } from 'amber-ui/utils/array';
 
 module('Unit | Component | form/response/response form', function (hooks) {
   setupTest(hooks);
@@ -18,7 +18,7 @@ module('Unit | Component | form/response/response form', function (hooks) {
       'component:form/response/response-form'
     );
 
-    const linkedAnswers = A();
+    const linkedAnswers = [];
     const question = EmberObject.create(
       this.server.create('formClosedQuestion', {
         linkedAnswers,
@@ -53,7 +53,7 @@ module('Unit | Component | form/response/response form', function (hooks) {
     //
     component.send('updateMultipleChoiceAnswers', question, [optionIds[0]]);
     assert.strictEqual(question.get('linkedAnswers.length'), 1);
-    assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[0]));
+    assert.ok(findBy(question.get('linkedAnswers'), 'option.id', optionIds[0]));
     assert.strictEqual(
       question.get('linkedAnswers')[0].get('response'),
       response
@@ -65,8 +65,8 @@ module('Unit | Component | form/response/response form', function (hooks) {
       optionIds.slice(0, 2)
     );
     assert.strictEqual(question.get('linkedAnswers.length'), 2);
-    assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[0]));
-    assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[1]));
+    assert.ok(findBy(question.get('linkedAnswers'), 'option.id', optionIds[0]));
+    assert.ok(findBy(question.get('linkedAnswers'), 'option.id', optionIds[1]));
     assert.strictEqual(
       question.get('linkedAnswers')[0].get('response'),
       response
@@ -82,8 +82,8 @@ module('Unit | Component | form/response/response form', function (hooks) {
       optionIds.slice(1, 3)
     );
     assert.strictEqual(question.get('linkedAnswers.length'), 2);
-    assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[1]));
-    assert.ok(question.get('linkedAnswers').findBy('option.id', optionIds[2]));
+    assert.ok(findBy(question.get('linkedAnswers'), 'option.id', optionIds[1]));
+    assert.ok(findBy(question.get('linkedAnswers'), 'option.id', optionIds[2]));
     assert.strictEqual(
       question.get('linkedAnswers')[0].get('response'),
       response

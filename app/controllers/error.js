@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { scheduleOnce } from '@ember/runloop';
 import { inject as service } from '@ember/service';
+import { firstObject } from 'amber-ui/utils/array';
 
 export default class ErrorController extends Controller {
   @service flashNotice;
@@ -22,7 +23,7 @@ export default class ErrorController extends Controller {
   }
 
   get status() {
-    const status = this.model.errors?.firstObject.status;
+    const status = firstObject(this.model.errors)?.status;
     return status ? String(status) : status;
   }
 

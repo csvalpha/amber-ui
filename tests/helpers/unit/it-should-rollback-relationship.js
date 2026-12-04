@@ -20,7 +20,7 @@ export default function (
   const relatedModel = createEmberModel(generatedRelatedModel, route.store);
 
   run(() => {
-    model.get(relationshipName).pushObject(relatedModel);
+    model.get(relationshipName).push(relatedModel);
     route.set('controller', EmberObject.create({ model }));
   });
 

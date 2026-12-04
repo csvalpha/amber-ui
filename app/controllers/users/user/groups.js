@@ -1,6 +1,7 @@
 import GroupMembershipsController from 'amber-ui/controllers/application/group-memberships';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
+import { firstObject } from 'amber-ui/utils/array';
 
 export default class UsersShowGroupsController extends GroupMembershipsController {
   @tracked sortedAttribute = 'group.name';
@@ -29,7 +30,7 @@ export default class UsersShowGroupsController extends GroupMembershipsControlle
     if (this.filteredModels.length > 0) {
       this.router.transitionTo(
         'groups.group',
-        this.filteredModels.firstObject.group.get('id')
+        firstObject(this.filteredModels).group.get('id')
       );
     }
   }

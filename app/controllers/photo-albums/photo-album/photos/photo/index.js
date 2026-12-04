@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import { objectAt } from 'amber-ui/utils/array';
 
 export default class PhotoIndexController extends Controller {
   @service router;
@@ -23,12 +24,12 @@ export default class PhotoIndexController extends Controller {
 
   advanceToPhoto(delta) {
     const photos = this.model.photoAlbum.get('sortedPhotos');
-    const length = photos.get('length');
+    const length = photos.length;
     const index = (photos.indexOf(this.model) + delta + length) % length;
     this.route;
     return this.router.replaceWith(
       'photo-albums.photo-album.photos.photo',
-      photos.objectAt(index)
+      objectAt(photos, index)
     );
   }
 }

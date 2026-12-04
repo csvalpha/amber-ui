@@ -21,7 +21,7 @@ export default class PhotoIndexRoute extends ApplicationRoute {
   get breadcrumb() {
     const photo = this.controller.model;
     const allAlbumPhotos = this.controller.model.photoAlbum.get('sortedPhotos');
-    const photoAlbumPhotosLength = allAlbumPhotos.get('length');
+    const photoAlbumPhotosLength = allAlbumPhotos.length;
     const currentPhotoIndex = allAlbumPhotos.indexOf(photo) + 1;
 
     return { title: `Foto ${currentPhotoIndex} van ${photoAlbumPhotosLength}` };

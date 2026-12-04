@@ -1,6 +1,7 @@
 import { inject as service } from '@ember/service';
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import { lastObject } from 'amber-ui/utils/array';
 
 export default class FormFormComponent extends Component {
   @service store;
@@ -10,7 +11,7 @@ export default class FormFormComponent extends Component {
 
   createQuestion(modelClass, fieldType) {
     const form = this.model;
-    const position = form.get('sortedQuestions.lastObject.position') + 1 || 0;
+    const position = lastObject(form.get('sortedQuestions'))?.position + 1 || 0;
     this.store.createRecord(modelClass, {
       form,
       fieldType,

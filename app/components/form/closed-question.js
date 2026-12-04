@@ -2,6 +2,7 @@ import { ClosedQuestionTypes } from 'amber-ui/constants';
 import { inject as service } from '@ember/service';
 import OpenQuestionComponent from './open-question';
 import { action } from '@ember/object';
+import { lastObject } from 'amber-ui/utils/array';
 
 export default class ClosedQuestionComponent extends OpenQuestionComponent {
   @service store;
@@ -9,7 +10,7 @@ export default class ClosedQuestionComponent extends OpenQuestionComponent {
   @action
   addOption() {
     const position =
-      this.question.get('sortedOptions.lastObject.position') + 1 || 0;
+      lastObject(this.question.get('sortedOptions'))?.position + 1 || 0;
     this.store.createRecord('form/closed-question-option', {
       question: this.question,
       position,
@@ -25,9 +26,7 @@ export default class ClosedQuestionComponent extends OpenQuestionComponent {
   moveOptionUp(option) {
     const index = this.question.get('sortedOptions').indexOf(option);
     if (index > 0) {
-      const previousOption = this.question
-        .get('sortedOptions')
-        .objectAt(index - 1);
+      const previousOption = this.question.get('sortedOptions')[index - 1];
       this.switchPositions(option, previousOption);
     }
   }
@@ -36,7 +35,7 @@ export default class ClosedQuestionComponent extends OpenQuestionComponent {
   moveOptionDown(option) {
     const index = this.question.get('sortedOptions').indexOf(option);
     if (index < this.question.get('sortedOptions.length') - 1) {
-      const nextOption = this.question.get('sortedOptions').objectAt(index + 1);
+      const nextOption = this.question.get('sortedOptions')[index + 1];
       this.switchPositions(option, nextOption);
     }
   }

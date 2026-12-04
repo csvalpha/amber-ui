@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { later } from '@ember/runloop';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import { objectAt, filterBy, mapBy } from 'amber-ui/utils/array';
 
 export default class SogNameTrainerController extends Controller {
   @service store;
@@ -58,7 +59,7 @@ export default class SogNameTrainerController extends Controller {
   }
 
   get currentQuestion() {
-    return this.questions.objectAt(this.currentQuestionIndex - 1);
+    return objectAt(this.questions, this.currentQuestionIndex - 1);
   }
 
   get progress() {
@@ -88,10 +89,10 @@ export default class SogNameTrainerController extends Controller {
     let memberships = await group.get('memberships');
 
     if (!this.showFormerMembers) {
-      memberships = memberships.filterBy('userIsCurrentlyMember', true);
+      memberships = filterBy(memberships, 'userIsCurrentlyMember', true);
     }
 
-    return await Promise.all(memberships.mapBy('user'));
+    return await Promise.all(mapBy(memberships, 'user'));
   }
 
   @action

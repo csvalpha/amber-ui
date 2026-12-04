@@ -1,4 +1,5 @@
 import Model, { hasMany, attr, belongsTo } from '@ember-data/model';
+import { firstObject, sortBy } from 'amber-ui/utils/array';
 
 export default class PhotoAlbum extends Model {
   // Properties
@@ -19,20 +20,20 @@ export default class PhotoAlbum extends Model {
 
   get albumThumbUrl() {
     return (
-      this.photos?.firstObject?.imageThumbUrl ||
+      firstObject(this.photos)?.imageThumbUrl ||
       '/images/fallback/photo_album_thumb_default.png'
     );
   }
 
   get albumMediumUrl() {
     return (
-      this.photos?.firstObject?.imageMediumUrl ||
+      firstObject(this.photos)?.imageMediumUrl ||
       '/images/fallback/photo_album_thumb_default.png'
     );
   }
 
   get sortedPhotos() {
-    return this.photos?.sortBy('exifDateTimeOriginal', 'createdAt');
+    return sortBy(this.photos, 'exifDateTimeOriginal', 'createdAt');
   }
 
   get amountOfTaggedPhotos() {

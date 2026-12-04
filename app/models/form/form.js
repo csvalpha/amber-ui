@@ -1,7 +1,7 @@
 import Model, { hasMany, attr } from '@ember-data/model';
-import { A } from '@ember/array';
 import { all } from 'rsvp';
 import moment from 'moment';
+import { sortBy, toArray } from 'amber-ui/utils/array';
 
 export default class Form extends Model {
   @attr respondFrom;
@@ -27,16 +27,15 @@ export default class Form extends Model {
   }
 
   get questions() {
-    // A() is necessary because we should not modify the openQuestions array
-    return A(this.openQuestions.toArray()).addObjects(this.closedQuestions);
+    return [...toArray(this.openQuestions), ...toArray(this.closedQuestions)];
   }
 
   get sortedQuestions() {
-    return this.questions.sortBy('position');
+    return sortBy(this.questions, 'position');
   }
 
   get sortedResponses() {
-    return this.responses.sortBy('user.id');
+    return sortBy(this.responses, 'user.id');
   }
 
   get currentUserCanRespond() {
@@ -61,14 +60,12 @@ export default class Form extends Model {
   // Methods
   saveWithQuestions() {
     return this.save().then((form) => {
-      const questionSavePromises = form
-        .get('openQuestions')
-        .map((question) => question.save());
-      questionSavePromises.pushObjects(
-        form
+      const questionSavePromises = [
+        ...form.get('openQuestions').map((question) => question.save()),
+        ...form
           .get('closedQuestions')
-          .map((question) => question.saveWithOptions())
-      );
+          .map((question) => question.saveWithOptions()),
+      ];
 
       return all(questionSavePromises).then(() => {
         return form;

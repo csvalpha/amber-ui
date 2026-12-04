@@ -1,4 +1,3 @@
-import { A } from '@ember/array';
 import EditController from 'amber-ui/controllers/application/edit';
 import { GroupKinds } from 'amber-ui/constants';
 import { action } from '@ember/object';
@@ -49,7 +48,7 @@ export default class GroupEditController extends EditController {
     // todo: take a good look at this method, and see if its can be simplified to conform more to the
     //  EditController + model-save-utils pattern
     // Especially the error handling has to be cleaned up heavily. It's hard to read and understand what's going on
-    const membershipErrors = A();
+    const membershipErrors = [];
 
     if (this.model !== undefined) {
       let failedMembershipSavings = 0;

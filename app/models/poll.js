@@ -1,6 +1,7 @@
 import Model, { belongsTo, attr } from '@ember-data/model';
 import { isNone } from '@ember/utils';
 import moment from 'moment';
+import { firstObject } from 'amber-ui/utils/array';
 
 export default class Poll extends Model {
   // Properties
@@ -13,7 +14,7 @@ export default class Poll extends Model {
 
   // getters
   get question() {
-    return this.form.get('closedQuestions').firstObject;
+    return firstObject(this.form.get('closedQuestions'));
   }
 
   get currentUserCanRespond() {
@@ -44,7 +45,7 @@ export default class Poll extends Model {
   async loadResults() {
     const form = await this.form;
     const questions = await form.closedQuestions;
-    const options = await questions.firstObject.options;
+    const options = await firstObject(questions).options;
     await Promise.all(
       options.map((option) => option.hasMany('answers').reload())
     );

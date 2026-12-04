@@ -2,6 +2,7 @@ import { action } from '@ember/object';
 import { htmlSafe } from '@ember/template';
 import { tracked } from '@glimmer/tracking';
 import Component from '@glimmer/component';
+import { objectAt } from 'amber-ui/utils/array';
 
 export default class Activities extends Component {
   @tracked modalTitle = '';
@@ -44,9 +45,9 @@ export default class Activities extends Component {
         index < activities.length;
         index += doubleActivityColumns ? 2 : 1
       ) {
-        const pair = [activities.objectAt(index)];
+        const pair = [objectAt(activities, index)];
         if (doubleActivityColumns && index + 1 < activities.length) {
-          pair.push(activities.objectAt(index + 1));
+          pair.push(objectAt(activities, index + 1));
         }
         matrix.push(pair);
       }

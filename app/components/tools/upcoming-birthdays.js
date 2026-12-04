@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { compare } from '@ember/utils';
+import { toArray } from 'amber-ui/utils/array';
 
 export default class ToolsUpcomingBirthdaysComponent extends Component {
   @service store;
@@ -11,13 +12,11 @@ export default class ToolsUpcomingBirthdaysComponent extends Component {
   });
 
   get sortedUsers() {
-    return this.users
-      .toArray()
-      .sort(
-        (a, b) =>
-          compare(b.hasBirthdayToday, a.hasBirthdayToday) ||
-          compare(a.upcomingBirthdayDate, b.upcomingBirthdayDate) ||
-          compare(a.age, b.age)
-      );
+    return toArray(this.users).sort(
+      (a, b) =>
+        compare(b.hasBirthdayToday, a.hasBirthdayToday) ||
+        compare(a.upcomingBirthdayDate, b.upcomingBirthdayDate) ||
+        compare(a.age, b.age)
+    );
   }
 }
