@@ -17,9 +17,15 @@ export default class PublicComponent extends Component {
       page: { size: 6 },
     };
 
-    this.store.query('activity', params).then((retrievedActivities) => {
-      this.activities = retrievedActivities;
-      this.doubleActivityColumns = retrievedActivities.length > 3;
-    });
+    this.store
+      .query('activity', params)
+      .then((retrievedActivities) => {
+        this.activities = retrievedActivities;
+        this.doubleActivityColumns = retrievedActivities.length > 3;
+      })
+      .catch(() => {
+        // Show the page without activities when the backend is down
+        this.activities = [];
+      });
   }
 }

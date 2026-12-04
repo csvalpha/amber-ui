@@ -1,13 +1,13 @@
 import Controller from '@ember/controller';
-import { run } from '@ember/runloop';
+import { scheduleOnce } from '@ember/runloop';
 import { inject as service } from '@ember/service';
 
 export default class ErrorController extends Controller {
   @service flashNotice;
 
   constructor() {
-    super();
-    run.scheduleOnce('afterRender', this, this.checkBackend);
+    super(...arguments);
+    scheduleOnce('afterRender', this, this.checkBackend);
   }
 
   get showNotFound() {
