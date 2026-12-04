@@ -24,8 +24,9 @@ module('Acceptance | smoke', function (hooks) {
   });
 
   test('the public home page still renders when the backend is down', async function (assert) {
-    this.server.get('/articles', () => new Response(503), 503);
-    this.server.get('/static_pages', () => new Response(503), 503);
+    this.server.get('/articles', () => new Response(503));
+    this.server.get('/activities', () => new Response(503));
+    this.server.get('/static_pages', () => new Response(503));
 
     await visit('/');
 
