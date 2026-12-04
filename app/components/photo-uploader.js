@@ -43,7 +43,7 @@ export default class PhotoUploaderComponent extends Component {
     this.items = [...this.items, item];
 
     const maxBytes = (this.args.maxFilesize ?? 8) * 1048576;
-    if (!VALID_TYPES.includes(file.type)) {
+    if (!this.validType(file)) {
       this.finish(item, 'failed', 'Alleen jpg of png');
     } else if (file.size > maxBytes) {
       this.finish(item, 'failed', 'Bestand is te groot');
@@ -58,6 +58,14 @@ export default class PhotoUploaderComponent extends Component {
         this.finish(item, 'failed', 'Uploaden mislukt');
       }
     }
+  }
+
+  validType(file) {
+    if (file.type) {
+      return VALID_TYPES.includes(file.type);
+    }
+    // Some browsers leave the MIME type empty; fall back to the extension.
+    return /\.(jpe?g|png)$/i.test(file.name);
   }
 
   finish(item, status, message = '') {
