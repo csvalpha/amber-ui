@@ -6,5 +6,5 @@ export default class Category extends Model {
   @attr('number') amountOfThreads;
 
   // Relations
-  @hasMany('forum/thread') threads;
+  @hasMany('forum/thread', { async: true, inverse: 'category' }) threads;
 }

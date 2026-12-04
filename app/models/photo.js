@@ -33,10 +33,10 @@ export default class Photo extends Model {
   @attr exifFocalLength;
 
   // Relations
-  @belongsTo photoAlbum;
-  @belongsTo('user') uploader;
-  @hasMany('photoComment') comments;
-  @hasMany('photoTag') tags;
+  @belongsTo('photo-album', { async: true, inverse: 'photos' }) photoAlbum;
+  @belongsTo('user', { async: true, inverse: 'photos' }) uploader;
+  @hasMany('photo-comment', { async: true, inverse: 'photo' }) comments;
+  @hasMany('photo-tag', { async: true, inverse: 'photo' }) tags;
 
   // Getters
   get hasExif() {

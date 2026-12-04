@@ -15,9 +15,10 @@ export default class Thread extends Model {
   @attr amountOfPosts;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('forum/category') category;
-  @hasMany('forum/post', { sort: 'created_at' }) posts;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('forum/category', { async: true, inverse: 'threads' }) category;
+  @hasMany('forum/post', { async: true, inverse: 'thread', sort: 'created_at' })
+  posts;
 
   @tracked
   postsPaged;

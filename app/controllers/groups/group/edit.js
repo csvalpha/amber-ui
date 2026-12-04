@@ -29,8 +29,9 @@ export default class GroupEditController extends EditController {
   }
 
   @action
-  addUser(user) {
-    this.model.get('memberships').pushObject(
+  async addUser(user) {
+    const memberships = await this.model.memberships;
+    memberships.push(
       this.store.createRecord('membership', {
         user,
         endDate: null,

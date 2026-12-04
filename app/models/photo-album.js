@@ -7,9 +7,9 @@ export default class PhotoAlbum extends Model {
   @attr({ defaultValue: 'members' }) visibility;
 
   // Relations
-  @hasMany photos;
-  @belongsTo('user') author;
-  @belongsTo('group') group;
+  @hasMany('photo', { async: true, inverse: 'photoAlbum' }) photos;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('group', { async: true, inverse: null }) group;
 
   // Getters
   get dropzoneEndpoint() {
