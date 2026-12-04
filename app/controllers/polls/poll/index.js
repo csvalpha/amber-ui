@@ -6,8 +6,7 @@ import { htmlSafe } from '@ember/template';
 import { isNone } from '@ember/utils';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { isAny } from 'amber-ui/utils/array';
-import { sortBy } from 'amber-ui/utils/array';
+import { compare } from '@ember/utils';
 
 export default class PollIndexController extends Controller {
   @service flashNotice;
@@ -45,7 +44,7 @@ export default class PollIndexController extends Controller {
         style: htmlSafe(`width: ${percentage}%`),
       });
     });
-    return sortBy(results, 'value').reverse();
+    return results.toSorted((a, b) => compare(a.value, b.value)).reverse();
   }
 
   @action
@@ -67,7 +66,9 @@ export default class PollIndexController extends Controller {
         this.errorMessage = error.message;
         if (
           error.errors &&
-          isAny(error.errors, 'source.pointer', '/data/relationships/user')
+          error.errors.some(
+            (e) => e.source?.pointer === '/data/relationships/user'
+          )
         ) {
           this.errorMessage =
             'Er is al een keuze gevonden, probeer eerst te refreshen, zie je dit formulier dan nog? Neem dan contact op met de ict-commissie.';

@@ -2,7 +2,6 @@ import { ClosedQuestionTypes } from 'amber-ui/constants';
 import { inject as service } from '@ember/service';
 import OpenQuestionComponent from './open-question';
 import { action } from '@ember/object';
-import { lastObject } from 'amber-ui/utils/array';
 
 export default class ClosedQuestionComponent extends OpenQuestionComponent {
   @service store;
@@ -10,7 +9,7 @@ export default class ClosedQuestionComponent extends OpenQuestionComponent {
   @action
   addOption() {
     const position =
-      lastObject(this.question.get('sortedOptions'))?.position + 1 || 0;
+      this.question.get('sortedOptions').at(-1)?.position + 1 || 0;
     this.store.createRecord('form/closed-question-option', {
       question: this.question,
       position,

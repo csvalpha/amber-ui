@@ -1,7 +1,6 @@
 import { inject as service } from '@ember/service';
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
-import { findBy, mapBy, toArray } from 'amber-ui/utils/array';
 
 export default class FormResponseComponent extends Component {
   @service store;
@@ -9,7 +8,9 @@ export default class FormResponseComponent extends Component {
   updateMultipleChoiceAnswers(question, optionIds) {
     setTimeout(() => {
       const answers = question.get('linkedAnswers');
-      const previousOptionIds = mapBy(answers, 'option.id');
+      const previousOptionIds = answers.map((answer) =>
+        answer.get('option.id')
+      );
       const removedOptionIds = previousOptionIds.filter(
         (id) => !optionIds.includes(id)
       );
@@ -17,9 +18,11 @@ export default class FormResponseComponent extends Component {
         (id) => !previousOptionIds.includes(id)
       );
 
-      let linkedAnswers = toArray(answers);
+      let linkedAnswers = [...answers];
       removedOptionIds.forEach((removedOptionId) => {
-        const removedAnswer = findBy(answers, 'option.id', removedOptionId);
+        const removedAnswer = answers.find(
+          (answer) => answer.get('option.id') === removedOptionId
+        );
         linkedAnswers = linkedAnswers.filter(
           (answer) => answer !== removedAnswer
         );

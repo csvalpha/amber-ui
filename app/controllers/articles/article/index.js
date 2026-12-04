@@ -2,7 +2,7 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { sortBy } from 'amber-ui/utils/array';
+import { compare } from '@ember/utils';
 
 export default class ArticleIndexController extends Controller {
   @service store;
@@ -12,7 +12,11 @@ export default class ArticleIndexController extends Controller {
   @tracked newArticleComment = '';
 
   get sortedArticleComments() {
-    return sortBy(this.model.comments, 'createdAt');
+    return (
+      this.model.comments.content?.toSorted((a, b) =>
+        compare(a.createdAt, b.createdAt)
+      ) ?? []
+    );
   }
 
   @action

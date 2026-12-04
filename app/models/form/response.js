@@ -1,6 +1,5 @@
 import { hasMany, belongsTo, attr } from '@ember-data/model';
 import DirtySaveModel from 'amber-ui/models/application/dirty-save';
-import { toArray } from 'amber-ui/utils/array';
 
 export default class Response extends DirtySaveModel {
   @attr('date') createdAt;
@@ -20,8 +19,8 @@ export default class Response extends DirtySaveModel {
       this.openQuestionAnswers,
       this.closedQuestionAnswers,
     ]).then(([openQuestionAnswers, closedQuestionAnswers]) => [
-      ...toArray(openQuestionAnswers),
-      ...toArray(closedQuestionAnswers),
+      ...openQuestionAnswers,
+      ...closedQuestionAnswers,
     ]);
   }
 

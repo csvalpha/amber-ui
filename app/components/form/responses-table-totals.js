@@ -1,12 +1,10 @@
 import Component from '@glimmer/component';
-import { filterBy } from 'amber-ui/utils/array';
 
 export default class ResponsesTableTotalsComponent extends Component {
   get amountOfVegetarians() {
-    return filterBy(
-      filterBy(this.args.form.get('responses'), 'user.vegetarian', true),
-      'completed',
-      true
+    const responses = this.args.form.get('responses').content ?? [];
+    return responses.filter(
+      (response) => response.get('user.vegetarian') && response.completed
     ).length;
   }
 }

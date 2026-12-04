@@ -1,7 +1,7 @@
 import Model, { hasMany, attr } from '@ember-data/model';
 import { all } from 'rsvp';
 import moment from 'moment';
-import { sortBy, toArray } from 'amber-ui/utils/array';
+import { compare } from '@ember/utils';
 
 export default class Form extends Model {
   @attr respondFrom;
@@ -27,15 +27,22 @@ export default class Form extends Model {
   }
 
   get questions() {
-    return [...toArray(this.openQuestions), ...toArray(this.closedQuestions)];
+    return [
+      ...(this.openQuestions.content ?? []),
+      ...(this.closedQuestions.content ?? []),
+    ];
   }
 
   get sortedQuestions() {
-    return sortBy(this.questions, 'position');
+    return this.questions.toSorted((a, b) => compare(a.position, b.position));
   }
 
   get sortedResponses() {
-    return sortBy(this.responses, 'user.id');
+    return (
+      this.responses.content?.toSorted((a, b) =>
+        compare(a.belongsTo('user').id(), b.belongsTo('user').id())
+      ) ?? []
+    );
   }
 
   get currentUserCanRespond() {

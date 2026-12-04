@@ -1,6 +1,5 @@
 import { tracked } from '@glimmer/tracking';
 import { ClosedQuestionBaseComponent } from './closed-question';
-import { mapBy } from 'amber-ui/utils/array';
 
 export default class MultipleChoiceQuestionComponent extends ClosedQuestionBaseComponent {
   // Shows a click right away, while the answers are only updated after a delay
@@ -8,7 +7,10 @@ export default class MultipleChoiceQuestionComponent extends ClosedQuestionBaseC
 
   // Used as model and property by ModelForm::CheckboxGroup
   get selectedOptionIds() {
-    return this.pendingOptionIds ?? mapBy(this.args.answers, 'option.id');
+    return (
+      this.pendingOptionIds ??
+      this.args.answers.map((answer) => answer.get('option.id'))
+    );
   }
 
   set selectedOptionIds(optionIds) {

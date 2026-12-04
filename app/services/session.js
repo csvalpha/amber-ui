@@ -8,7 +8,6 @@ import { isNone } from '@ember/utils';
 import { debug } from '@ember/debug';
 import ENV from 'amber-ui/config/environment';
 import * as Sentry from '@sentry/ember';
-import { firstObject } from 'amber-ui/utils/array';
 
 export default class SessionService extends BaseSessionService {
   @service intl;
@@ -61,8 +60,8 @@ export default class SessionService extends BaseSessionService {
         me: true,
         include: 'user_permissions',
       });
-      await firstObject(user).permissions; // Load the permissions
-      this.currentUser = firstObject(user);
+      await user[0].permissions; // Load the permissions
+      this.currentUser = user[0];
       Sentry.setUser({ id: this.currentUser?.id });
     }
   }

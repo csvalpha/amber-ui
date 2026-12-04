@@ -1,5 +1,4 @@
 import Model, { hasMany, belongsTo, attr } from '@ember-data/model';
-import { filterBy, mapBy } from 'amber-ui/utils/array';
 
 export default class OpenQuestion extends Model {
   @attr question;
@@ -19,10 +18,13 @@ export default class OpenQuestion extends Model {
 
   get sumOfAnswers() {
     if (this.fieldType === 'number') {
-      const answers = filterBy(this.answers, 'completed', true);
-      return mapBy(answers, 'answer').reduce((a, b) => {
-        return parseFloat(a) + parseFloat(b);
-      }, 0);
+      const answers =
+        this.answers.content?.filter((answer) => answer.completed) ?? [];
+      return answers
+        .map((answer) => answer.answer)
+        .reduce((a, b) => {
+          return parseFloat(a) + parseFloat(b);
+        }, 0);
     }
 
     return null;

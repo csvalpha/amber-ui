@@ -2,7 +2,6 @@ import FilterableAndSortableController from 'amber-ui/controllers/application/fi
 import { isPresent } from '@ember/utils';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { findBy } from 'amber-ui/utils/array';
 
 export default class StaticPagesIndexController extends FilterableAndSortableController {
   @service session;
@@ -28,7 +27,7 @@ export default class StaticPagesIndexController extends FilterableAndSortableCon
     if (items) {
       items.forEach(function (item) {
         let value = item.category;
-        let group = findBy(groups, 'value', value);
+        let group = groups.find((candidate) => candidate.value === value);
 
         if (isPresent(group)) {
           group.items.push(item);

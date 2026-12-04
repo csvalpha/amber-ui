@@ -1,5 +1,4 @@
 import Component from '@glimmer/component';
-import { findBy } from 'amber-ui/utils/array';
 
 export class ClosedQuestionBaseComponent extends Component {
   get options() {
@@ -21,7 +20,9 @@ export default class ClosedQuestionComponent extends ClosedQuestionBaseComponent
   }
 
   set selectedOptionId(value) {
-    const option = findBy(this.args.question.options, 'id', value);
+    const option = this.args.question.options.content?.find(
+      (option) => option.id === value
+    );
     this.args.answer.set('option', option);
   }
 }

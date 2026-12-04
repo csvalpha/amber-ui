@@ -2,7 +2,6 @@ import { inject as service } from '@ember/service';
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
-import { firstObject } from 'amber-ui/utils/array';
 
 export default class FilterableAndSortableController extends Controller {
   @service router;
@@ -54,7 +53,7 @@ export default class FilterableAndSortableController extends Controller {
       const routeOnEnterParam = this.routeOnEnterParam || 'id';
       this.router.transitionTo(
         this.routeOnEnter,
-        firstObject(this.model)[routeOnEnterParam]
+        this.model[0][routeOnEnterParam]
       );
     }
   }

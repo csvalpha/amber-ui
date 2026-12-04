@@ -1,7 +1,6 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { toArray } from 'amber-ui/utils/array';
 
 const AMOUNT_OF_PHOTOS = 4;
 // Load more comments than photos, so we still have enough photos when
@@ -32,7 +31,7 @@ export default class RecentPhotos extends Component {
     /* eslint-enable camelcase */
 
     const photos = [];
-    for (const comment of toArray(comments)) {
+    for (const comment of comments) {
       const photo = await comment.photo;
       if (photo && !photos.includes(photo)) photos.push(photo);
       if (photos.length === AMOUNT_OF_PHOTOS) break;

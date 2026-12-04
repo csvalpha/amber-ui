@@ -2,7 +2,6 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { assert } from '@ember/debug';
 import { isArray } from '@ember/array';
-import { toArray } from 'amber-ui/utils/array';
 
 export default class ModelFormCheckboxButtonComponent extends Component {
   get groupValue() {
@@ -20,7 +19,7 @@ export default class ModelFormCheckboxButtonComponent extends Component {
       isArray(this.groupValue)
     );
     const { value } = this.args;
-    const groupValue = toArray(this.groupValue);
+    const groupValue = Array.from(this.groupValue);
     const newGroupValue = groupValue.includes(value)
       ? groupValue.filter((item) => item !== value)
       : [...groupValue, value];
