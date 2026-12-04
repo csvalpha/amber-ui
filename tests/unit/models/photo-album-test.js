@@ -10,11 +10,11 @@ module('Unit | Model | photo-album', function (hooks) {
   hooks.beforeEach(function () {
     const store = this.owner.lookup('service:store');
     photos = [
-      store.createRecord('Photo'),
-      store.createRecord('Photo'),
-      store.createRecord('Photo'),
+      store.createRecord('photo'),
+      store.createRecord('photo'),
+      store.createRecord('photo'),
     ];
-    album = store.createRecord('PhotoAlbum', { photos });
+    album = store.createRecord('photo-album', { photos });
   });
 
   test('Photo count', function (assert) {
