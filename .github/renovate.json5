@@ -2,6 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>csvalpha/.github"],
   // These dependencies are handled by ember-cli-update.
+  // Refreshes yarn.lock (including caniuse-lite) so `ember s` stops warning
+  // that the browser data is outdated.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
   "ignoreDeps": [
     "@ember/optional-features",
     "@ember/test-helpers",
