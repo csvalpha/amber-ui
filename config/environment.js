@@ -102,6 +102,10 @@ module.exports = function (environment) {
     ENV.APP.flashNoticeDefaultDuration = 1;
   }
 
+  ENV['ember-simple-auth'] = {
+    useResolver: false,
+  };
+
   ENV.sentry = {
     dsn: 'https://invalid@sentry.io/12345', // invalid key, will be replaced when run as prod
     environment: deployTarget,

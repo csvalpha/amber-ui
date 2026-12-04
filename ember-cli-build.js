@@ -41,6 +41,13 @@ module.exports = function (defaults) {
       useSessionSetupMethod: true,
     },
 
+    emberData: {
+      deprecations: {
+        // The store service no longer extends EmberObject
+        DEPRECATE_STORE_EXTENDS_EMBER_OBJECT: false,
+      },
+    },
+
     fingerprint: {
       extensions: ['js', 'css', 'png', 'jpg', 'gif', 'map', 'svg'],
       replaceExtensions: ['html', 'css', 'js', 'json'],
