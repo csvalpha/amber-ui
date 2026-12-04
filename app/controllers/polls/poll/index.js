@@ -24,10 +24,6 @@ export default class PollIndexController extends Controller {
     return !isNone(form) && form.get('currentUserCanRespond');
   }
 
-  @computed(
-    'model.poll.question.options.@each.{option,sumOfAnswers}',
-    'model.poll.form.amountOfResponses'
-  )
   get optionsWithResults() {
     const { options } = this.model.poll.question;
     const amountOfResponses = this.model.poll.form.get('amountOfResponses');
@@ -65,6 +61,7 @@ export default class PollIndexController extends Controller {
         // We now reload the response and the corresponding form.
         currentUserResponse.reload();
         form.reload();
+        this.model.poll.loadResults();
         this.flashNotice.sendSuccess('Keuze opgeslagen');
       })
       .catch((error) => {
