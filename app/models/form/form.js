@@ -13,9 +13,13 @@ export default class Form extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @hasMany('form/open-question') openQuestions;
-  @hasMany('form/closed-question') closedQuestions;
-  @hasMany('form/response') responses;
+  @hasMany('form/open-question', { async: true, inverse: 'form' })
+  openQuestions;
+
+  @hasMany('form/closed-question', { async: true, inverse: 'form' })
+  closedQuestions;
+
+  @hasMany('form/response', { async: true, inverse: 'form' }) responses;
 
   // Computed properties
   get hasResponses() {

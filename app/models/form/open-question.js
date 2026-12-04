@@ -9,8 +9,9 @@ export default class OpenQuestion extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/form') form;
-  @hasMany('form/open-question-answer') answers;
+  @belongsTo('form/form', { async: true, inverse: 'openQuestions' }) form;
+  @hasMany('form/open-question-answer', { async: true, inverse: 'question' })
+  answers;
 
   // Getters
   isOpenQuestion = true;

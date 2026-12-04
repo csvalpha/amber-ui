@@ -7,8 +7,11 @@ export default class OpenQuestionAnswer extends DirtySaveModel {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/open-question') question;
-  @belongsTo('form/response') response;
+  @belongsTo('form/open-question', { async: true, inverse: 'answers' })
+  question;
+
+  @belongsTo('form/response', { async: true, inverse: 'openQuestionAnswers' })
+  response;
 
   // Getters
   get completed() {

@@ -8,8 +8,8 @@ export default class Poll extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('form/form') form;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('form/form', { async: true, inverse: null }) form;
 
   // getters
   get question() {

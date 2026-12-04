@@ -10,9 +10,10 @@ export default class ClosedQuestion extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/form') form;
+  @belongsTo('form/form', { async: true, inverse: 'closedQuestions' }) form;
 
-  @hasMany('form/closed-question-option') options;
+  @hasMany('form/closed-question-option', { async: true, inverse: 'question' })
+  options;
 
   // Getters
   isOpenQuestion = false;

@@ -15,11 +15,12 @@ export default class Group extends Model {
   @attr avatarThumbUrl;
 
   // Relations
-  @hasMany memberships;
-  @hasMany permissions;
-  @hasMany articles;
-  @hasMany({ inverse: 'group' }) mailAliases;
-  @hasMany('mail-alias', { inverse: 'moderatorGroup' }) moderatorForMailAliases;
+  @hasMany('membership', { async: true, inverse: 'group' }) memberships;
+  @hasMany('permission', { async: true, inverse: null }) permissions;
+  @hasMany('article', { async: true, inverse: 'group' }) articles;
+  @hasMany('mail-alias', { async: true, inverse: 'group' }) mailAliases;
+  @hasMany('mail-alias', { async: true, inverse: 'moderatorGroup' })
+  moderatorForMailAliases;
 
   // Getters
   get recognitionPeriod() {
