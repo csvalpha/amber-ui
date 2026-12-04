@@ -36,17 +36,22 @@ export default class FormResponsesTableCardComponent extends Component {
     }
   ]
 
-  // get sortedResponses() {
-  //   console.log("component: ", this.sortedAttribute);
-  //   return this.form.sortedResponsesBy(this.sortedAttribute, this.sortedAscending, this.search);
-  // }
+  get sortedResponses() {
+    console.log("component: ", this.sortedAttribute);
+    return this.args.form.sortedResponsesBy(
+      this.sortedAttribute,
+      this.sortedAscending,
+      this.search
+    );
+  }
 
   actions = {
     copyUsernames() {
-      let usernames = this.form
+      const form = this.args.form;
+      let usernames = form
         .get('responses')
         .map((response) => response.get('user.username'));
-      if (!this.form.currentUserResponseCompleted) {
+      if (!form.currentUserResponseCompleted) {
         usernames = usernames.filter(
           (name) => name !== this.session.currentUser.username
         );
