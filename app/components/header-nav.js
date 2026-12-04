@@ -62,16 +62,22 @@ export default class HeaderNav extends Component {
   @action
   setStaticPages() {
     if (!this.session.isAuthenticated && !this.media.isMobile) {
-      this.store.findAll('static-page').then((pages) => {
-        // make key-value pairs for all found static pages that do not appear by itself
-        let staticPages = {};
-        pages.forEach((page) => {
-          if (!['word-lid', 'sponsoring'].includes(page.id)) {
-            staticPages[page.id] = page.title;
-          }
+      this.store
+        .findAll('static-page')
+        .then((pages) => {
+          // make key-value pairs for all found static pages that do not appear by itself
+          let staticPages = {};
+          pages.forEach((page) => {
+            if (!['word-lid', 'sponsoring'].includes(page.id)) {
+              staticPages[page.id] = page.title;
+            }
+          });
+          this.staticPages = staticPages;
+        })
+        .catch(() => {
+          // The navbar works without the extra static pages when the backend is down
+          this.staticPages = {};
         });
-        this.staticPages = staticPages;
-      });
     }
   }
 }

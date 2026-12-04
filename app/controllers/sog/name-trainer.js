@@ -1,6 +1,6 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { run } from '@ember/runloop';
+import { later } from '@ember/runloop';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
@@ -176,7 +176,7 @@ export default class SogNameTrainerController extends Controller {
   goToNextQuestion() {
     this.answered = true;
     let _this = this;
-    run.later(function () {
+    later(function () {
       if (_this.currentQuestionIndex < _this.questions.length) {
         _this.answered = false;
         _this.currentQuestionIndex++;
