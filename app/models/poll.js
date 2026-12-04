@@ -40,6 +40,15 @@ export default class Poll extends Model {
   }
 
   // Methods
+  // The API only gives the ids of the answers of an option, so fetch them to be able to count them
+  async loadResults() {
+    const form = await this.form;
+    const options = await form.get('closedQuestions').firstObject.options;
+    await Promise.all(
+      options.map((option) => option.hasMany('answers').reload())
+    );
+  }
+
   saveWithForm() {
     return this.form.then((form) => {
       if (!isNone(form)) {

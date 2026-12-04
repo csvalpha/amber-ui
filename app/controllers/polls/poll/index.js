@@ -2,7 +2,6 @@
 import EmberObject, { action, computed } from '@ember/object';
 import Controller from '@ember/controller';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
-import loadOptionAnswers from 'amber-ui/utils/load-option-answers';
 import { htmlSafe } from '@ember/template';
 import { isNone } from '@ember/utils';
 import { inject as service } from '@ember/service';
@@ -50,30 +49,19 @@ export default class PollIndexController extends Controller {
       .reverse();
   }
 
-  // The answers of other users are not in the store until they are fetched. After saving, only
-  // the answer of the current user is known locally, so reload the answers of every option to
-  // get the real totals.
-  async reloadResults() {
-    const { form } = this.model;
-    await form.reload();
-    await loadOptionAnswers(form, { reload: true });
-  }
-
   @action
   submitResponse() {
     const { currentUserResponse } = this.model;
+    const { form } = this.model;
     currentUserResponse
       .saveWithAnswers()
       .then(() => {
         // The response is the first thing that is saved (in order to save answers), so currently the response is
         // always 'incomplete'. Furthermore, the form has a field 'amountOfResponses' which should be updated.
-        // We now reload the response and the corresponding form and results.
-        return Promise.all([
-          currentUserResponse.reload(),
-          this.reloadResults(),
-        ]);
-      })
-      .then(() => {
+        // We now reload the response and the corresponding form.
+        currentUserResponse.reload();
+        form.reload();
+        this.model.poll.loadResults();
         this.flashNotice.sendSuccess('Keuze opgeslagen');
       })
       .catch((error) => {
