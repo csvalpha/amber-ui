@@ -6444,7 +6444,7 @@ __metadata:
     ember-modifier: ^4.2.0
     ember-moment: ^11.1.0
     ember-pikaday: ^5.1.1
-    ember-power-select: ^8.12.2
+    ember-power-select: ^9.0.7
     ember-promise-helpers: ^2.0.0
     ember-qunit: ^8.1.0
     ember-resolver: ^12.0.1
@@ -10464,7 +10464,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"decorator-transforms@npm:^2.0.0, decorator-transforms@npm:^2.2.2, decorator-transforms@npm:^2.3.0, decorator-transforms@npm:^2.3.2":
+"decorator-transforms@npm:^2.0.0, decorator-transforms@npm:^2.2.2, decorator-transforms@npm:^2.3.0, decorator-transforms@npm:^2.3.2, decorator-transforms@npm:^2.4.0":
   version: 2.4.0
   resolution: "decorator-transforms@npm:2.4.0"
   dependencies:
@@ -10852,15 +10852,6 @@ __metadata:
     ember-compatibility-helpers: ^1.1.2
     ember-destroyable-polyfill: ^2.0.2
   checksum: 2b1ebabd9d384bc346d6528f4c66382ae6de8fe7998b03686d41ba946ad1279ebb8cd17b1f31bedadd97905083acaa06ddd98d9ac74801a1ba3de8dda629af72
-  languageName: node
-  linkType: hard
-
-"ember-assign-helper@npm:^0.5.1":
-  version: 0.5.1
-  resolution: "ember-assign-helper@npm:0.5.1"
-  dependencies:
-    "@embroider/addon-shim": ^1.8.7
-  checksum: 2e77aad2a5258c837e3959fcd0b20ebc8ab832344d613b7d4c13194698d67baf6de20cf2ea26b3c8f2e508bf976043dbdc565ef722dd2b9845a4ae888dc90ef8
   languageName: node
   linkType: hard
 
@@ -11859,6 +11850,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ember-element-helper@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "ember-element-helper@npm:1.0.0"
+  dependencies:
+    "@embroider/addon-shim": ^1.8.9
+    "@embroider/macros": ^1.20.1
+    decorator-transforms: ^2.2.2
+  checksum: 4dc5eb39504684809fc4510671fb1095886dd3032ff7b4a83370060136614c0e8152504c7dcf3387d85e8cc779b110482cb03de8c9f6147430f4bb9e30d11158
+  languageName: node
+  linkType: hard
+
 "ember-eslint-parser@npm:^0.5.9":
   version: 0.5.13
   resolution: "ember-eslint-parser@npm:0.5.13"
@@ -12027,7 +12029,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.2.2":
+"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.2.2, ember-modifier@npm:^4.3.0":
   version: 4.3.0
   resolution: "ember-modifier@npm:4.3.0"
   dependencies:
@@ -12101,23 +12103,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-power-select@npm:^8.12.2":
-  version: 8.12.2
-  resolution: "ember-power-select@npm:8.12.2"
+"ember-power-select@npm:^9.0.7":
+  version: 9.0.7
+  resolution: "ember-power-select@npm:9.0.7"
   dependencies:
-    "@embroider/addon-shim": ^1.10.2
-    "@embroider/util": ^1.13.5
-    decorator-transforms: ^2.3.0
-    ember-assign-helper: ^0.5.1
-    ember-element-helper: ^0.8.8
-    ember-modifier: ^4.2.2
-    ember-truth-helpers: ^4.0.3 || ^5.0.0
+    "@embroider/addon-shim": ^1.11.0
+    decorator-transforms: ^2.4.0
+    ember-element-helper: ^1.0.0
+    ember-modifier: ^4.3.0
+    ember-truth-helpers: ^5.0.0
   peerDependencies:
-    "@ember/test-helpers": ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
-    "@glimmer/component": ^1.1.2 || ^2.0.0
-    ember-basic-dropdown: ^8.9.0
-    ember-concurrency: ^4.0.4 || ^5.1.0
-  checksum: d1e47403852eb8370e3401fdeb070ce3ea25f306175053cb5a8106654492cfd71bcc9526d3faba00c6b68ddac0d061c99041911843aec048ddb5fcc5797dc144
+    "@ember/test-helpers": ^5.7.0
+    "@glimmer/component": ^2.2.1
+    ember-basic-dropdown: ^9.0.1
+    ember-concurrency: ^5.3.0
+  checksum: 4d343e46e4e6bc10a16a1a1feed271527c97bb897eb3912e21ee32b3b821230cb9eecb34a11ec63d8dabbc9aa6252a22d6d6b529dea7a884c8807f3f5152bf7c
   languageName: node
   linkType: hard
 
