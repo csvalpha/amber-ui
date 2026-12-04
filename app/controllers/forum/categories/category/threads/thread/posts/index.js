@@ -5,6 +5,7 @@ import { next } from '@ember/runloop';
 import { tracked } from '@glimmer/tracking';
 
 export default class PostsIndexController extends Controller {
+  @service router;
   @service session;
   @service store;
   @tracked newContent = '';
@@ -25,7 +26,7 @@ export default class PostsIndexController extends Controller {
   advanceToPage(delta) {
     const page = this.model.postsPaged.meta.page;
     const pages = this.model.postsPaged.meta.totalPages;
-    this.replaceRoute({
+    this.router.replaceWith({
       queryParams: { page: ((page - 1 + delta + pages) % pages) + 1 },
     });
   }
@@ -46,7 +47,7 @@ export default class PostsIndexController extends Controller {
     await this.model.queryPostsPaged();
     // navigate to the next page if we notice that we created a post that doesn't fit on the current page
     if (!this.currentPageIsLastPage) {
-      await this.transitionToRoute({
+      await this.router.transitionTo({
         queryParams: { page: this.model.postsPaged.meta.totalPages },
       });
     }
@@ -61,7 +62,7 @@ export default class PostsIndexController extends Controller {
       this.newContent = `${this.newContent}${q} \n\n`;
     }
     if (!this.currentPageIsLastPage) {
-      await this.transitionToRoute({
+      await this.router.transitionTo({
         queryParams: { page: this.model.postsPaged.meta.totalPages },
       });
       next(() => {

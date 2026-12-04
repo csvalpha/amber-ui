@@ -1,3 +1,4 @@
+import { inject as service } from '@ember/service';
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { isBlank } from '@ember/utils';
@@ -5,6 +6,7 @@ import moment from 'moment';
 import { tracked } from '@glimmer/tracking';
 
 export default class GroupMembershipsController extends Controller {
+  @service router;
   currentMembershipsTab = 'currentMemberships';
   oldMembershipsTab = 'oldMemberships';
   @tracked sortedAttribute = null;

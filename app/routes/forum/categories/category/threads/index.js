@@ -1,5 +1,4 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
-import { assign } from '@ember/polyfills';
 
 export default class ThreadsIndexRoute extends AuthenticatedRoute {
   get breadcrumb() {
@@ -41,7 +40,7 @@ export default class ThreadsIndexRoute extends AuthenticatedRoute {
 
   async model(params) {
     const category = this.modelFor('forum.categories.category');
-    assign(params, {
+    Object.assign(params, {
       filter: { category: category.id },
     });
     const threadsPromise = await this.store.queryPaged('forum/thread', params);

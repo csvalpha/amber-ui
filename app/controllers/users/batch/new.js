@@ -92,10 +92,10 @@ export default class BatchNewController extends NewController {
 
     if (response.ok) {
       this.flashNotice.sendSuccess('Gebruikers opgeslagen');
-      this.transitionToRoute('users');
+      this.router.transitionTo('users');
     } else {
       this.flashNotice.sendError('Gebruikers niet opgeslagen');
-      this.transitionToRoute('users.batch.new');
+      this.router.transitionTo('users.batch.new');
     }
   }
 }

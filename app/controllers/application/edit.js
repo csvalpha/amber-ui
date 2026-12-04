@@ -6,6 +6,7 @@ import { tracked } from '@glimmer/tracking';
 
 export default class EditController extends Controller {
   @service flashNotice;
+  @service router;
 
   @tracked errorMessage = null;
   @tracked successTransitionTarget = null;

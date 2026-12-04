@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 
 export default class PhotoIndexController extends Controller {
+  @service router;
   @service session;
 
   @action
@@ -25,7 +26,7 @@ export default class PhotoIndexController extends Controller {
     const length = photos.get('length');
     const index = (photos.indexOf(this.model) + delta + length) % length;
     this.route;
-    return this.replaceRoute(
+    return this.router.replaceWith(
       'photo-albums.photo-album.photos.photo',
       photos.objectAt(index)
     );

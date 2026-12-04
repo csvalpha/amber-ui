@@ -33,7 +33,9 @@ function setupController(owner, model) {
   const controller = owner.lookup('controller:declarations/declaration/reject');
   controller.model = model;
   controller.transitions = [];
-  controller.transitionToRoute = (...args) => controller.transitions.push(args);
+  controller.router = {
+    transitionTo: (...args) => controller.transitions.push(args),
+  };
   return controller;
 }
 

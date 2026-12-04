@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class MailModerationRejectController extends Controller {
+  @service router;
   @service fetch;
   @service flashNotice;
 
@@ -20,7 +21,7 @@ export default class MailModerationRejectController extends Controller {
     if (response.ok) {
       this.flashNotice.sendSuccess('Mail moderatie afgewezen!');
       this.model.unloadRecord();
-      this.transitionToRoute('mail-moderations');
+      this.router.transitionTo('mail-moderations');
     } else if (isInvalidResponse(response)) {
       const json = await response.json();
       this.errorMessage = json.error;

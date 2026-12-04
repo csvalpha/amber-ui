@@ -23,7 +23,7 @@ export default class PhotoCommentsIndexController extends FilterableAndSortableC
   selectFirstItem() {
     if (this.routeOnEnter && this.model.length > 0) {
       const routeOnEnterParam = this.routeOnEnterParam || 'id';
-      this.transitionToRoute(
+      this.router.transitionTo(
         this.routeOnEnter,
         this.model.firstObject.photoAlbum,
         this.model.firstObject[routeOnEnterParam]

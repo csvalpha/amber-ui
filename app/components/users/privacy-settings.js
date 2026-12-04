@@ -10,6 +10,7 @@ import { tracked } from '@glimmer/tracking';
 
 export default class PrivacySettingsComponent extends Component {
   @service flashNotice;
+  @service router;
   @service session;
 
   @tracked errorMessage = null;

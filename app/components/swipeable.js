@@ -17,8 +17,8 @@ export default class SwipeableComponent extends Component {
     (this.horizontally
       ? window.screen.availWidth
       : this.vertically
-      ? window.screen.availHeight
-      : null);
+        ? window.screen.availHeight
+        : null);
 
   reset() {
     this.touching = false;
