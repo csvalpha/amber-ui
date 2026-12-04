@@ -1,0 +1,39 @@
+{{#let (file-queue name=this.queueName onFileAdded=this.upload) as |queue|}}
+  <FileDropzone @queue={{queue}} as |dropzone|>
+    <div
+      class='photo-uploader border rounded p-3 w-100 text-center
+        {{if dropzone.active "bg-light"}}'
+    >
+      {{#if dropzone.active}}
+        Laat los om te uploaden
+      {{else}}
+        Sleep hier nieuwe bestanden naartoe of
+        <label class='btn btn-link p-0 align-baseline mb-0'>
+          kies bestanden
+          <input
+            type='file'
+            class='visually-hidden'
+            multiple
+            accept='image/jpeg,image/png'
+            {{queue.selectFile}}
+          />
+        </label>
+      {{/if}}
+    </div>
+  </FileDropzone>
+
+  <ul class='list-unstyled mt-2 mb-0'>
+    {{#each this.items as |item|}}
+      <li class='photo-uploader-file'>
+        {{item.name}}:
+        {{#if item.isFailed}}
+          <span class='text-danger'>{{item.message}}</span>
+        {{else if item.isDone}}
+          <span class='text-success'>geüpload</span>
+        {{else}}
+          {{item.progress}}%
+        {{/if}}
+      </li>
+    {{/each}}
+  </ul>
+{{/let}}
