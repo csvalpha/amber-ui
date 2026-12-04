@@ -1,5 +1,5 @@
 import Service, { inject as service } from '@ember/service';
-import { run } from '@ember/runloop';
+import { later } from '@ember/runloop';
 import ENV from 'amber-ui/config/environment';
 import { tracked } from '@glimmer/tracking';
 
@@ -35,7 +35,7 @@ export default class FlashNoticeService extends Service {
 
     if (!isPermanent) {
       let _this = this;
-      run.later(
+      later(
         this,
         function () {
           _this.visibility = false;

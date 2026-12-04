@@ -2,7 +2,7 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { isNotFoundResponse } from 'ember-fetch/errors';
 import { isNone } from '@ember/utils';
-import { run } from '@ember/runloop';
+import { later } from '@ember/runloop';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
@@ -54,7 +54,7 @@ export default class ActivateAccountController extends Controller {
 
     if (response.ok) {
       this.successMessage = 'Wachtwoord is aangepast';
-      run.later(() => {
+      later(() => {
         this.router.transitionTo('login');
       }, 2000);
     } else if (isNotFoundResponse(response)) {

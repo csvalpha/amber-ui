@@ -28,12 +28,7 @@ module.exports = function (defaults) {
       sourceMaps: 'inline',
     },
 
-    emberCliDropzonejs: {
-      includeDropzoneCss: false,
-    },
-
     'ember-bootstrap': {
-      exclude: ['bs-accordion', 'bs-carousel'],
       bootstrapVersion: 5,
       importBootstrapCSS: false,
     },

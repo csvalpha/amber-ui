@@ -55,6 +55,7 @@ export default class PollIndexRoute extends AuthenticatedRoute {
     return hash({
       poll,
       form: formPromise,
+      results: poll.loadResults(),
       currentUserResponse: responsePromise,
     });
   }
