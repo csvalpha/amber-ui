@@ -1,5 +1,6 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
+import loadOptionAnswers from 'amber-ui/utils/load-option-answers';
 import { hash } from 'rsvp';
 import { inject as service } from '@ember/service';
 
@@ -52,9 +53,15 @@ export default class PollIndexRoute extends AuthenticatedRoute {
           : this.formLoadOrCreateUtil.loadOrCreateAnswers(response)
       );
 
+    // The results count the answers of all users, so load them as well
+    const resultsPromise = formPromise.then((form) =>
+      form === null ? null : loadOptionAnswers(form)
+    );
+
     return hash({
       poll,
       form: formPromise,
+      results: resultsPromise,
       currentUserResponse: responsePromise,
     });
   }

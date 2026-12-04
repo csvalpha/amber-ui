@@ -2,6 +2,7 @@
 import EmberObject, { action, computed } from '@ember/object';
 import Controller from '@ember/controller';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
+import loadOptionAnswers from 'amber-ui/utils/load-option-answers';
 import { htmlSafe } from '@ember/template';
 import { isNone } from '@ember/utils';
 import { inject as service } from '@ember/service';
@@ -55,15 +56,7 @@ export default class PollIndexController extends Controller {
   async reloadResults() {
     const { form } = this.model;
     await form.reload();
-    const questions = await form.get('closedQuestions');
-    const optionLists = await Promise.all(
-      questions.map((question) => question.get('options'))
-    );
-    await Promise.all(
-      optionLists
-        .flatMap((options) => options.toArray())
-        .map((option) => option.hasMany('answers').reload())
-    );
+    await loadOptionAnswers(form, { reload: true });
   }
 
   @action
