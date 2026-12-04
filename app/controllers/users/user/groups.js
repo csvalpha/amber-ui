@@ -27,7 +27,7 @@ export default class UsersShowGroupsController extends GroupMembershipsControlle
   @action
   selectFirstItem() {
     if (this.filteredModels.length > 0) {
-      this.transitionToRoute(
+      this.router.transitionTo(
         'groups.group',
         this.filteredModels.firstObject.group.get('id')
       );

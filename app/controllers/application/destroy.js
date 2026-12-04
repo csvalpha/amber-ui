@@ -29,9 +29,9 @@ export default class DestroyController extends EditController {
     // TODO: this does not quite work everywhere, because navigating back after
     //  the transition.
     if (this.destroyed) {
-      this.replaceRoute(...arguments);
+      this.router.replaceWith(...arguments);
     } else {
-      this.transitionToRoute(...arguments);
+      this.router.transitionTo(...arguments);
     }
   }
 }

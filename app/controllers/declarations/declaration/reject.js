@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class DeclarationRejectController extends Controller {
+  @service router;
   @service flashNotice;
   @service fetch;
 
@@ -62,7 +63,7 @@ export default class DeclarationRejectController extends Controller {
       );
     }
     if (isActive()) {
-      this.transitionToRoute('declarations.declaration', declaration.id);
+      this.router.transitionTo('declarations.declaration', declaration.id);
     }
   }
 }

@@ -31,9 +31,9 @@ export default class Response extends DirtySaveModel {
     return this.answersPromise
       .then(async (answers) => {
         await Promise.all(
-          (
-            await this.closedQuestionAnswers
-          ).map((closedQuestionAnswer) => closedQuestionAnswer.option)
+          (await this.closedQuestionAnswers).map(
+            (closedQuestionAnswer) => closedQuestionAnswer.option
+          )
         );
         answers.sort((answer1, answer2) =>
           answer1.option && answer2.option

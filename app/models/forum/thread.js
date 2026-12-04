@@ -2,7 +2,6 @@ import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { inject as service } from '@ember/service';
 import { isNone } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
-import { assign } from '@ember/polyfills';
 
 export default class Thread extends Model {
   @service store;
@@ -31,7 +30,10 @@ export default class Thread extends Model {
 
   async queryPostsPaged(params = null) {
     if (params) {
-      assign(params, { filter: { thread: this.id }, sort: 'created_at' });
+      Object.assign(params, {
+        filter: { thread: this.id },
+        sort: 'created_at',
+      });
       // eslint-disable-next-line no-undef
       this.pagingParams = structuredClone(params);
     } else {

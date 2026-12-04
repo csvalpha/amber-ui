@@ -7,6 +7,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class ActivateAccountController extends Controller {
+  @service router;
   @service fetch;
 
   @tracked errorMessage = null;
@@ -54,7 +55,7 @@ export default class ActivateAccountController extends Controller {
     if (response.ok) {
       this.successMessage = 'Wachtwoord is aangepast';
       later(() => {
-        this.transitionToRoute('login');
+        this.router.transitionTo('login');
       }, 2000);
     } else if (isNotFoundResponse(response)) {
       this.errorMessage = 'Token niet geldig, vraag een nieuwe aan';

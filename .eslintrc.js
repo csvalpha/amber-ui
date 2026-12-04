@@ -23,6 +23,9 @@ module.exports = {
     browser: true,
   },
   rules: {
+    // TODO: activate this. Added to the recommended config of
+    // eslint-plugin-ember 12, the existing code still uses @ember/runloop.
+    'ember/no-runloop': 'off',
     camelcase: ['error', { properties: 'always' }],
     'lines-between-class-members': [
       'error',
@@ -60,6 +63,14 @@ module.exports = {
       // test files
       files: ['tests/**/*-test.{js,ts}'],
       extends: ['plugin:qunit/recommended'],
+    },
+    {
+      // TODO: activate this. Rule added to the recommended config of
+      // eslint-plugin-qunit 8 that the existing tests do not follow yet.
+      files: ['tests/**/*.js'],
+      rules: {
+        'qunit/require-expect': 'off',
+      },
     },
   ],
 };

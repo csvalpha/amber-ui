@@ -5,6 +5,7 @@ import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 
 export default class GroupExportController extends Controller {
+  @service router;
   @service fetch;
   @service fileSaver;
 
@@ -172,6 +173,6 @@ export default class GroupExportController extends Controller {
       blob,
       'application/csv'
     );
-    this.transitionToRoute('groups.group', this.model);
+    this.router.transitionTo('groups.group', this.model);
   }
 }
