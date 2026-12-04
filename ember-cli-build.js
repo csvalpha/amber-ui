@@ -29,7 +29,6 @@ module.exports = function (defaults) {
     },
 
     'ember-bootstrap': {
-      exclude: ['bs-accordion', 'bs-carousel'],
       bootstrapVersion: 5,
       importBootstrapCSS: false,
     },
