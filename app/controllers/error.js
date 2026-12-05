@@ -1,6 +1,6 @@
 import Controller from '@ember/controller';
 import { scheduleOnce } from '@ember/runloop';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class ErrorController extends Controller {
   @service flashNotice;

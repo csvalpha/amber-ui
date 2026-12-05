@@ -1,4 +1,4 @@
-import Service, { inject as service } from '@ember/service';
+import Service, { service } from '@ember/service';
 import { later } from '@ember/runloop';
 import ENV from 'amber-ui/config/environment';
 import { tracked } from '@glimmer/tracking';

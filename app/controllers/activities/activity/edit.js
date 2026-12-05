@@ -2,7 +2,7 @@ import { ActivityCategories } from 'amber-ui/constants';
 import EditController from 'amber-ui/controllers/application/edit';
 import { action } from '@ember/object';
 import { isNone } from '@ember/utils';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { union } from 'amber-ui/utils/array-operations';
 
 export default class ActivityEditController extends EditController {

@@ -1,5 +1,5 @@
 import NewController from 'amber-ui/controllers/application/new';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class PhotoAlbumsNewController extends NewController {
   @service abilities;
