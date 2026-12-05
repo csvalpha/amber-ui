@@ -4,7 +4,7 @@ import Controller from '@ember/controller';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
 import { htmlSafe } from '@ember/template';
 import { isNone } from '@ember/utils';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { compare } from '@ember/utils';
 

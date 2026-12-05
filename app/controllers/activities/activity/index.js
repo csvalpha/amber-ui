@@ -1,6 +1,6 @@
 import Controller from '@ember/controller';
 import { isNone } from '@ember/utils';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class ActivityIndexController extends Controller {
   @service flashNotice;
