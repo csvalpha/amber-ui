@@ -19,8 +19,8 @@ export default class Response extends DirtySaveModel {
       this.openQuestionAnswers,
       this.closedQuestionAnswers,
     ]).then(([openQuestionAnswers, closedQuestionAnswers]) => [
-      ...openQuestionAnswers.toArray(),
-      ...closedQuestionAnswers.toArray(),
+      ...openQuestionAnswers,
+      ...closedQuestionAnswers,
     ]);
   }
 

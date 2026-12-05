@@ -60,8 +60,8 @@ export default class SessionService extends BaseSessionService {
         me: true,
         include: 'user_permissions',
       });
-      await user.firstObject.permissions; // Load the permissions
-      this.currentUser = user.firstObject;
+      await user[0].permissions; // Load the permissions
+      this.currentUser = user[0];
       Sentry.setUser({ id: this.currentUser?.id });
     }
   }

@@ -26,9 +26,7 @@ export default class OpenQuestionComponent extends Component {
   moveQuestionUp() {
     const index = this.form.get('sortedQuestions').indexOf(this.question);
     if (index > 0) {
-      const previousQuestion = this.form
-        .get('sortedQuestions')
-        .objectAt(index - 1);
+      const previousQuestion = this.form.get('sortedQuestions')[index - 1];
       this.switchPositions(this.question, previousQuestion);
     }
   }
@@ -37,7 +35,7 @@ export default class OpenQuestionComponent extends Component {
   moveQuestionDown() {
     const index = this.form.get('sortedQuestions').indexOf(this.question);
     if (index < this.form.get('sortedQuestions.length') - 1) {
-      const nextQuestion = this.form.get('sortedQuestions').objectAt(index + 1);
+      const nextQuestion = this.form.get('sortedQuestions')[index + 1];
       this.switchPositions(this.question, nextQuestion);
     }
   }

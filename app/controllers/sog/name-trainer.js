@@ -58,7 +58,7 @@ export default class SogNameTrainerController extends Controller {
   }
 
   get currentQuestion() {
-    return this.questions.objectAt(this.currentQuestionIndex - 1);
+    return this.questions[this.currentQuestionIndex - 1];
   }
 
   get progress() {
@@ -88,10 +88,12 @@ export default class SogNameTrainerController extends Controller {
     let memberships = await group.get('memberships');
 
     if (!this.showFormerMembers) {
-      memberships = memberships.filterBy('userIsCurrentlyMember', true);
+      memberships = memberships.filter(
+        (membership) => membership.userIsCurrentlyMember
+      );
     }
 
-    return await Promise.all(memberships.mapBy('user'));
+    return await Promise.all(memberships.map((membership) => membership.user));
   }
 
   @action

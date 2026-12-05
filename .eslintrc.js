@@ -26,6 +26,7 @@ module.exports = {
     // TODO: activate this. Added to the recommended config of
     // eslint-plugin-ember 12, the existing code still uses @ember/runloop.
     'ember/no-runloop': 'off',
+    'ember/no-array-prototype-extensions': 'error',
     camelcase: ['error', { properties: 'always' }],
     'lines-between-class-members': [
       'error',

@@ -31,7 +31,7 @@ export default class RecentPhotos extends Component {
     /* eslint-enable camelcase */
 
     const photos = [];
-    for (const comment of comments.toArray()) {
+    for (const comment of comments) {
       const photo = await comment.photo;
       if (photo && !photos.includes(photo)) photos.push(photo);
       if (photos.length === AMOUNT_OF_PHOTOS) break;

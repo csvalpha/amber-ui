@@ -20,7 +20,9 @@ export default class ClosedQuestionComponent extends ClosedQuestionBaseComponent
   }
 
   set selectedOptionId(value) {
-    const option = this.args.question.options.findBy('id', value);
+    const option = this.args.question.options.content?.find(
+      (option) => option.id === value
+    );
     this.args.answer.set('option', option);
   }
 }

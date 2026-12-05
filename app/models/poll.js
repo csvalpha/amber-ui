@@ -13,7 +13,7 @@ export default class Poll extends Model {
 
   // getters
   get question() {
-    return this.form.get('closedQuestions').firstObject;
+    return this.form.get('closedQuestions').content?.[0];
   }
 
   get currentUserCanRespond() {
@@ -44,7 +44,7 @@ export default class Poll extends Model {
   async loadResults() {
     const form = await this.form;
     const questions = await form.closedQuestions;
-    const options = await questions.firstObject.options;
+    const options = await questions[0].options;
     await Promise.all(
       options.map((option) => option.hasMany('answers').reload())
     );

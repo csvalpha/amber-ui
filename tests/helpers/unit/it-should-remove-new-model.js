@@ -5,7 +5,7 @@ export default function (assert, route, modelType) {
   assert.expect(1);
 
   // Get the initial amount of models.
-  const count = route.store.peekAll(modelType).get('length');
+  const count = route.store.peekAll(modelType).length;
   const model = route.model();
 
   run(() => {
@@ -18,7 +18,7 @@ export default function (assert, route, modelType) {
 
   // There should be no new model.
   assert.strictEqual(
-    route.store.peekAll(modelType).get('length'),
+    route.store.peekAll(modelType).length,
     count,
     `There should be no new ${modelType} in the store after deactivation`
   );

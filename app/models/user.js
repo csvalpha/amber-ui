@@ -5,6 +5,7 @@ import Model, { hasMany, attr } from '@ember-data/model';
 import { isEmpty } from '@ember/utils';
 import moment from 'moment';
 import { AvatarThumbFallback, AvatarFallback } from 'amber-ui/constants';
+import { compare } from '@ember/utils';
 
 export default class User extends Model {
   @service session;
@@ -138,7 +139,11 @@ export default class User extends Model {
   }
 
   hasPermission(name) {
-    return this.permissions.findBy('name', name) !== undefined;
+    return (
+      this.permissions.content?.some(
+        (permission) => permission.name === name
+      ) ?? false
+    );
   }
 
   get isCurrentUser() {
@@ -160,7 +165,11 @@ export default class User extends Model {
   }
 
   get sortedPhotos() {
-    return this.photos?.sortBy('exifDateTimeOriginal', 'createdAt');
+    return this.photos.content?.toSorted(
+      (a, b) =>
+        compare(a.exifDateTimeOriginal, b.exifDateTimeOriginal) ||
+        compare(a.createdAt, b.createdAt)
+    );
   }
 
   // Methods

@@ -25,8 +25,8 @@ export default class PhotoCommentsIndexController extends FilterableAndSortableC
       const routeOnEnterParam = this.routeOnEnterParam || 'id';
       this.router.transitionTo(
         this.routeOnEnter,
-        this.model.firstObject.photoAlbum,
-        this.model.firstObject[routeOnEnterParam]
+        this.model[0].photoAlbum,
+        this.model[0][routeOnEnterParam]
       );
     }
   }

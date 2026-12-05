@@ -7,7 +7,10 @@ export default class MultipleChoiceQuestionComponent extends ClosedQuestionBaseC
 
   // Used as model and property by ModelForm::CheckboxGroup
   get selectedOptionIds() {
-    return this.pendingOptionIds ?? this.args.answers.mapBy('option.id');
+    return (
+      this.pendingOptionIds ??
+      this.args.answers.map((answer) => answer.get('option.id'))
+    );
   }
 
   set selectedOptionIds(optionIds) {

@@ -30,7 +30,7 @@ export default class GroupIndexRoute extends AuthenticatedRoute {
     // This ensures all memberships and users are loaded
     if (this.abilities.can('show memberships')) {
       return group.get('memberships').then((memberships) => {
-        return all(memberships.mapBy('user'));
+        return all(memberships.map((membership) => membership.user));
       });
     }
   }

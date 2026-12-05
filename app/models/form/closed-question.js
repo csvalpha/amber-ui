@@ -1,5 +1,6 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { all } from 'rsvp';
+import { compare } from '@ember/utils';
 
 export default class ClosedQuestion extends Model {
   @attr question;
@@ -23,7 +24,11 @@ export default class ClosedQuestion extends Model {
   }
 
   get sortedOptions() {
-    return this.options.sortBy('position');
+    return (
+      this.options.content?.toSorted((a, b) =>
+        compare(a.position, b.position)
+      ) ?? []
+    );
   }
 
   // Methods

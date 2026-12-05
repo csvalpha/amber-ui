@@ -53,7 +53,7 @@ export default class FilterableAndSortableController extends Controller {
       const routeOnEnterParam = this.routeOnEnterParam || 'id';
       this.router.transitionTo(
         this.routeOnEnter,
-        this.model.firstObject[routeOnEnterParam]
+        this.model[0][routeOnEnterParam]
       );
     }
   }

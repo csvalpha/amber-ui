@@ -1,4 +1,3 @@
-import EmberArray, { A } from '@ember/array';
 import NewController from 'amber-ui/controllers/application/new';
 import { action } from '@ember/object';
 import { isInvalidResponse } from 'ember-fetch/errors';
@@ -12,9 +11,9 @@ export default class BatchNewController extends NewController {
   @tracked importFile = null;
   @tracked addToGroup = null;
   @tracked reviewing = false;
-  @tracked newUsers = A();
-  @tracked importErrors = A();
-  @tracked properties = A();
+  @tracked newUsers = [];
+  @tracked importErrors = [];
+  @tracked properties = [];
 
   successMessage = 'Gebruikers aanmaken gelukt!';
   cancelMessage = 'Gebruikers aanmaken geannuleerd.';
@@ -22,14 +21,14 @@ export default class BatchNewController extends NewController {
   successTransitionTarget = 'users';
   successTransitionModel = null;
 
-  validMimetypes = EmberArray.apply([
+  validMimetypes = [
     'text/csv',
     'application/vnd.oasis.opendocument.spreadsheet',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     'application/vnd.ms-excel.sheet.macroenabled.12',
-  ]);
+  ];
 
-  validExtensions = EmberArray.apply(['csv', 'ods', 'xlsx', 'xlsm']);
+  validExtensions = ['csv', 'ods', 'xlsx', 'xlsm'];
 
   get groups() {
     return this.store.findAll('group');
@@ -37,8 +36,8 @@ export default class BatchNewController extends NewController {
 
   @action
   fileLoaded(file) {
-    this.newUsers.clear();
-    this.importErrors.clear();
+    this.newUsers = [];
+    this.importErrors = [];
     this.importFile = file.data;
   }
 
@@ -51,26 +50,26 @@ export default class BatchNewController extends NewController {
     const json = await response.json();
 
     if (response.ok) {
-      this.newUsers.clear();
-      this.importErrors.clear();
+      this.newUsers = [];
+      this.importErrors = [];
 
       JSON.parse(json.users).forEach((jsonObject) => {
         this.properties = Object.keys(jsonObject);
-        this.newUsers.pushObject(jsonObject);
+        this.newUsers = [...this.newUsers, jsonObject];
       });
 
       if (json.errors && json.errors.user) {
         json.errors.user.forEach((jsonObject) => {
-          this.importErrors.pushObject(jsonObject);
+          this.importErrors = [...this.importErrors, jsonObject];
         });
       }
     } else if (isInvalidResponse(response)) {
-      this.newUsers.clear();
-      this.importErrors.clear();
+      this.newUsers = [];
+      this.importErrors = [];
 
       if (json.errors && json.errors.header) {
         json.errors.header.forEach((jsonObject) => {
-          this.importErrors.pushObject(jsonObject);
+          this.importErrors = [...this.importErrors, jsonObject];
         });
       }
     }

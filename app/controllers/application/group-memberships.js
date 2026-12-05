@@ -4,6 +4,8 @@ import { action } from '@ember/object';
 import { isBlank } from '@ember/utils';
 import moment from 'moment';
 import { tracked } from '@glimmer/tracking';
+import { get } from '@ember/object';
+import { compare } from '@ember/utils';
 
 export default class GroupMembershipsController extends Controller {
   @service router;
@@ -104,7 +106,9 @@ export default class GroupMembershipsController extends Controller {
   }
 
   sortModels(models) {
-    const sortedModels = models.sortBy(this.sortedAttribute);
+    const sortedModels = models.toSorted((a, b) =>
+      compare(get(a, this.sortedAttribute), get(b, this.sortedAttribute))
+    );
     return this.sortedAscending ? sortedModels : sortedModels.reverse();
   }
 }

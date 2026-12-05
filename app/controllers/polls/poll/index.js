@@ -6,6 +6,7 @@ import { htmlSafe } from '@ember/template';
 import { isNone } from '@ember/utils';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import { compare } from '@ember/utils';
 
 export default class PollIndexController extends Controller {
   @service flashNotice;
@@ -28,25 +29,22 @@ export default class PollIndexController extends Controller {
     const { options } = this.model.poll.question;
     const amountOfResponses = this.model.poll.form.get('amountOfResponses');
 
-    return options
-      .map((option) => {
-        // When multiple answers per user are allowed we need to divide by the total amount of users
-        // When only one answer is allowed we need to divided by the total amount of answers,
-        // which is equal to the total amount of users in that case
-        const percentage =
-          (option.get('sumOfAnswers') / amountOfResponses) * 100;
+    const results = options.map((option) => {
+      // When multiple answers per user are allowed we need to divide by the total amount of users
+      // When only one answer is allowed we need to divided by the total amount of answers,
+      // which is equal to the total amount of users in that case
+      const percentage = (option.get('sumOfAnswers') / amountOfResponses) * 100;
 
-        const roundedPercentage = percentage.toFixed();
+      const roundedPercentage = percentage.toFixed();
 
-        return EmberObject.create({
-          label: option.get('option'),
-          value: option.get('sumOfAnswers'),
-          percentage: roundedPercentage,
-          style: htmlSafe(`width: ${percentage}%`),
-        });
-      })
-      .sortBy('value')
-      .reverse();
+      return EmberObject.create({
+        label: option.get('option'),
+        value: option.get('sumOfAnswers'),
+        percentage: roundedPercentage,
+        style: htmlSafe(`width: ${percentage}%`),
+      });
+    });
+    return results.toSorted((a, b) => compare(a.value, b.value)).reverse();
   }
 
   @action
@@ -68,7 +66,9 @@ export default class PollIndexController extends Controller {
         this.errorMessage = error.message;
         if (
           error.errors &&
-          error.errors.isAny('source.pointer', '/data/relationships/user')
+          error.errors.some(
+            (e) => e.source?.pointer === '/data/relationships/user'
+          )
         ) {
           this.errorMessage =
             'Er is al een keuze gevonden, probeer eerst te refreshen, zie je dit formulier dan nog? Neem dan contact op met de ict-commissie.';

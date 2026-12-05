@@ -29,7 +29,7 @@ export default class UsersShowGroupsController extends GroupMembershipsControlle
     if (this.filteredModels.length > 0) {
       this.router.transitionTo(
         'groups.group',
-        this.filteredModels.firstObject.group.get('id')
+        this.filteredModels[0].group.get('id')
       );
     }
   }

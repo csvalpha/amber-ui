@@ -16,9 +16,9 @@ export default class PermissionsTableItemComponent extends Component {
   togglePermission(event) {
     const { modelPermissions, permission } = this.args;
     if (event.target.checked && !modelPermissions.includes(permission)) {
-      modelPermissions.pushObject(permission);
+      modelPermissions.push(permission);
     } else if (!event.target.checked && modelPermissions.includes(permission)) {
-      modelPermissions.removeObject(permission);
+      modelPermissions.splice(modelPermissions.indexOf(permission), 1);
     }
   }
 }

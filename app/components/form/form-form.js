@@ -10,7 +10,7 @@ export default class FormFormComponent extends Component {
 
   createQuestion(modelClass, fieldType) {
     const form = this.model;
-    const position = form.get('sortedQuestions.lastObject.position') + 1 || 0;
+    const position = form.get('sortedQuestions').at(-1)?.position + 1 || 0;
     this.store.createRecord(modelClass, {
       form,
       fieldType,

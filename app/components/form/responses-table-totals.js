@@ -2,9 +2,9 @@ import Component from '@glimmer/component';
 
 export default class ResponsesTableTotalsComponent extends Component {
   get amountOfVegetarians() {
-    return this.args.form
-      .get('responses')
-      .filterBy('user.vegetarian', true)
-      .filterBy('completed', true).length;
+    const responses = this.args.form.get('responses').content ?? [];
+    return responses.filter(
+      (response) => response.get('user.vegetarian') && response.completed
+    ).length;
   }
 }

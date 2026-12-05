@@ -22,7 +22,7 @@ export default class ErrorController extends Controller {
   }
 
   get status() {
-    const status = this.model.errors?.firstObject.status;
+    const status = this.model.errors?.[0]?.status;
     return status ? String(status) : status;
   }
 

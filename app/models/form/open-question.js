@@ -18,10 +18,13 @@ export default class OpenQuestion extends Model {
 
   get sumOfAnswers() {
     if (this.fieldType === 'number') {
-      const answers = this.answers.filterBy('completed', true);
-      return answers.mapBy('answer').reduce((a, b) => {
-        return parseFloat(a) + parseFloat(b);
-      }, 0);
+      const answers =
+        this.answers.content?.filter((answer) => answer.completed) ?? [];
+      return answers
+        .map((answer) => answer.answer)
+        .reduce((a, b) => {
+          return parseFloat(a) + parseFloat(b);
+        }, 0);
     }
 
     return null;

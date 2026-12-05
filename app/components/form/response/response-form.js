@@ -8,19 +8,24 @@ export default class FormResponseComponent extends Component {
   updateMultipleChoiceAnswers(question, optionIds) {
     setTimeout(() => {
       const answers = question.get('linkedAnswers');
-      const previousOptionIds = answers
-        .mapBy('option.id')
-        .rejectBy('isDeleted');
-      const removedOptionIds = previousOptionIds.reject((id) =>
-        optionIds.includes(id)
+      const previousOptionIds = answers.map((answer) =>
+        answer.get('option.id')
       );
-      const addedOptionIds = optionIds.reject((id) =>
-        previousOptionIds.includes(id)
+      const removedOptionIds = previousOptionIds.filter(
+        (id) => !optionIds.includes(id)
+      );
+      const addedOptionIds = optionIds.filter(
+        (id) => !previousOptionIds.includes(id)
       );
 
+      let linkedAnswers = [...answers];
       removedOptionIds.forEach((removedOptionId) => {
-        const removedAnswer = answers.findBy('option.id', removedOptionId);
-        answers.removeObject(removedAnswer);
+        const removedAnswer = answers.find(
+          (answer) => answer.get('option.id') === removedOptionId
+        );
+        linkedAnswers = linkedAnswers.filter(
+          (answer) => answer !== removedAnswer
+        );
         removedAnswer.deleteRecord();
       });
 
@@ -33,8 +38,9 @@ export default class FormResponseComponent extends Component {
           'form/closed-question-answer',
           { response: this.args.response, option }
         );
-        answers.push(addedAnswer);
+        linkedAnswers = [...linkedAnswers, addedAnswer];
       });
+      question.set('linkedAnswers', linkedAnswers);
     }, 10);
   }
 }

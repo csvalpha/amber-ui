@@ -1,5 +1,4 @@
 import EditController from 'amber-ui/controllers/application/edit';
-import EmberArray from '@ember/array';
 import { action } from '@ember/object';
 
 export default class CollectionsNewController extends EditController {
@@ -9,14 +8,14 @@ export default class CollectionsNewController extends EditController {
   cancelTransitionTarget = 'debit.collections';
   cancelTransitionModel = null;
 
-  validMimetypes = EmberArray.apply([
+  validMimetypes = [
     'text/csv',
     'application/vnd.oasis.opendocument.spreadsheet',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     'application/vnd.ms-excel.sheet.macroenabled.12',
-  ]);
+  ];
 
-  validExtensions = EmberArray.apply(['csv', 'ods', 'xlsx', 'xlsm']);
+  validExtensions = ['csv', 'ods', 'xlsx', 'xlsm'];
 
   @action
   fileLoaded(file) {

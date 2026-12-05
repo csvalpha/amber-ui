@@ -25,7 +25,7 @@ export default class Thread extends Model {
   pagingParams;
 
   get firstPost() {
-    return this.posts.get('firstObject');
+    return this.posts.content?.[0];
   }
 
   async queryPostsPaged(params = null) {

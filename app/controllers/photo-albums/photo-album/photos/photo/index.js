@@ -23,12 +23,12 @@ export default class PhotoIndexController extends Controller {
 
   advanceToPhoto(delta) {
     const photos = this.model.photoAlbum.get('sortedPhotos');
-    const length = photos.get('length');
+    const length = photos.length;
     const index = (photos.indexOf(this.model) + delta + length) % length;
     this.route;
     return this.router.replaceWith(
       'photo-albums.photo-album.photos.photo',
-      photos.objectAt(index)
+      photos[index]
     );
   }
 }

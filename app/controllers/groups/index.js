@@ -69,7 +69,7 @@ export default class GroupsIndexController extends FilterableAndSortableControll
   get selectedGroupKind() {
     return this.search
       ? 'zoekresultaten'
-      : this._selectedGroupKindOverride || this.groupKinds.firstObject;
+      : this._selectedGroupKindOverride || this.groupKinds[0];
   }
 
   set selectedGroupKind(value) {
