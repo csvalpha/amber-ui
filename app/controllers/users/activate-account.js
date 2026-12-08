@@ -3,7 +3,7 @@ import { action } from '@ember/object';
 import { isNotFoundResponse } from 'ember-fetch/errors';
 import { isNone } from '@ember/utils';
 import { later } from '@ember/runloop';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class ActivateAccountController extends Controller {

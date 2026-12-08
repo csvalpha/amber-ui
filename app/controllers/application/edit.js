@@ -1,7 +1,7 @@
 import Controller from '@ember/controller';
 import ModelSaveUtil from 'amber-ui/utils/model-save';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class EditController extends Controller {

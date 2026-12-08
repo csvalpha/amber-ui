@@ -1,7 +1,7 @@
 import NewController from 'amber-ui/controllers/application/new';
 import { action } from '@ember/object';
 import { isInvalidResponse } from 'ember-fetch/errors';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class BatchNewController extends NewController {
