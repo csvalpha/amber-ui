@@ -4152,26 +4152,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/util@npm:^1.13.5":
-  version: 1.13.5
-  resolution: "@embroider/util@npm:1.13.5"
-  dependencies:
-    "@embroider/macros": ^1.18.1
-    broccoli-funnel: ^3.0.5
-    ember-cli-babel: ^7.26.11
-  peerDependencies:
-    "@glint/environment-ember-loose": ^1.0.0
-    "@glint/template": ^1.0.0
-    ember-source: "*"
-  peerDependenciesMeta:
-    "@glint/environment-ember-loose":
-      optional: true
-    "@glint/template":
-      optional: true
-  checksum: 0c656f4f0256a48cbe843c423d4b3d57d7f5d372cbbb5953e4987d1758de10b9268e8efb92ebf16d2abc9da696377366eff098a87ba8cd3dd1dde990b85d482d
-  languageName: node
-  linkType: hard
-
 "@eslint-community/eslint-utils@npm:^4.1.2, @eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.4.0, @eslint-community/eslint-utils@npm:^4.5.0":
   version: 4.10.1
   resolution: "@eslint-community/eslint-utils@npm:4.10.1"
@@ -6444,7 +6424,7 @@ __metadata:
     ember-modifier: ^4.2.0
     ember-moment: ^11.1.0
     ember-pikaday: ^5.1.1
-    ember-power-select: ^8.12.2
+    ember-power-select: ^9.0.7
     ember-promise-helpers: ^2.0.0
     ember-qunit: ^8.1.0
     ember-resolver: ^12.0.1
@@ -10855,15 +10835,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-assign-helper@npm:^0.5.1":
-  version: 0.5.1
-  resolution: "ember-assign-helper@npm:0.5.1"
-  dependencies:
-    "@embroider/addon-shim": ^1.8.7
-  checksum: 2e77aad2a5258c837e3959fcd0b20ebc8ab832344d613b7d4c13194698d67baf6de20cf2ea26b3c8f2e508bf976043dbdc565ef722dd2b9845a4ae888dc90ef8
-  languageName: node
-  linkType: hard
-
 "ember-async-data@npm:^2.0.0":
   version: 2.0.1
   resolution: "ember-async-data@npm:2.0.1"
@@ -11849,7 +11820,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-element-helper@npm:^0.6.0 || ^0.7.0 || ^0.8.0, ember-element-helper@npm:^0.8.8":
+"ember-element-helper@npm:^0.6.0 || ^0.7.0 || ^0.8.0":
   version: 0.8.8
   resolution: "ember-element-helper@npm:0.8.8"
   dependencies:
@@ -12037,7 +12008,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.2.2, ember-modifier@npm:^4.3.0":
+"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.3.0":
   version: 4.3.0
   resolution: "ember-modifier@npm:4.3.0"
   dependencies:
@@ -12111,23 +12082,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-power-select@npm:^8.12.2":
-  version: 8.12.2
-  resolution: "ember-power-select@npm:8.12.2"
+"ember-power-select@npm:^9.0.7":
+  version: 9.0.7
+  resolution: "ember-power-select@npm:9.0.7"
   dependencies:
-    "@embroider/addon-shim": ^1.10.2
-    "@embroider/util": ^1.13.5
-    decorator-transforms: ^2.3.0
-    ember-assign-helper: ^0.5.1
-    ember-element-helper: ^0.8.8
-    ember-modifier: ^4.2.2
-    ember-truth-helpers: ^4.0.3 || ^5.0.0
+    "@embroider/addon-shim": ^1.11.0
+    decorator-transforms: ^2.4.0
+    ember-element-helper: ^1.0.0
+    ember-modifier: ^4.3.0
+    ember-truth-helpers: ^5.0.0
   peerDependencies:
-    "@ember/test-helpers": ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
-    "@glimmer/component": ^1.1.2 || ^2.0.0
-    ember-basic-dropdown: ^8.9.0
-    ember-concurrency: ^4.0.4 || ^5.1.0
-  checksum: d1e47403852eb8370e3401fdeb070ce3ea25f306175053cb5a8106654492cfd71bcc9526d3faba00c6b68ddac0d061c99041911843aec048ddb5fcc5797dc144
+    "@ember/test-helpers": ^5.7.0
+    "@glimmer/component": ^2.2.1
+    ember-basic-dropdown: ^9.0.1
+    ember-concurrency: ^5.3.0
+  checksum: 4d343e46e4e6bc10a16a1a1feed271527c97bb897eb3912e21ee32b3b821230cb9eecb34a11ec63d8dabbc9aa6252a22d6d6b529dea7a884c8807f3f5152bf7c
   languageName: node
   linkType: hard
 
@@ -12369,7 +12338,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-truth-helpers@npm:^4.0.3 || ^5.0.0, ember-truth-helpers@npm:^5.0.0":
+"ember-truth-helpers@npm:^5.0.0":
   version: 5.0.0
   resolution: "ember-truth-helpers@npm:5.0.0"
   dependencies:
