@@ -15,6 +15,13 @@ module.exports = function (defaults) {
 
     autoImport: {
       webpack: {
+        resolve: {
+          alias: {
+            // ember-bootstrap imports a file that @ember/test-helpers 5 no longer
+            // has. It is only a fallback in a try/catch, so resolve it to nothing.
+            '@ember/test-helpers/dom/get-root-element': false,
+          },
+        },
         plugins: [
           new MomentLocalesPlugin({
             localesToKeep: ['nl'],

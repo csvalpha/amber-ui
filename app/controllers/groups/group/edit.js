@@ -3,7 +3,7 @@ import { GroupKinds } from 'amber-ui/constants';
 import { action } from '@ember/object';
 import { all } from 'rsvp';
 import { capitalize } from '@ember/string';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class GroupEditController extends EditController {
   @service store;

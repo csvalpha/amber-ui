@@ -1,5 +1,5 @@
 import { ClosedQuestionTypes } from 'amber-ui/constants';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import OpenQuestionComponent from './open-question';
 import { action } from '@ember/object';
 
