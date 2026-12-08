@@ -1,6 +1,6 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
 import { isInvalidResponse } from 'ember-fetch/errors';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class CollectionSepaRoute extends AuthenticatedRoute {
   @service fetch;

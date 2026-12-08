@@ -1,6 +1,6 @@
 import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class Vacancy extends Ability {
   @service session;

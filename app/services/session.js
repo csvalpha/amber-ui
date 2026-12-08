@@ -1,4 +1,4 @@
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import BaseSessionService from 'ember-simple-auth/services/session';
 import Configuration from 'ember-simple-auth/configuration';
 import ApplicationSessionStore from 'amber-ui/session-stores/application';

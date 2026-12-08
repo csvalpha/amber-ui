@@ -1,7 +1,7 @@
 import { Ability } from 'ember-can';
 import { isNone } from '@ember/utils';
 import moment from 'moment';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class Post extends Ability {
   @service session;
