@@ -3603,6 +3603,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@codemod-utils/files@npm:^4.2.2":
+  version: 4.2.2
+  resolution: "@codemod-utils/files@npm:4.2.2"
+  dependencies:
+    glob: ^14.0.7
+  checksum: 01ef677cf99a4e910e686ac2f423d036a3d4fee39b3f893498ba23f9871e598ca8a8ee45149ccf012e7477259fbdd91d002b5723cd89ca0ff9033672a69ef8cc
+  languageName: node
+  linkType: hard
+
 "@csstools/css-calc@npm:^3.4.3":
   version: 3.4.4
   resolution: "@csstools/css-calc@npm:3.4.4"
@@ -3911,6 +3920,16 @@ __metadata:
   dependencies:
     ember-cli-babel: ^7.1.3
   checksum: 979075021ce824a263859dc236285b37afee98b1583060cfab9c3583a4888612155bb66a23a4f4d24ab0ca9f459b38a458d32f825f0df073ca38a7f6e0187dc1
+  languageName: node
+  linkType: hard
+
+"@ember-intl/utils@npm:^0.8.0":
+  version: 0.8.0
+  resolution: "@ember-intl/utils@npm:0.8.0"
+  dependencies:
+    "@codemod-utils/files": ^4.2.2
+    js-yaml: ^5.5.0
+  checksum: d96b523111e0ee275d47247834285a0d1e034f55743ddb5dd0efaa2940a45cf11fa073fe8fa04a58ccfb0a64b1c3f2e988aa321d0d6fae10a0213d1cd7390f50
   languageName: node
   linkType: hard
 
@@ -4228,12 +4247,37 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/ecma402-abstract@npm:1.5.2":
-  version: 1.5.2
-  resolution: "@formatjs/ecma402-abstract@npm:1.5.2"
+"@formatjs/fast-memoize@npm:3.1.8":
+  version: 3.1.8
+  resolution: "@formatjs/fast-memoize@npm:3.1.8"
+  checksum: 2d6a787ffa1ddb1be381983fd79eaf8a0c01ed4def499cab0bdf94b386a2027580f72e9e6934b16ac8b2aa8fb24bdb7839256414134c6a4fd71fdef5eceb06cc
+  languageName: node
+  linkType: hard
+
+"@formatjs/icu-messageformat-parser@npm:3.5.23":
+  version: 3.5.23
+  resolution: "@formatjs/icu-messageformat-parser@npm:3.5.23"
   dependencies:
-    tslib: ^2.0.1
-  checksum: 80fe1acc1aa752444d8e20110cd4e8ea8e4c180d48ac00c72bd2f5edd990c8cff60b61c8111bd5bdeb4b511afd801c903679db8b044ab5b0aa0b9014120c07f3
+    "@formatjs/icu-skeleton-parser": 2.1.13
+  checksum: 808e373b1cbbf39470c7debc86649ddf93657ae2865f8178e3f3f14eca15adf22f4f49f21060b5e33be4c14025526fcabc729437f1cb7b02d4bd25922b786f24
+  languageName: node
+  linkType: hard
+
+"@formatjs/icu-skeleton-parser@npm:2.1.13":
+  version: 2.1.13
+  resolution: "@formatjs/icu-skeleton-parser@npm:2.1.13"
+  checksum: ce89eb7159dbfdae6eed3de3f11bb54182be2a45548d4884bc00ca56001babd0ac5401e1336a25f96a1aea9a1b14adbafe5286130d743f820865eed30fbacde3
+  languageName: node
+  linkType: hard
+
+"@formatjs/intl@npm:^6.2.1":
+  version: 6.2.1
+  resolution: "@formatjs/intl@npm:6.2.1"
+  dependencies:
+    "@formatjs/fast-memoize": 3.1.8
+    "@formatjs/icu-messageformat-parser": 3.5.23
+    intl-messageformat: 12.2.1
+  checksum: bb65c31d6de735b99ae7132fbf5a8b17de66a4737b56c13d5e6c31b37104c160983feea0cc8d1c559ff99a1d1703c51f8c671a620cd729992bd2898f96fd2bc1
   languageName: node
   linkType: hard
 
@@ -4856,16 +4900,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mrmlnc/readdir-enhanced@npm:^2.2.1":
-  version: 2.2.1
-  resolution: "@mrmlnc/readdir-enhanced@npm:2.2.1"
-  dependencies:
-    call-me-maybe: ^1.0.1
-    glob-to-regexp: ^0.3.0
-  checksum: d3b82b29368821154ce8e10bef5ccdbfd070d3e9601643c99ea4607e56f3daeaa4e755dd6d2355da20762c695c1b0570543d9f84b48f70c211ec09c4aaada2e1
-  languageName: node
-  linkType: hard
-
 "@nicolo-ribaudo/eslint-scope-5-internals@npm:5.1.1-v1":
   version: 5.1.1-v1
   resolution: "@nicolo-ribaudo/eslint-scope-5-internals@npm:5.1.1-v1"
@@ -4906,13 +4940,6 @@ __metadata:
   version: 2.0.5
   resolution: "@nodelib/fs.stat@npm:2.0.5"
   checksum: 012480b5ca9d97bff9261571dbbec7bbc6033f69cc92908bc1ecfad0792361a5a1994bc48674b9ef76419d056a03efadfce5a6cf6dbc0a36559571a7a483f6f0
-  languageName: node
-  linkType: hard
-
-"@nodelib/fs.stat@npm:^1.1.2":
-  version: 1.1.3
-  resolution: "@nodelib/fs.stat@npm:1.1.3"
-  checksum: 318deab369b518a34778cdaa0054dd28a4381c0c78e40bbd20252f67d084b1d7bf9295fea4423de2c19ac8e1a34f120add9125f481b2a710f7068bcac7e3e305
   languageName: node
   linkType: hard
 
@@ -6438,7 +6465,7 @@ __metadata:
     ember-data: ~5.3.8
     ember-fetch: ^8.1.2
     ember-file-upload: ^10.1.0
-    ember-intl: ^5.7.2
+    ember-intl: ^9.4.2
     ember-keyboard-shortcuts: ^1.2.0
     ember-load-initializers: ^2.1.2
     ember-modifier: ^4.2.0
@@ -8121,18 +8148,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-merge-files@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "broccoli-merge-files@npm:0.8.0"
-  dependencies:
-    broccoli-plugin: ^1.3.0
-    fast-glob: ^2.2.6
-    lodash.defaults: ^4.2.0
-    p-event: ^2.3.1
-  checksum: 84994fdeb62b7b76a3b7f4213a2b4ddcc72a64ed110686d554c43376ccab624f25609b4086f9ecb2f2aa592bed289e2abdf065f1379df64c332ef4aeb7c2a173
-  languageName: node
-  linkType: hard
-
 "broccoli-merge-trees@npm:^2.0.0":
   version: 2.0.1
   resolution: "broccoli-merge-trees@npm:2.0.1"
@@ -9041,13 +9056,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"call-me-maybe@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "call-me-maybe@npm:1.0.1"
-  checksum: d19e9d6ac2c6a83fb1215718b64c5e233f688ebebb603bdfe4af59cde952df1f2b648530fab555bf290ea910d69d7d9665ebc916e871e0e194f47c2e48e4886b
-  languageName: node
-  linkType: hard
-
 "callsites@npm:^3.0.0, callsites@npm:^3.1.0":
   version: 3.1.0
   resolution: "callsites@npm:3.1.0"
@@ -9333,13 +9341,6 @@ __metadata:
     isobject: ^3.0.0
     static-extend: ^0.1.1
   checksum: be108900801e639e50f96a7e4bfa8867c753a7750a7603879f3981f8b0a89cba657497a2d5f40cd4ea557ff15d535a100818bb486baf6e26fe5d7872e75f1078
-  languageName: node
-  linkType: hard
-
-"cldr-core@npm:^36.0.0":
-  version: 36.0.0
-  resolution: "cldr-core@npm:36.0.0"
-  checksum: 41aec532261d855982dee138578b5ee2f744c630d858cc9461bbb2f22dc63becdd35704c7bd45cbc1984e3c957c53c862a66850c99af96683a96403ffadcc5eb
   languageName: node
   linkType: hard
 
@@ -10875,7 +10876,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-auto-import@npm:^1.5.3, ember-auto-import@npm:^1.6.0":
+"ember-auto-import@npm:^1.6.0":
   version: 1.12.1
   resolution: "ember-auto-import@npm:1.12.1"
   dependencies:
@@ -11543,7 +11544,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-typescript@npm:^4.0.0, ember-cli-typescript@npm:^4.1.0":
+"ember-cli-typescript@npm:^4.1.0":
   version: 4.2.1
   resolution: "ember-cli-typescript@npm:4.2.1"
   dependencies:
@@ -11966,40 +11967,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-intl@npm:^5.7.2":
-  version: 5.7.2
-  resolution: "ember-intl@npm:5.7.2"
+"ember-intl@npm:^9.4.2":
+  version: 9.4.2
+  resolution: "ember-intl@npm:9.4.2"
   dependencies:
-    broccoli-caching-writer: ^3.0.3
-    broccoli-funnel: ^3.0.3
-    broccoli-merge-files: ^0.8.0
-    broccoli-merge-trees: ^4.2.0
-    broccoli-source: ^3.0.0
-    broccoli-stew: ^3.0.0
-    calculate-cache-key-for-tree: ^2.0.0
-    cldr-core: ^36.0.0
-    ember-auto-import: ^1.5.3
-    ember-cli-babel: ^7.23.0
-    ember-cli-typescript: ^4.0.0
-    extend: ^3.0.2
-    fast-memoize: ^2.5.2
-    has-unicode: ^2.0.1
-    intl-messageformat: ^9.3.6
-    intl-messageformat-parser: ^6.0.5
-    js-yaml: ^3.13.1
-    json-stable-stringify: ^1.0.1
-    locale-emoji: ^0.3.0
-    lodash.castarray: ^4.4.0
-    lodash.last: ^3.0.0
-    lodash.omit: ^4.5.0
-    mkdirp: ^1.0.4
-    silent-error: ^1.1.1
+    "@ember-intl/utils": ^0.8.0
+    "@embroider/addon-shim": ^1.11.0
+    "@formatjs/intl": ^6.2.1
+    decorator-transforms: ^2.4.0
   peerDependencies:
-    typescript: ^4.0.0
+    "@ember/test-helpers": ^5.0.0
   peerDependenciesMeta:
-    typescript:
+    "@ember/test-helpers":
       optional: true
-  checksum: 75c5d4c96808c1ffa15d45b2f7baf0d0e4a3bc3404516f101db4afcb3900641e57fc6622844f54419e3034366c52bf955137a340777f2929b7e793346ab9df7d
+  checksum: f306ef30669234356458d0826b943f0d5a374b01c14c05974b739f8de23c0c34c0c0f5eb4d1cb611ff05517f796ba2152f2d29c9706afb0924e8f0ce60233600
   languageName: node
   linkType: hard
 
@@ -13338,7 +13319,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"extend@npm:^3.0.2, extend@npm:~3.0.0, extend@npm:~3.0.2":
+"extend@npm:~3.0.0, extend@npm:~3.0.2":
   version: 3.0.2
   resolution: "extend@npm:3.0.2"
   checksum: a50a8309ca65ea5d426382ff09f33586527882cf532931cb08ca786ea3146c0553310bda688710ff61d7668eba9f96b923fe1420cdf56a2c3eaf30fcab87b515
@@ -13414,20 +13395,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-glob@npm:^2.2.6":
-  version: 2.2.7
-  resolution: "fast-glob@npm:2.2.7"
-  dependencies:
-    "@mrmlnc/readdir-enhanced": ^2.2.1
-    "@nodelib/fs.stat": ^1.1.2
-    glob-parent: ^3.1.0
-    is-glob: ^4.0.0
-    merge2: ^1.2.3
-    micromatch: ^3.1.10
-  checksum: 304ccff1d437fcc44ae0168b0c3899054b92e0fd6af6ad7c3ccc82ab4ddd210b99c7c739d60ee3686da2aa165cd1a31810b31fd91f7c2a575d297342a9fc0534
-  languageName: node
-  linkType: hard
-
 "fast-glob@npm:^3.0.3":
   version: 3.2.11
   resolution: "fast-glob@npm:3.2.11"
@@ -13452,13 +13419,6 @@ __metadata:
   version: 2.0.6
   resolution: "fast-levenshtein@npm:2.0.6"
   checksum: 92cfec0a8dfafd9c7a15fba8f2cc29cd0b62b85f056d99ce448bbcd9f708e18ab2764bda4dd5158364f4145a7c72788538994f0d1787b956ef0d1062b0f7c24c
-  languageName: node
-  linkType: hard
-
-"fast-memoize@npm:^2.5.2":
-  version: 2.5.2
-  resolution: "fast-memoize@npm:2.5.2"
-  checksum: 79fa759719ba4eac7e8c22fb3b0eb3f18f4a31e218c00b1eb4a5b53c5781921133a6b84472d59ec5a6ea8f26ad57b43cd99a350c0547ccce51489bc9a5f0b28d
   languageName: node
   linkType: hard
 
@@ -14539,13 +14499,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob-to-regexp@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "glob-to-regexp@npm:0.3.0"
-  checksum: d34b3219d860042d508c4893b67617cd16e2668827e445ff39cff9f72ef70361d3dc24f429e003cdfb6607c75c9664b8eadc41d2eeb95690af0b0d3113c1b23b
-  languageName: node
-  linkType: hard
-
 "glob@npm:^13.0.6":
   version: 13.0.7
   resolution: "glob@npm:13.0.7"
@@ -14565,6 +14518,17 @@ __metadata:
     minipass: ^7.1.3
     path-scurry: ^3.0.0
   checksum: f60902e5e5933501f8caf7c828519408cda386eff47e74e8d685c46f488b8d87109c4b6017a1c80a965be9d1c586cc537f4d7ced152ddb97f831c0ce496cb5c1
+  languageName: node
+  linkType: hard
+
+"glob@npm:^14.0.7":
+  version: 14.0.8
+  resolution: "glob@npm:14.0.8"
+  dependencies:
+    minimatch: ^11.0.8
+    minipass: ^7.1.3
+    path-scurry: ^3.0.0
+  checksum: da850589e47bb9b7f8b4bac6e86b74db6aef1ef3ae2e889295141a7704c6e129dd1c4a823b82e9a70f0b253d9c120e6ad42324e1f79428043d88eedc8fd4b021
   languageName: node
   linkType: hard
 
@@ -15743,24 +15707,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-messageformat-parser@npm:6.3.2, intl-messageformat-parser@npm:^6.0.5":
-  version: 6.3.2
-  resolution: "intl-messageformat-parser@npm:6.3.2"
+"intl-messageformat@npm:12.2.1":
+  version: 12.2.1
+  resolution: "intl-messageformat@npm:12.2.1"
   dependencies:
-    "@formatjs/ecma402-abstract": 1.5.2
-    tslib: ^2.0.1
-  checksum: 39ec58e7fe7c67943894e5396a66b1aa9334c53b91ee33de2496925cabbb92eecdffbf66757c2d062c12d86edb2e0db89db03924f712dd0d263c99d27ca0f2b9
-  languageName: node
-  linkType: hard
-
-"intl-messageformat@npm:^9.3.6":
-  version: 9.4.7
-  resolution: "intl-messageformat@npm:9.4.7"
-  dependencies:
-    fast-memoize: ^2.5.2
-    intl-messageformat-parser: 6.3.2
-    tslib: ^2.0.1
-  checksum: a17385ae1aeab04f0afdef4bd3daf1de5a1fbe09c5c83ef720c678d9bdddcbda7e51d9ddbf90ff22e20d8a7dfec5ad1cec7184c04c558843f4ffc9858a17ddc8
+    "@formatjs/fast-memoize": 3.1.8
+    "@formatjs/icu-messageformat-parser": 3.5.23
+  checksum: 4210525fa371f59a57535fc83f6bf5d79b71e9c6561193ff7ed906c873a09c2d3b74d63c485c7d0531395532f666d2171536403c0b886554cd79feb77b42a284
   languageName: node
   linkType: hard
 
@@ -16592,6 +16545,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-yaml@npm:^5.5.0":
+  version: 5.5.1
+  resolution: "js-yaml@npm:5.5.1"
+  dependencies:
+    argparse: ^3.0.3
+  bin:
+    js-yaml: bin/js-yaml.mjs
+  checksum: 3189066652203f1a9243c0b4c28a1b7e83ae74b5b8640eda9d2bad31a3150f178bf1f9a90527aae763baee6d2554133824ed47b4a30d8834b859cc08c4410b6d
+  languageName: node
+  linkType: hard
+
 "jsbn@npm:~0.1.0":
   version: 0.1.1
   resolution: "jsbn@npm:0.1.1"
@@ -17013,13 +16977,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"locale-emoji@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "locale-emoji@npm:0.3.0"
-  checksum: 0e253dc9f93e836726f0c8526f81ad87e94aa4772a56026c3891b07f1882db60d347fe5d7d532209c6a4a5f81ecc40a5e13641b7978da6ee81a9898217501ac8
-  languageName: node
-  linkType: hard
-
 "locate-character@npm:^2.0.5":
   version: 2.0.5
   resolution: "locate-character@npm:2.0.5"
@@ -17149,13 +17106,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.castarray@npm:^4.4.0":
-  version: 4.4.0
-  resolution: "lodash.castarray@npm:4.4.0"
-  checksum: fca8c7047e0ae2738b0b2503fb00157ae0ff6d8a1b716f87ed715b22560e09de438c75b65e01a7e44ceb41c5b31dce2eb576e46db04beb9c699c498e03cbd00f
-  languageName: node
-  linkType: hard
-
 "lodash.clonedeep@npm:~4.5.0":
   version: 4.5.0
   resolution: "lodash.clonedeep@npm:4.5.0"
@@ -17167,13 +17117,6 @@ __metadata:
   version: 4.0.8
   resolution: "lodash.debounce@npm:4.0.8"
   checksum: a3f527d22c548f43ae31c861ada88b2637eb48ac6aa3eb56e82d44917971b8aa96fbb37aa60efea674dc4ee8c42074f90f7b1f772e9db375435f6c83a19b3bc6
-  languageName: node
-  linkType: hard
-
-"lodash.defaults@npm:^4.2.0":
-  version: 4.2.0
-  resolution: "lodash.defaults@npm:4.2.0"
-  checksum: 84923258235592c8886e29de5491946ff8c2ae5c82a7ac5cddd2e3cb697e6fbdfbbb6efcca015795c86eec2bb953a5a2ee4016e3735a3f02720428a40efbb8f1
   languageName: node
   linkType: hard
 
@@ -17205,13 +17148,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.last@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "lodash.last@npm:3.0.0"
-  checksum: 7e0a2d5abf8e30fa7662cfbf14666883cb7b021e478baa0fec3a9ad74619cfeef12a8cc57d3641c64916247defe69052228bbb61daad441782a927f8b92f27e8
-  languageName: node
-  linkType: hard
-
 "lodash.memoize@npm:^4.1.2":
   version: 4.1.2
   resolution: "lodash.memoize@npm:4.1.2"
@@ -17226,7 +17162,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.omit@npm:^4.1.0, lodash.omit@npm:^4.5.0":
+"lodash.omit@npm:^4.1.0":
   version: 4.5.0
   resolution: "lodash.omit@npm:4.5.0"
   checksum: 434645e49fe84ab315719bd5a9a3a585a0f624aa4160bc09157dd041a414bcc287c15840365c1379476a3f3eda41fbe838976c3f7bdecbbf4c5478e86c471a30
@@ -17990,6 +17926,16 @@ __metadata:
     "@isaacs/nonrecursive-glob-match": ^1.1.0
     brace-expansion: ^5.0.12
   checksum: c12a786e198c10097a72881417db5f115b90f545d36260c2aef5fb72886d42e21ddb66cbeed8839ff40f90c534ba9cd00698c223f84f7887913d088975e7caa2
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^11.0.8":
+  version: 11.0.11
+  resolution: "minimatch@npm:11.0.11"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": ^1.1.0
+    brace-expansion: ^5.0.12
+  checksum: edd7944bbe35a3e88ecefe79ece2e91bc47763cd253ca6e4b5f82aecf4a07fecae358c616ac2e9935d2b2c12d08325b12dbeba33e3ea81548855a5c3a1159ca0
   languageName: node
   linkType: hard
 
@@ -19534,15 +19480,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"p-event@npm:^2.3.1":
-  version: 2.3.1
-  resolution: "p-event@npm:2.3.1"
-  dependencies:
-    p-timeout: ^2.0.1
-  checksum: 7f973c4c001045bcd561202fc1b2bdf9e148182bb28a7bafa8e7b2ebfaf71a4f9ba91554222040d364290e707e3ebbb049122b8eda9d2aac413b4cf8de0b79ff
-  languageName: node
-  linkType: hard
-
 "p-finally@npm:^1.0.0":
   version: 1.0.0
   resolution: "p-finally@npm:1.0.0"
@@ -19640,15 +19577,6 @@ __metadata:
   version: 3.0.0
   resolution: "p-reduce@npm:3.0.0"
   checksum: 387de355e906c07159d5e6270f3b58b7c7c7349ec7294ba0a9cff2a2e2faa8c602b841b079367685d3fa166a3ee529db7aaa73fadc936987c35e90f0ba64d955
-  languageName: node
-  linkType: hard
-
-"p-timeout@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "p-timeout@npm:2.0.1"
-  dependencies:
-    p-finally: ^1.0.0
-  checksum: 9205a661173f03adbeabda8e02826de876376b09c99768bdc33e5b25ae73230e3ac00e520acedbe3cf05fbd3352fb02efbd3811a9a021b148fb15eb07e7accac
   languageName: node
   linkType: hard
 
@@ -24047,7 +23975,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tslib@npm:^2.0.1, tslib@npm:^2.0.3, tslib@npm:^2.1.0":
+"tslib@npm:^2.0.3, tslib@npm:^2.1.0":
   version: 2.3.1
   resolution: "tslib@npm:2.3.1"
   checksum: de17a98d4614481f7fcb5cd53ffc1aaf8654313be0291e1bfaee4b4bb31a20494b7d218ff2e15017883e8ea9626599b3b0e0229c18383ba9dce89da2adf15cb9
