@@ -21,6 +21,7 @@ First time on Node 24: `nvm install && corepack enable` (gives `yarn` 3.5.1), th
 5. Don't add packages unless they have real benefit (student-maintained, avoid bloat)
 6. Octane only: Glimmer components, native classes, `@tracked`, `@action`, `@service`
 7. No deprecations: the test log must stay free of deprecations from app code
+8. Don't over-abstract: write code inline where it is used; add a util, service or base class only when several places share real logic
 
 ## Linting
 ESLint: `.eslintrc.js` (eslint:recommended, ember/recommended, prettier, qunit/recommended for tests)
@@ -412,4 +413,5 @@ ember-data / WarpDrive (`@warp-drive/legacy`, `@warp-drive/ember`), ember-simple
 - Use single quotes in JS and templates (Prettier + template lint)
 - Use attribute names in camelCase, the serializer maps them to snake_case for amber-api
 - Keep logic out of templates, use getters on the component/model
+- Don't wrap one-liners in a helper (e.g. `isInvalidResponse(response)`): write `response.status === 422`; a helper used by one file stays private in that file
 - Mock a DELETE in Mirage with `new Response(204)`, not `{}` (an empty object is not valid JSON:API)
