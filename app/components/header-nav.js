@@ -49,14 +49,9 @@ export default class HeaderNav extends Component {
 
   @action
   toggleLocale() {
-    const { locale } = this.intl;
-    if (locale[0] === 'nl') {
-      this.intl.locale = 'en';
-      this.localStorage.setItem('locale', 'en-');
-    } else {
-      this.intl.locale = 'nl';
-      this.localStorage.setItem('locale', 'nl');
-    }
+    const locale = this.intl.primaryLocale === 'nl' ? 'en' : 'nl';
+    this.intl.setLocale(locale);
+    this.localStorage.setItem('locale', locale);
   }
 
   @action
