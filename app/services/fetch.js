@@ -1,6 +1,6 @@
 import Service, { service } from '@ember/service';
 import ENV from 'amber-ui/config/environment';
-import { fetch as basefetch } from 'fetch';
+import { waitForPromise } from '@ember/test-waiters';
 
 export default class FetchService extends Service {
   @service session;
@@ -12,9 +12,14 @@ export default class FetchService extends Service {
       args.headers = {};
     }
 
-    args.headers.Authorization = this.authorizationHeader();
+    const authorization = this.authorizationHeader();
+    if (authorization) {
+      args.headers.Authorization = authorization;
+    }
 
-    return basefetch(url, args);
+    // The waiter makes tests wait for the request, like settled() does for
+    // ember-data requests.
+    return waitForPromise(fetch(url, args));
   }
 
   post(url, args = {}) {

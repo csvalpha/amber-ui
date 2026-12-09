@@ -1,6 +1,6 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isNotFoundResponse } from 'ember-fetch/errors';
+import { isNotFoundResponse } from 'amber-ui/utils/fetch-errors';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 

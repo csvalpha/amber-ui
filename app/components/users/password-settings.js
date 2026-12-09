@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { isInvalidResponse } from 'ember-fetch/errors';
+import { isInvalidResponse } from 'amber-ui/utils/fetch-errors';
 
 export default class UsersPasswordSettingsComponent extends Component {
   @service fetch;
