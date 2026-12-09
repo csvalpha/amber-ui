@@ -35,7 +35,7 @@ Exceptions: Must explain why in a comment in the config file
 Models: `app/models/**/*.js` extend `Model` from `@ember-data/model`
 Adapters/serializers: `app/adapters/*.js`, `app/serializers/*.js` (JSON:API, snake_case keys and namespaced types for amber-api)
 Store: `app/services/store.js` (see "How the store works")
-Other requests: `this.fetch.fetch/post/patch(path)` from `app/services/fetch.js` (native fetch with the API host, token and a test waiter), status checks in `app/utils/fetch-errors.js`
+Other requests: `this.fetch.fetch/post/patch(path)` from `app/services/fetch.js` (native fetch with the API host, token and a test waiter), check `response.status` yourself
 Screen size: `this.media.isMobile` from `app/services/media.js` (breakpoints in `app/breakpoints.js`, `setBreakpoint` from `tests/helpers/media` in tests)
 Abilities: `app/abilities/**/*.js` extend `Ability` from `ember-can` (permissions from amber-api)
 Routes: `app/routes/**` extend `AuthenticatedRoute` / `ApplicationRoute` from `amber-ui/routes/application/application`

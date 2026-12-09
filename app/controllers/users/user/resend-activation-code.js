@@ -1,6 +1,5 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isNotFoundResponse } from 'amber-ui/utils/fetch-errors';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
@@ -18,7 +17,7 @@ export default class UserResendActivationCodeController extends Controller {
     );
     if (response.ok) {
       this.router.transitionTo('users.user', this.model);
-    } else if (isNotFoundResponse(response)) {
+    } else if (response.status === 404) {
       this.errorMessage = 'Deze gebruiker is al geactiveerd!';
     } else {
       this.errorMessage = 'Er is wat fout gegaan.';

@@ -4,8 +4,22 @@ import Model, { hasMany, attr } from '@ember-data/model';
 import { isEmpty } from '@ember/utils';
 import moment from 'moment';
 import { AvatarThumbFallback, AvatarFallback } from 'amber-ui/constants';
-import escapeExpression from 'amber-ui/utils/escape-expression';
 import { compare } from '@ember/utils';
+
+const htmlEscapes = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#x27;',
+  '`': '&#x60;',
+  '=': '&#x3D;',
+};
+
+// Escapes a name part before it goes into the htmlSafe full name below.
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"'`=]/g, (char) => htmlEscapes[char]);
+}
 
 export default class User extends Model {
   @service session;
@@ -100,18 +114,18 @@ export default class User extends Model {
   }
 
   _fullNameWithNickname(markdown = false) {
-    let name = `${escapeExpression(this.firstName)}`;
+    let name = escapeHtml(this.firstName);
 
     if (this.nickname !== null) {
-      if (markdown) name += ` *${escapeExpression(this.nickname)}*`;
-      else name += ` <i>${escapeExpression(this.nickname)}</i>`;
+      if (markdown) name += ` *${escapeHtml(this.nickname)}*`;
+      else name += ` <i>${escapeHtml(this.nickname)}</i>`;
     }
 
     if (this.lastNamePrefix !== null) {
-      name += ` ${escapeExpression(this.lastNamePrefix)}`;
+      name += ` ${escapeHtml(this.lastNamePrefix)}`;
     }
 
-    return htmlSafe(`${name} ${escapeExpression(this.lastName)}`);
+    return htmlSafe(`${name} ${escapeHtml(this.lastName)}`);
   }
 
   get age() {

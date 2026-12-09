@@ -1,6 +1,5 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isInvalidResponse } from 'amber-ui/utils/fetch-errors';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
@@ -22,7 +21,7 @@ export default class MailModerationRejectController extends Controller {
       this.flashNotice.sendSuccess('Mail moderatie afgewezen!');
       this.model.unloadRecord();
       this.router.transitionTo('mail-moderations');
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       const json = await response.json();
       this.errorMessage = json.error;
     }

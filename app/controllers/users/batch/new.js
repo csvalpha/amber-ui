@@ -1,6 +1,5 @@
 import NewController from 'amber-ui/controllers/application/new';
 import { action } from '@ember/object';
-import { isInvalidResponse } from 'amber-ui/utils/fetch-errors';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
@@ -63,7 +62,7 @@ export default class BatchNewController extends NewController {
           this.importErrors = [...this.importErrors, jsonObject];
         });
       }
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       this.newUsers = [];
       this.importErrors = [];
 

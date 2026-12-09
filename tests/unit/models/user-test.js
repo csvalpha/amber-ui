@@ -52,6 +52,18 @@ module('Unit | Model | user', function (hooks) {
     );
   });
 
+  test('User#fullNameWithNickname escapes all HTML characters', function (assert) {
+    user.firstName = `<a href="x" title='y'>&\`=</a>`;
+    user.nickname = null;
+    user.lastNamePrefix = null;
+    user.lastName = undefined;
+
+    assert.strictEqual(
+      user.fullNameWithNickname.toString(),
+      '&lt;a href&#x3D;&quot;x&quot; title&#x3D;&#x27;y&#x27;&gt;&amp;&#x60;&#x3D;&lt;/a&gt; '
+    );
+  });
+
   test('User#age', function (assert) {
     assert.expect(4);
     run(() => {
