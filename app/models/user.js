@@ -1,10 +1,10 @@
-import Ember from 'ember';
 import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import Model, { hasMany, attr } from '@ember-data/model';
 import { isEmpty } from '@ember/utils';
 import moment from 'moment';
 import { AvatarThumbFallback, AvatarFallback } from 'amber-ui/constants';
+import escapeExpression from 'amber-ui/utils/escape-expression';
 import { compare } from '@ember/utils';
 
 export default class User extends Model {
@@ -100,19 +100,18 @@ export default class User extends Model {
   }
 
   _fullNameWithNickname(markdown = false) {
-    let escape = Ember.Handlebars.Utils.escapeExpression;
-    let name = `${escape(this.firstName)}`;
+    let name = `${escapeExpression(this.firstName)}`;
 
     if (this.nickname !== null) {
-      if (markdown) name += ` *${escape(this.nickname)}*`;
-      else name += ` <i>${escape(this.nickname)}</i>`;
+      if (markdown) name += ` *${escapeExpression(this.nickname)}*`;
+      else name += ` <i>${escapeExpression(this.nickname)}</i>`;
     }
 
     if (this.lastNamePrefix !== null) {
-      name += ` ${escape(this.lastNamePrefix)}`;
+      name += ` ${escapeExpression(this.lastNamePrefix)}`;
     }
 
-    return htmlSafe(`${name} ${escape(this.lastName)}`);
+    return htmlSafe(`${name} ${escapeExpression(this.lastName)}`);
   }
 
   get age() {

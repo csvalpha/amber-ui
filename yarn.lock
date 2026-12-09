@@ -5409,7 +5409,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@warp-drive/ember@npm:5.8.2":
+"@warp-drive/ember@npm:5.8.2, @warp-drive/ember@npm:~5.8.2":
   version: 5.8.2
   resolution: "@warp-drive/ember@npm:5.8.2"
   dependencies:
@@ -5425,7 +5425,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@warp-drive/json-api@npm:5.8.2":
+"@warp-drive/json-api@npm:5.8.2, @warp-drive/json-api@npm:~5.8.2":
   version: 5.8.2
   resolution: "@warp-drive/json-api@npm:5.8.2"
   dependencies:
@@ -5438,7 +5438,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@warp-drive/legacy@npm:5.8.2":
+"@warp-drive/legacy@npm:5.8.2, @warp-drive/legacy@npm:~5.8.2":
   version: 5.8.2
   resolution: "@warp-drive/legacy@npm:5.8.2"
   dependencies:
@@ -5454,7 +5454,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@warp-drive/utilities@npm:5.8.2":
+"@warp-drive/utilities@npm:5.8.2, @warp-drive/utilities@npm:~5.8.2":
   version: 5.8.2
   resolution: "@warp-drive/utilities@npm:5.8.2"
   dependencies:
@@ -6120,6 +6120,10 @@ __metadata:
     "@glimmer/component": ^2.0.0
     "@glimmer/tracking": ^1.1.2
     "@sentry/ember": ^11.21.0
+    "@warp-drive/ember": ~5.8.2
+    "@warp-drive/json-api": ~5.8.2
+    "@warp-drive/legacy": ~5.8.2
+    "@warp-drive/utilities": ~5.8.2
     bootstrap: ^5.2.3
     broccoli-asset-rev: ^3.0.0
     ember-async-data: ^2.0.0

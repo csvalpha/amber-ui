@@ -48,10 +48,18 @@ module.exports = function (defaults) {
       useSessionSetupMethod: true,
     },
 
+    // WarpDrive build config: deprecations the app has resolved. Setting one to
+    // false removes the deprecated code path, so using it fails in tests.
     emberData: {
       deprecations: {
         // The store service no longer extends EmberObject
         DEPRECATE_STORE_EXTENDS_EMBER_OBJECT: false,
+        // Reactivity comes from `import '@warp-drive/ember/install'` in app.js
+        DEPRECATE_TRACKING_PACKAGE: false,
+        // pluralize comes from @warp-drive/utilities/string
+        DEPRECATE_EMBER_INFLECTOR: false,
+        // Request methods are opted into explicitly in services/store.js
+        ENABLE_LEGACY_REQUEST_METHODS: false,
       },
     },
 

@@ -36,6 +36,22 @@ module('Unit | Model | user', function (hooks) {
     });
   });
 
+  test('User#fullNameWithNickname escapes the name parts', function (assert) {
+    user.firstName = 'Henk';
+    user.nickname = '<b>HdV</b>';
+    user.lastNamePrefix = 'de';
+    user.lastName = 'Vries';
+
+    assert.strictEqual(
+      user.fullNameWithNickname.toString(),
+      'Henk <i>&lt;b&gt;HdV&lt;/b&gt;</i> de Vries'
+    );
+    assert.strictEqual(
+      user.fullNameWithNicknameMd.toString(),
+      'Henk *&lt;b&gt;HdV&lt;/b&gt;* de Vries'
+    );
+  });
+
   test('User#age', function (assert) {
     assert.expect(4);
     run(() => {
