@@ -4939,172 +4939,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/ember@npm:^3.16.5":
-  version: 3.16.14
-  resolution: "@types/ember@npm:3.16.14"
-  dependencies:
-    "@types/ember__application": ^3
-    "@types/ember__array": ^3
-    "@types/ember__component": ^3
-    "@types/ember__controller": ^3
-    "@types/ember__debug": ^3
-    "@types/ember__engine": ^3
-    "@types/ember__error": ^3
-    "@types/ember__object": ^3
-    "@types/ember__polyfills": ^3
-    "@types/ember__routing": ^3
-    "@types/ember__runloop": ^3
-    "@types/ember__service": ^3
-    "@types/ember__string": ^2
-    "@types/ember__template": ^3
-    "@types/ember__test": ^3
-    "@types/ember__utils": ^3
-    "@types/rsvp": "*"
-  checksum: e046ba24dc52c0d7411677b3b7e185116c41babf1bbb8711fcc388bd1a1e844f4527da9bc9a0270be156cddfa42478e22ae3b8da13cae44f1b1cbb24c977b7a0
-  languageName: node
-  linkType: hard
-
-"@types/ember__application@npm:^3":
-  version: 3.16.10
-  resolution: "@types/ember__application@npm:3.16.10"
-  dependencies:
-    "@types/ember__engine": ^3
-    "@types/ember__object": ^3
-    "@types/ember__routing": ^3
-  checksum: 8b95710a5c9c8f8582f10b59f95d20ccfb859d6f6362b93a371c74f586ac3f9cd4868c1554b8fde7ac772a097df6276625648558df53a9ce2567bcc4e7ec564b
-  languageName: node
-  linkType: hard
-
-"@types/ember__array@npm:^3":
-  version: 3.16.11
-  resolution: "@types/ember__array@npm:3.16.11"
-  dependencies:
-    "@types/ember__object": ^3
-  checksum: 2d52cdfc958d896a0a3a8d5c30e65c30fa9780f7fd44ea319ff8dbe5f461cbcd2730e29583d63386199e7906f62be3a0a3c4b9fc8fded3d9c307271b6b04b3e6
-  languageName: node
-  linkType: hard
-
-"@types/ember__component@npm:^3":
-  version: 3.16.14
-  resolution: "@types/ember__component@npm:3.16.14"
-  dependencies:
-    "@types/ember__object": ^3
-    "@types/jquery": "*"
-  checksum: 027aa2eb7efa175a912b048a0add9bbae3d7a0f42187149b847c1e8f80be4d8d6aa48151f6ae1eebbf8150b29cc3f0a2783b70cb8483e01b2f73f7c0c6afa1dc
-  languageName: node
-  linkType: hard
-
-"@types/ember__controller@npm:^3":
-  version: 3.16.14
-  resolution: "@types/ember__controller@npm:3.16.14"
-  dependencies:
-    "@types/ember__object": ^3
-  checksum: 3f3f30e4b5a73c09861cf54cc6ba8c9b2eae5ac8ceb638afcd4d05330abd06610c14147fef4f768e4d1878bec874774f55a83aba69988dbb5e48a15d44960356
-  languageName: node
-  linkType: hard
-
-"@types/ember__debug@npm:^3":
-  version: 3.16.12
-  resolution: "@types/ember__debug@npm:3.16.12"
-  dependencies:
-    "@types/ember__engine": ^3
-    "@types/ember__object": ^3
-  checksum: 158550dd940aec506d7934f9df6cd192434020debe8e3321f9860cc36361432180960d1793beb4eee11e24548c84d6ca63ca15e532e35b1a917ceb4d44adc489
-  languageName: node
-  linkType: hard
-
-"@types/ember__engine@npm:^3":
-  version: 3.16.9
-  resolution: "@types/ember__engine@npm:3.16.9"
-  dependencies:
-    "@types/ember__object": ^3
-  checksum: 39de78a7550e905132b30c4b440a6d1b2522abba332cf0b8ab1c9d1034e1d3bcd225e9a7f661baa4a96611e9b41b296595943d7091dd186339e8ab58c3c84a0e
-  languageName: node
-  linkType: hard
-
-"@types/ember__error@npm:^3":
-  version: 3.16.6
-  resolution: "@types/ember__error@npm:3.16.6"
-  checksum: e5ca75ca6c44d900575beec83da03d231d2376829c4ff79b3a03310552dabd1069a4adf9277c4a4d94d429a49d76686a7610fa05b13463d99047084c42b1090e
-  languageName: node
-  linkType: hard
-
-"@types/ember__object@npm:^3":
-  version: 3.12.13
-  resolution: "@types/ember__object@npm:3.12.13"
-  dependencies:
-    "@types/rsvp": "*"
-  checksum: 6c2c9761dd16f7229ba757633940fc69af7287d025cac65ed3b8f9c98c99ff2d061c4e8b23f3f4a9b03e7a1ece7e7ba825f69467558c722cf719965a393e1eea
-  languageName: node
-  linkType: hard
-
-"@types/ember__polyfills@npm:^3":
-  version: 3.12.7
-  resolution: "@types/ember__polyfills@npm:3.12.7"
-  checksum: 8556e2bbc134f2ac79cbaf58aada9aaedad75856cff228ded411bada5aa2eef5d034be074fea9689e473d3a2a815b5d26174600d51d9dcf2e5e9cb96cf7849ab
-  languageName: node
-  linkType: hard
-
-"@types/ember__routing@npm:^3":
-  version: 3.16.23
-  resolution: "@types/ember__routing@npm:3.16.23"
-  dependencies:
-    "@types/ember__component": ^3
-    "@types/ember__controller": ^3
-    "@types/ember__object": ^3
-    "@types/ember__service": ^3
-  checksum: 855fce9ad3445d2b7e3aed7fbc5620eaa31aefa4a7c7c131c580bf4db28253ec12cc2156d98d343eea5c5666cece89d2828c408d76d4078138c49398fb3586e6
-  languageName: node
-  linkType: hard
-
-"@types/ember__runloop@npm:^3":
-  version: 3.16.10
-  resolution: "@types/ember__runloop@npm:3.16.10"
-  checksum: 43b76afd281068771455ae5afd4bb98d50ca3627ddeaa6e797b029209c46cd5cfe9edfc38f9cafc19c79e703104b3408fb3ca59f099a65f92adf62e9c5ce1b0e
-  languageName: node
-  linkType: hard
-
-"@types/ember__service@npm:^3":
-  version: 3.16.9
-  resolution: "@types/ember__service@npm:3.16.9"
-  dependencies:
-    "@types/ember__object": ^3
-  checksum: 38aadcd8b8eec2232112bf7488ee70d9a046e6b98f869451a2e1ea6f798e70fa24fea139d0859eec5f2b30ab471302b99c091b46f8a0b24bee5d7f6292ea1ead
-  languageName: node
-  linkType: hard
-
-"@types/ember__string@npm:^2":
-  version: 2.0.7
-  resolution: "@types/ember__string@npm:2.0.7"
-  dependencies:
-    "@types/ember__template": ^3
-  checksum: c2ab45aa1eda7fa001491f2111cf7fab4d06ce4b91d0b0647ec3d1b8aeefbe44769c711ba48220cb6bbc987dce270d282fe25a728978c57429d629b5fa268901
-  languageName: node
-  linkType: hard
-
-"@types/ember__template@npm:^3":
-  version: 3.16.7
-  resolution: "@types/ember__template@npm:3.16.7"
-  checksum: 30fec3b8d2d82579dc786e3f42bbfa11ae01d95b9c998a9c36ce69786d884156b1147c7fc149634a1b1aa25a9edf61807a0b03b02afc2df7ef842a638f144f6b
-  languageName: node
-  linkType: hard
-
-"@types/ember__test@npm:^3":
-  version: 3.16.7
-  resolution: "@types/ember__test@npm:3.16.7"
-  dependencies:
-    "@types/ember__application": ^3
-  checksum: ff9ec21b68b1cedd30d0b7e6ff9d5685b7e24cf0650d041023848cc77ea8a941adff34c07dcd8001cf809d1669bab0c9b88cbc9935979e5d6c8985ea924d3a0d
-  languageName: node
-  linkType: hard
-
-"@types/ember__utils@npm:^3":
-  version: 3.16.8
-  resolution: "@types/ember__utils@npm:3.16.8"
-  checksum: 668c1351a26a3a3bbf258857b7de0942771ff66102d16ea188d06a65b1107332e1599be45fecf2f6290385e78dac9ff99bf892477dbeeeb6cb5259e93acac852
-  languageName: node
-  linkType: hard
-
 "@types/eslint@npm:^8.4.9":
   version: 8.56.12
   resolution: "@types/eslint@npm:8.56.12"
@@ -5177,13 +5011,6 @@ __metadata:
     "@types/minimatch": "*"
     "@types/node": "*"
   checksum: e0eef12285f548f15d887145590594a04ccce7f7e645fb047cbac18cb093f25d507ffbcc725312294c224bb78cf980fce33e5807de8d6f8a868b4186253499d4
-  languageName: node
-  linkType: hard
-
-"@types/jquery@npm:*":
-  version: 4.0.1
-  resolution: "@types/jquery@npm:4.0.1"
-  checksum: f4e0c12b0e24aa630ad4aaa2e72b616e2330ac55f4dc17a06e9a4365acb1a71f589784421ef25c50bda06fa5e1f1c9e5458e11162049a087bc4f397c03411fdc
   languageName: node
   linkType: hard
 
@@ -5284,13 +5111,6 @@ __metadata:
     "@types/glob": "*"
     "@types/node": "*"
   checksum: 8304d3d98f654f6c7b6256f368832436dc1d807bb899007fa823702052642166da25f37e849f0bc4ba4ec312e5a8f81e7a4d4a81de9c68f305d28f7822464c0c
-  languageName: node
-  linkType: hard
-
-"@types/rsvp@npm:*, @types/rsvp@npm:^4.0.4":
-  version: 4.0.9
-  resolution: "@types/rsvp@npm:4.0.9"
-  checksum: 2c93a5bab22bd0ecfb6ecc238ca1e7e1dd0dff870d63eb63670d33148112f9d66b0af832e5c31cc0aa6534ab916092938a9b64072377070832808b7b36283a27
   languageName: node
   linkType: hard
 
@@ -6129,7 +5949,6 @@ __metadata:
     ember-promise-helpers: ^2.0.0
     ember-qunit: ^9.0.2
     ember-resolver: ^13.1.0
-    ember-router-scroll: ^4.1.2
     ember-scanner: ^0.3.7
     ember-simple-auth: ^8.4.1
     ember-source: ~6.12.0
@@ -10531,21 +10350,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-app-scheduler@npm:^5.1.2 || ^6.0.0 || ^7.0.0":
-  version: 7.0.1
-  resolution: "ember-app-scheduler@npm:7.0.1"
-  dependencies:
-    "@ember/test-waiters": ^3.0.0
-    "@types/ember": ^3.16.5
-    "@types/rsvp": ^4.0.4
-    ember-cli-babel: ^7.26.6
-    ember-cli-typescript: ^4.2.1
-    ember-compatibility-helpers: ^1.2.5
-    ember-destroyable-polyfill: ^2.0.2
-  checksum: cfb1b4098c16e6913ed9c06a480fa3542207232c96abb78817d1ee01be9b97b507258938274a681211834192902353cb496c7129e1a5b8df57ce8692e3d44448
-  languageName: node
-  linkType: hard
-
 "ember-assign-helper@npm:^0.5.1":
   version: 0.5.1
   resolution: "ember-assign-helper@npm:0.5.1"
@@ -11184,7 +10988,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-typescript@npm:^4.0.0, ember-cli-typescript@npm:^4.1.0, ember-cli-typescript@npm:^4.2.1":
+"ember-cli-typescript@npm:^4.0.0, ember-cli-typescript@npm:^4.1.0":
   version: 4.2.1
   resolution: "ember-cli-typescript@npm:4.2.1"
   dependencies:
@@ -11374,19 +11178,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-compatibility-helpers@npm:^1.2.5":
-  version: 1.2.7
-  resolution: "ember-compatibility-helpers@npm:1.2.7"
-  dependencies:
-    babel-plugin-debug-macros: ^0.2.0
-    ember-cli-version-checker: ^5.1.1
-    find-up: ^5.0.0
-    fs-extra: ^9.1.0
-    semver: ^5.4.1
-  checksum: d889f3754610afe0e3869cb0109fbc09c24f37b9e72d1214f5969bf7c3dac39689c639acb7c26db23197b7e44213693fa3a74343323edc16be0f795e1cb7548d
-  languageName: node
-  linkType: hard
-
 "ember-composable-helpers@npm:^5.0.0":
   version: 5.0.0
   resolution: "ember-composable-helpers@npm:5.0.0"
@@ -11490,17 +11281,6 @@ __metadata:
     "@ember-decorators/object": ^6.1.1
     ember-cli-babel: ^7.7.3
   checksum: ffe95d41dae393586190340c0e65d772c2132ff50269ef21a408d999e10fff79214ac9e14a49e1a94bf3fdd18c660759bc23c79de9ca41375f0e9ba8204b5168
-  languageName: node
-  linkType: hard
-
-"ember-destroyable-polyfill@npm:^2.0.2":
-  version: 2.0.3
-  resolution: "ember-destroyable-polyfill@npm:2.0.3"
-  dependencies:
-    ember-cli-babel: ^7.22.1
-    ember-cli-version-checker: ^5.1.1
-    ember-compatibility-helpers: ^1.2.1
-  checksum: 1c96c453a7be71a76a117421a5571a073cd85c56525a2de146728091f2c639fff93216eedae2baf437576d62906e885adce996619104bcc28c3af66bdf720099
   languageName: node
   linkType: hard
 
@@ -11860,17 +11640,6 @@ __metadata:
     "@babel/traverse": ^7.4.5
     recast: ^0.18.1
   checksum: e163e0d68e49a942658aee7c05638dd5c2db939753b51efc9c6d9f0e582953be185daf4cdd569c1b8a35ed47f35f4cb18067a6a1db68e135d7464bbad6ef9d93
-  languageName: node
-  linkType: hard
-
-"ember-router-scroll@npm:^4.1.2":
-  version: 4.1.2
-  resolution: "ember-router-scroll@npm:4.1.2"
-  dependencies:
-    ember-app-scheduler: ^5.1.2 || ^6.0.0 || ^7.0.0
-    ember-cli-babel: ^7.26.6
-    ember-compatibility-helpers: ^1.2.5
-  checksum: 50446ccedde1dc65e0145bc2ad8bd74c275fee427e35abb9e565058eb7e4f39583da352ff618a804f28fa4cbc001a71410affc3626ae5cb91effc2a6c7dd7278
   languageName: node
   linkType: hard
 
