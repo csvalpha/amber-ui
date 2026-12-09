@@ -3946,7 +3946,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@embroider/addon-shim@npm:^1.8.0, @embroider/addon-shim@npm:^1.8.4":
+"@embroider/addon-shim@npm:^1.8.0":
   version: 1.8.4
   resolution: "@embroider/addon-shim@npm:1.8.4"
   dependencies:
@@ -6166,7 +6166,6 @@ __metadata:
     ember-router-scroll: ^4.1.2
     ember-scanner: ^0.3.7
     ember-simple-auth: ^8.4.1
-    ember-sortable: ^5.0.0
     ember-source: ~6.12.0
     ember-template-lint: ^7.9.4
     ember-test-selectors: ^7.1.0
@@ -11954,20 +11953,6 @@ __metadata:
     "@ember/test-helpers":
       optional: true
   checksum: 8305ff282c9a65aceaa6098e9866946bd8b0e69c1a582004462f9fd93539872bc167b386adcae48605b837f69e55fa8a8ca6456e73f97bd3d4efe32563574f49
-  languageName: node
-  linkType: hard
-
-"ember-sortable@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "ember-sortable@npm:5.0.0"
-  dependencies:
-    "@embroider/addon-shim": ^1.8.4
-  peerDependencies:
-    "@ember/test-helpers": ^2.6.0
-    "@ember/test-waiters": ^3.0.1
-    ember-modifier: ^3.2.0 || ^4.0.0
-    ember-source: ^3.28.0 || ^4.0.0
-  checksum: 4054230aa1027f72ed2f43250a1bd2fc0189904d537ac292b151d795978daf431e80aeb5c8eae86c137e6c21f9551131f2c7e4ba4e6c69a3e2745a08a0248a59
   languageName: node
   linkType: hard
 
