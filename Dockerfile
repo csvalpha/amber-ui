@@ -1,4 +1,4 @@
-FROM node:24.24.0-trixie@sha256:a9ccfa0a937cdfbe4d6ffe4ed62802b88bdb2fcaf3d4ab7ac300e6d3f006c70d AS base
+FROM node:26.15.0-trixie@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS base
 
 # Chromium is needed to run the Ember tests in CI. testem's "Chrome" launcher
 # looks for google-chrome, so link Chromium under that name.
