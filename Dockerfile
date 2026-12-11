@@ -10,6 +10,10 @@ RUN apt-get update \
 ARG DEPLOY_TARGET='production'
 ARG BUILD_HASH='unknown'
 
+# Node 25+ images no longer include Yarn (or Corepack). Yarn 1 only reads
+# .yarnrc.yml and hands over to the Yarn version in .yarn/releases.
+RUN npm install --global yarn@1.22.22
+
 WORKDIR /opt/app
 COPY package.json yarn.lock .yarnrc.yml ./
 COPY .yarn .yarn
