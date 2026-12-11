@@ -1,6 +1,5 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isNotFoundResponse } from 'ember-fetch/errors';
 import { isNone } from '@ember/utils';
 import { later } from '@ember/runloop';
 import { service } from '@ember/service';
@@ -57,7 +56,7 @@ export default class ActivateAccountController extends Controller {
       later(() => {
         this.router.transitionTo('login');
       }, 2000);
-    } else if (isNotFoundResponse(response)) {
+    } else if (response.status === 404) {
       this.errorMessage = 'Token niet geldig, vraag een nieuwe aan';
     } else {
       this.errorMessage = 'Er ging iets mis...';

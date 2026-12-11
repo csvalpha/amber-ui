@@ -5,6 +5,7 @@ import loadInitializers from 'ember-load-initializers';
 import config from 'amber-ui/config/environment';
 import * as Sentry from '@sentry/ember';
 import { setConfig } from 'ember-basic-dropdown/config';
+import '@warp-drive/ember/install';
 import './font-awesome';
 
 // Only set in tests, see config/environment.js

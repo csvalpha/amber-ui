@@ -2,7 +2,6 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { isInvalidResponse } from 'ember-fetch/errors';
 
 export default class UsersPasswordSettingsComponent extends Component {
   @service fetch;
@@ -51,7 +50,7 @@ export default class UsersPasswordSettingsComponent extends Component {
       this.passwordConfirmation = '';
       this.flashNotice.sendSuccess('Wachtwoord succesvol aangepast!');
       this.router.transitionTo('users.user.edit.security', userId);
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       const json = await response.json();
       this.passwordErrorMessage = json.errors
         ? json.errors[0].detail
