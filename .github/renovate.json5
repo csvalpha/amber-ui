@@ -16,6 +16,7 @@
     "babel-eslint",
     "broccoli-asset-rev",
     "ember-auto-import",
+    "ember-cli",
     "ember-cli-babel",
     "ember-cli-clean-css",
     "ember-cli-dependency-checker",
