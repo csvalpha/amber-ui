@@ -2,7 +2,6 @@ import Component from '@glimmer/component';
 import { action, set } from '@ember/object';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { isInvalidResponse } from 'ember-fetch/errors';
 
 export default class UsersOtpSettingsComponent extends Component {
   @service fetch;
@@ -34,7 +33,7 @@ export default class UsersOtpSettingsComponent extends Component {
     if (response.ok) {
       this.flashNotice.sendWarning('Two-factor authenticatie gedeactiveerd!');
       set(this.args.model, 'otpRequired', false);
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       const json = await response.json();
       this.otpErrorMessage = json.errors ? json.errors[0].detail : response;
     }
@@ -52,7 +51,7 @@ export default class UsersOtpSettingsComponent extends Component {
 
     if (response.ok) {
       this.otpKey = json.otp_code;
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       this.otpErrorMessage = json.errors ? json.errors[0].detail : response;
     }
   }
@@ -76,7 +75,7 @@ export default class UsersOtpSettingsComponent extends Component {
       set(this.args.model, 'otpRequired', true);
       this.verificationCode = null;
       this.flashNotice.sendSuccess('Two-factor authenticatie geactiveerd!');
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       this.otpErrorMessage = 'Deze authenticatiecode is niet geldig';
     }
   }

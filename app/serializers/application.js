@@ -1,20 +1,7 @@
-import { service } from '@ember/service';
 import JSONAPISerializer from '@ember-data/serializer/json-api';
 import { underscore } from '@ember/string';
-import Ember from 'ember';
-
-const { Logger } = Ember;
-
-const verbReplacements = {
-  new: 'create',
-  show: 'read',
-  index: 'read',
-  edit: 'update',
-};
 
 export default class Application extends JSONAPISerializer {
-  @service session;
-
   // Remove all Links data, since AMBER API's JsonAPI::Resources
   // provides wrong links data for namespaced models
   normalize(typeHash, hash) {
@@ -27,30 +14,6 @@ export default class Application extends JSONAPISerializer {
     }
 
     return super.normalize(...arguments);
-  }
-
-  permissionNameForRoute(routeName, owner) {
-    const parts = routeName.split('.');
-
-    // Normalize action
-    let action = parts[parts.length - 1];
-    if (action in verbReplacements) {
-      action = verbReplacements[parts[parts.length - 1]];
-    }
-
-    const route = owner.lookup(`route:${routeName}`);
-    if (route === undefined) {
-      Logger.error(`Route '${routeName}' is not defined`);
-    }
-
-    const { modelName } = route;
-    if (modelName === undefined || modelName === null) {
-      Logger.error(
-        `modelName for route '${routeName}' is not defined nor overridden`
-      );
-    }
-
-    return `${modelName}.${action}`;
   }
 
   keyForAttribute(attr) {

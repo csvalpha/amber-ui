@@ -1,5 +1,4 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
-import { isInvalidResponse } from 'ember-fetch/errors';
 import { service } from '@ember/service';
 
 export default class CollectionSepaRoute extends AuthenticatedRoute {
@@ -27,7 +26,7 @@ export default class CollectionSepaRoute extends AuthenticatedRoute {
         'application/zip'
       );
       return this.transitionTo('debit.collections.collection', model.id);
-    } else if (isInvalidResponse(response)) {
+    } else if (response.status === 422) {
       const json = await response.json();
       return json.errors;
     }
