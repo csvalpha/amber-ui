@@ -1,4 +1,3 @@
-import Ember from 'ember';
 import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import Model, { hasMany, attr } from '@ember-data/model';
@@ -6,6 +5,21 @@ import { isEmpty } from '@ember/utils';
 import moment from 'moment';
 import { AvatarThumbFallback, AvatarFallback } from 'amber-ui/constants';
 import { compare } from '@ember/utils';
+
+const htmlEscapes = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#x27;',
+  '`': '&#x60;',
+  '=': '&#x3D;',
+};
+
+// Escapes a name part before it goes into the htmlSafe full name below.
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"'`=]/g, (char) => htmlEscapes[char]);
+}
 
 export default class User extends Model {
   @service session;
@@ -100,19 +114,18 @@ export default class User extends Model {
   }
 
   _fullNameWithNickname(markdown = false) {
-    let escape = Ember.Handlebars.Utils.escapeExpression;
-    let name = `${escape(this.firstName)}`;
+    let name = escapeHtml(this.firstName);
 
     if (this.nickname !== null) {
-      if (markdown) name += ` *${escape(this.nickname)}*`;
-      else name += ` <i>${escape(this.nickname)}</i>`;
+      if (markdown) name += ` *${escapeHtml(this.nickname)}*`;
+      else name += ` <i>${escapeHtml(this.nickname)}</i>`;
     }
 
     if (this.lastNamePrefix !== null) {
-      name += ` ${escape(this.lastNamePrefix)}`;
+      name += ` ${escapeHtml(this.lastNamePrefix)}`;
     }
 
-    return htmlSafe(`${name} ${escape(this.lastName)}`);
+    return htmlSafe(`${name} ${escapeHtml(this.lastName)}`);
   }
 
   get age() {

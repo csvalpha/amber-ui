@@ -3,7 +3,7 @@ import { underscore } from '@ember/string';
 import { service } from '@ember/service';
 import ENV from 'amber-ui/config/environment';
 
-import { pluralize } from 'ember-inflector';
+import { pluralize } from '@warp-drive/utilities/string';
 
 export default class ApplicationAdapter extends JSONAPIAdapter {
   @service session;
