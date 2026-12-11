@@ -67,7 +67,7 @@
 
     {{#unless this.session.isAuthenticated}}
       <button
-        class='btn btn-locale btn-inverse-locale-{{this.intl.locale}} me-2'
+        class='btn btn-locale btn-inverse-locale-{{this.intl.primaryLocale}} me-2'
         title='{{t "component.headerNav.changeLocale"}}'
         {{on 'click' this.toggleLocale}}
         type='button'>

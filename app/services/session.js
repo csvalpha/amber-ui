@@ -52,7 +52,7 @@ export default class SessionService extends BaseSessionService {
   async loadUser() {
     if (this.session.isAuthenticated) {
       // Set the local back to dutch, to prevent mixed languages
-      this.intl.set('locale', 'nl');
+      this.intl.setLocale('nl');
       this.localStorage.setItem('locale', 'nl');
 
       // Load user

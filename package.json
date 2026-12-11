@@ -16,6 +16,8 @@
     "lint:fix": "npm-run-all --print-name --aggregate-output --continue-on-error --parallel \"lint:*:fix\"",
     "lint:hbs": "ember-template-lint .",
     "lint:hbs:fix": "ember-template-lint . --fix",
+    "lint:intl": "ember-intl-lint",
+    "lint:intl:fix": "ember-intl-lint --fix",
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "lint:scss": "stylelint 'app/**/*.scss'",
@@ -28,6 +30,8 @@
     "@babel/core": "^7.26.0",
     "@babel/eslint-parser": "^7.25.1",
     "@babel/plugin-proposal-decorators": "^7.24.7",
+    "@ember-intl/lint": "^2.5.0",
+    "@ember-intl/v1-compat": "^2.0.8",
     "@ember/optional-features": "^2.1.0",
     "@ember/render-modifiers": "^4.0.0",
     "@ember/string": "^4.0.1",
@@ -74,7 +78,7 @@
     "ember-concurrency": "^5.0.0",
     "ember-data": "~5.8.2",
     "ember-file-upload": "^10.1.0",
-    "ember-intl": "^5.7.2",
+    "ember-intl": "^9.4.2",
     "ember-keyboard-shortcuts": "^1.2.0",
     "ember-load-initializers": "^2.1.2",
     "ember-modifier": "^4.2.0",
@@ -126,7 +130,7 @@
     "fast-sourcemap-concat": "ef4/fast-sourcemap-concat#ec9dc9981503f2e56d2233430681866741bc170c"
   },
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22"
   },
   "ember": {
     "edition": "octane"
