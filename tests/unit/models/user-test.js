@@ -135,4 +135,49 @@ module('Unit | Model | user', function (hooks) {
       assert.notOk(user.get('hasBirthdayToday'));
     });
   });
+
+  test('User#photos (tagged photos) are not changed by photo uploaders', async function (assert) {
+    const store = this.owner.lookup('service:store');
+    store.push({
+      data: [
+        {
+          id: '1',
+          type: 'user',
+          relationships: {
+            photos: {
+              data: [
+                { id: '10', type: 'photo' },
+                { id: '11', type: 'photo' },
+              ],
+            },
+          },
+        },
+        { id: '2', type: 'user' },
+      ],
+    });
+    store.push({
+      data: [
+        // Tagged photo uploaded by someone else
+        {
+          id: '10',
+          type: 'photo',
+          relationships: { uploader: { data: { id: '2', type: 'user' } } },
+        },
+        { id: '11', type: 'photo' },
+        // Photo uploaded by the user without being tagged in it
+        {
+          id: '12',
+          type: 'photo',
+          relationships: { uploader: { data: { id: '1', type: 'user' } } },
+        },
+      ],
+    });
+
+    const taggedUser = store.peekRecord('user', '1');
+    const photos = await taggedUser.photos;
+    assert.deepEqual(
+      photos.map((photo) => photo.id),
+      ['10', '11']
+    );
+  });
 });

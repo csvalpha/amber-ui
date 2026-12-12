@@ -34,7 +34,7 @@ export default class Photo extends Model {
 
   // Relations
   @belongsTo('photo-album', { async: true, inverse: 'photos' }) photoAlbum;
-  @belongsTo('user', { async: true, inverse: 'photos' }) uploader;
+  @belongsTo('user', { async: true, inverse: null }) uploader;
   @hasMany('photo-comment', { async: true, inverse: 'photo' }) comments;
   @hasMany('photo-tag', { async: true, inverse: 'photo' }) tags;
 
