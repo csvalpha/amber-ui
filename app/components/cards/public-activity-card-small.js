@@ -1,11 +1,12 @@
 import Component from '@glimmer/component';
 import { htmlSafe } from '@ember/template';
+import cssUrl from 'amber-ui/utils/css-url';
 
 export default class PublicActivityCardSmallComponent extends Component {
   get style() {
     if (this.args.activity.coverPhotoUrl) {
       return htmlSafe(
-        `background-image: url(${this.args.activity.coverPhotoUrl})`
+        `background-image: ${cssUrl(this.args.activity.coverPhotoUrl)}`
       );
     }
     return htmlSafe(

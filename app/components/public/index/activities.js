@@ -1,5 +1,6 @@
 import { action } from '@ember/object';
 import { htmlSafe } from '@ember/template';
+import cssUrl from 'amber-ui/utils/css-url';
 import { tracked } from '@glimmer/tracking';
 import Component from '@glimmer/component';
 
@@ -27,11 +28,11 @@ export default class Activities extends Component {
   get modalImageStyle() {
     if (this.modalImage) {
       return htmlSafe(
-        `background-image: url(${this.modalImage}); background-size: cover; background-position: center;"`
+        `background-image: ${cssUrl(this.modalImage)}; background-size: cover; background-position: center;`
       );
     }
     return htmlSafe(
-      'background: no-repeat center/40% url(/images/alphalogowhite-large.svg), #ffd218;"'
+      'background: no-repeat center/40% url(/images/alphalogowhite-large.svg), #ffd218;'
     );
   }
 

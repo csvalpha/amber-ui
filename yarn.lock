@@ -5346,6 +5346,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/trusted-types@npm:^2.0.7":
+  version: 2.0.7
+  resolution: "@types/trusted-types@npm:2.0.7"
+  checksum: 8e4202766a65877efcf5d5a41b7dd458480b36195e580a3b1085ad21e948bc417d55d6f8af1fd2a7ad008015d4117d5fdfe432731157da3c68678487174e4ba3
+  languageName: node
+  linkType: hard
+
 "@types/ws@npm:^8.5.12":
   version: 8.18.2
   resolution: "@types/ws@npm:8.18.2"
@@ -5840,6 +5847,7 @@ __metadata:
     "@warp-drive/utilities": ~5.8.2
     bootstrap: ^5.2.3
     broccoli-asset-rev: ^3.0.0
+    dompurify: ^3.5.1
     ember-async-data: ^2.0.0
     ember-auto-import: ^2.13.1
     ember-basic-dropdown: ^9.1.0
@@ -8580,6 +8588,18 @@ __metadata:
   version: 0.5.1
   resolution: "dom-element-descriptors@npm:0.5.1"
   checksum: 19449c67de81ceffca094b9034f8876b6a17bb4d1149febb373dfd71457115e21317bbe23e2693d8f912632fa989a4cf8fcf8ac77594751bc179b35f45ef916e
+  languageName: node
+  linkType: hard
+
+"dompurify@npm:^3.5.1":
+  version: 3.5.1
+  resolution: "dompurify@npm:3.5.1"
+  dependencies:
+    "@types/trusted-types": ^2.0.7
+  dependenciesMeta:
+    "@types/trusted-types":
+      optional: true
+  checksum: 90a39d715b5b30dd160777c8c5801c6fdb7123c287c5db43fa9d7fab40a650cd2796c6db63293a9c98e4b8907d8886878e9d9dfee91288ffb94be5c0e76a8b94
   languageName: node
   linkType: hard
 

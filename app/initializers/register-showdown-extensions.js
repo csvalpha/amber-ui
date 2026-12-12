@@ -1,7 +1,8 @@
 import showdown from 'showdown';
 
+// Showdown replaces `$` with `¨D` before it runs `lang` extensions, so match both.
 export const youtubeRegex =
-  /.*\$\(.*(youtu\.|youtube\.).*(v\/|e\/|u\/\w+\/|embed\/|v=)([\w-]+)\).*/g;
+  /.*(?:\$|¨D)\(.*(youtu\.|youtube\.).*(v\/|e\/|u\/\w+\/|embed\/|v=)([\w-]+)\).*/g;
 
 export function initialize() {
   showdown.extension('youtubeEmbed', () => {

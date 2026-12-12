@@ -14,6 +14,9 @@ module.exports = {
     'require-presentational-children': false,
     'no-scope-outside-table-headings': false,
     'require-context-role': false,
+    // Already in `recommended`; listed so it is clear that raw HTML must go
+    // through the `sanitize-html` helper instead of `{{{ }}}`.
+    'no-triple-curlies': 'error',
     'no-forbidden-elements': ['error', ['script', 'html', 'head', 'body']],
   },
 };
