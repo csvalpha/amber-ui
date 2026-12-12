@@ -211,7 +211,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7.24.4, @babel/core@npm:^7.25.2, @babel/core@npm:^7.26.0, @babel/core@npm:^7.29.16":
+"@babel/core@npm:^7.23.7, @babel/core@npm:^7.24.4, @babel/core@npm:^7.25.2, @babel/core@npm:^7.26.0, @babel/core@npm:^7.29.16":
   version: 7.29.17
   resolution: "@babel/core@npm:7.29.17"
   dependencies:
@@ -9023,7 +9023,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"content-tag@npm:^4.0.0, content-tag@npm:^4.1.0, content-tag@npm:^4.2.1, content-tag@npm:^4.3.0":
+"content-tag@npm:^4.0.0, content-tag@npm:^4.2.1, content-tag@npm:^4.3.0":
   version: 4.3.0
   resolution: "content-tag@npm:4.3.0"
   checksum: 9a7ed975126b3c1c25895979b899c941c486988da9607fe419636fe5df64db2f2e178ff290a0314f25b49f2ed34e623a042411b0453a735af8a86bfdc7de0a3b
@@ -9768,7 +9768,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-auto-import@npm:^2.13.1, ember-auto-import@npm:^2.5.0, ember-auto-import@npm:^2.6.3":
+"ember-auto-import@npm:^2.13.1, ember-auto-import@npm:^2.5.0, ember-auto-import@npm:^2.6.3, ember-auto-import@npm:^2.7.2":
   version: 2.13.1
   resolution: "ember-auto-import@npm:2.13.1"
   dependencies:
@@ -9940,7 +9940,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-babel@npm:^7.26.6 || ^8.3.1, ember-cli-babel@npm:^8.0.0, ember-cli-babel@npm:^8.2.0, ember-cli-babel@npm:^8.3.1, ember-cli-babel@npm:^8.3.2":
+"ember-cli-babel@npm:^7.26.6 || ^8.3.1, ember-cli-babel@npm:^8.0.0, ember-cli-babel@npm:^8.2.0, ember-cli-babel@npm:^8.3.2":
   version: 8.3.2
   resolution: "ember-cli-babel@npm:8.3.2"
   dependencies:
@@ -10105,6 +10105,28 @@ __metadata:
     strip-bom: ^4.0.0
     walk-sync: ^2.2.0
   checksum: ba5593c7ce2db52ac7171a6e7a9ebbcf5b9d3dc0f4e357acbb59f1eca1a6b4d16c00be7f8370c6fa95f364f4f3863b81d9477cfd461e0fd9ba56abbc527b6a14
+  languageName: node
+  linkType: hard
+
+"ember-cli-htmlbars@npm:^6.3.0":
+  version: 6.3.0
+  resolution: "ember-cli-htmlbars@npm:6.3.0"
+  dependencies:
+    "@ember/edition-utils": ^1.2.0
+    babel-plugin-ember-template-compilation: ^2.0.0
+    babel-plugin-htmlbars-inline-precompile: ^5.3.0
+    broccoli-debug: ^0.6.5
+    broccoli-persistent-filter: ^3.1.2
+    broccoli-plugin: ^4.0.3
+    ember-cli-version-checker: ^5.1.2
+    fs-tree-diff: ^2.0.1
+    hash-for-dep: ^1.5.1
+    heimdalljs-logger: ^0.1.10
+    js-string-escape: ^1.0.1
+    semver: ^7.3.4
+    silent-error: ^1.1.1
+    walk-sync: ^2.2.0
+  checksum: 30639ab2afd4cdf4edf677d6dfdef61865ee1be46449b123917c12a3119346f769573f55897ec3bb2a2dd05bd0e3a645ecc0090453d53545902fd21fbce3d057
   languageName: node
   linkType: hard
 
@@ -10749,19 +10771,18 @@ __metadata:
   linkType: hard
 
 "ember-popper-modifier@npm:^2.0.0 || ^3.0.0 || ^4.0.0":
-  version: 4.2.1
-  resolution: "ember-popper-modifier@npm:4.2.1"
+  version: 4.1.1
+  resolution: "ember-popper-modifier@npm:4.1.1"
   dependencies:
-    "@babel/core": ^7.29.0
+    "@babel/core": ^7.23.7
     "@popperjs/core": ^2.4.2
-    ember-auto-import: ^2.13.1
-    ember-cli-babel: ^8.3.1
-    ember-cli-htmlbars: ^7.0.1
+    ember-auto-import: ^2.7.2
+    ember-cli-babel: ^8.2.0
+    ember-cli-htmlbars: ^6.3.0
     ember-modifier: ^4.0.0
-    ember-template-imports: ^4.4.0
   peerDependencies:
     ember-source: ">= 4.8.0"
-  checksum: 0ed4477064abbe1f6a99e1a6237ff7195157a1571db992c2a617f62564a44eaa88516ed9ea22de94b742aece392762c6daa64bd09707568b9419efe1e03ad2f4
+  checksum: 88c3d212cb55b87adb614ee6b8c5905936c6482ea5a56267becef56b6a9f9c1d3c46897c3f3006204e4d6407308ba78aaebe4d2789be6094c54b451df47c2376
   languageName: node
   linkType: hard
 
@@ -10923,17 +10944,6 @@ __metadata:
     decorator-transforms: ^2.3.0
     ember-modifier: ^3.2.7 || ^4.0.0
   checksum: 46977f23f0e65b8bbde9ebf19267299a58a69bc1416da1152310a5360be3a49f4bd4cd6c862bb42640b34152863c38ed194a54033aa4db785ea1c24597311246
-  languageName: node
-  linkType: hard
-
-"ember-template-imports@npm:^4.4.0":
-  version: 4.4.0
-  resolution: "ember-template-imports@npm:4.4.0"
-  dependencies:
-    broccoli-stew: ^3.0.0
-    content-tag: ^4.1.0
-    ember-cli-version-checker: ^5.1.2
-  checksum: eefefb9d58f155de16ac94cec2d777c4c204a868ae6935e919a055421e7e5b59feef189bd6f4de968371d9579f78d38898fbbdc56e917567f1225c55c60071ff
   languageName: node
   linkType: hard
 
