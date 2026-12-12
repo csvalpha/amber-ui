@@ -1,6 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>csvalpha/.github"],
+  // Overrides the org preset's :disableDependencyDashboard so the dashboard
+  // issue offers a "run Renovate again" checkbox and lets scheduled PRs be
+  // created early.
+  "dependencyDashboard": true,
   // These dependencies are handled by ember-cli-update.
   // Refreshes yarn.lock (including caniuse-lite) so `ember s` stops warning
   // that the browser data is outdated.
