@@ -85,7 +85,6 @@
     "ember-power-select": "^9.0.7",
     "ember-qunit": "^9.2.0",
     "ember-resolver": "^13.2.0",
-    "ember-scanner": "^0.3.7",
     "ember-simple-auth": "^8.4.1",
     "ember-source": "~6.12.0",
     "ember-template-lint": "^7.9.4",
