@@ -3,7 +3,7 @@
     {{if this.layoutManager.leftSideBarOpen "left-sidebar-open"}}
     {{if this.layoutManager.leftSideBarExpanded "expanded"}}'
 >
-  {{#in-element (wormhole-destination) insertBefore=null}}
+  {{#in-element (element-by-id 'overlay-destination') insertBefore=null}}
     <div role='button'
       class='close-left-sidebar-panel
         {{if this.layoutManager.leftSideBarOpen "open"}}'

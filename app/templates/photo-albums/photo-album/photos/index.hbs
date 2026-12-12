@@ -1,4 +1,4 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}}>
     {{#if this.session.isAuthenticated}}
       <div class='col col-md-auto page-action'>
@@ -9,7 +9,7 @@
       </div>
     {{/if}}
   </PageActionsButtons>
-</EmberWormhole>
+{{/in-element}}
 
 <h3 class="row ps-1">{{this.model.title}}</h3>
 {{#if (can 'show group')}}

@@ -1,4 +1,4 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}}>
     <FilterBar
       @class='col-12 col-md'
@@ -12,7 +12,7 @@
       @enter={{this.selectFirstItem}}
     />
   </PageActionsButtons>
-</EmberWormhole>
+{{/in-element}}
 
 <div class='card'>
   <div class='row rtable-row header d-none d-md-flex'>
