@@ -22,7 +22,7 @@
 </div>
 
 {{#if this.modalIsOpen}}
-  <EmberWormhole @to='ember-wormhole-destination'>
+  {{#in-element (element-by-id 'overlay-destination') insertBefore=null}}
     <div class='public-index-activity-modal modal d-block'>
       <div role='button' class='activity-modal-backdrop' {{on 'click' this.closeModal}}></div>
       <div class='activity-modal-content-wrapper modal-dialog' role='document'>
@@ -45,5 +45,5 @@
         </div>
       </div>
     </div>
-  </EmberWormhole>
+  {{/in-element}}
 {{/if}}
