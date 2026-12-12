@@ -23,6 +23,7 @@ export default class ThreadsNewController extends NewController {
   @action
   async cancel() {
     this.category = await this.model.category;
+    super.cancel();
   }
 
   @action
