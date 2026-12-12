@@ -115,6 +115,13 @@ module('Unit | Utility | sanitize-html', function () {
     );
   });
 
+  test('it leaves links with an unparsable href alone', function (assert) {
+    assert.strictEqual(
+      sanitizeHtml('<a href="http://[invalid">x</a>'),
+      '<a href="http://[invalid">x</a>'
+    );
+  });
+
   test('it drops target values other than _blank', function (assert) {
     assert.strictEqual(
       sanitizeHtml('<a href="/a" target="_top">x</a>'),
