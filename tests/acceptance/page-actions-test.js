@@ -13,7 +13,9 @@ module('Acceptance | page actions', function (hooks) {
     await authenticateSession({ access_token: 'token' }); // eslint-disable-line camelcase
     // Grant only the forum and photo album permissions these tests need
     this.owner.lookup('service:session').hasPermission = (name) =>
-      name.startsWith('forum/') || name.startsWith('photo');
+      name.startsWith('forum/') ||
+      name.startsWith('photo') ||
+      name === 'article.create';
   });
 
   test('/forum redirects to the categories', async function (assert) {
@@ -31,13 +33,28 @@ module('Acceptance | page actions', function (hooks) {
   });
 
   test('route page actions render into the navbar and leave on navigation', async function (assert) {
-    await visit('/forum/categories');
+    await visit('/articles');
 
-    assert.dom('#navbar-page-actions .page-actions-buttons').exists();
+    assert
+      .dom('#navbar-page-actions [data-test-link="articles.new"]')
+      .exists('the permitted action is forwarded from the route');
+    assert.dom('#navbar-page-actions .filter-bar-filter').exists();
 
     await visit('/');
 
     assert.dom('#navbar-page-actions .page-actions-buttons').doesNotExist();
+    assert.dom('#navbar-page-actions .filter-bar-filter').doesNotExist();
+  });
+
+  test('actions without permission are not rendered in the navbar', async function (assert) {
+    this.owner.lookup('service:session').hasPermission = () => false;
+
+    await visit('/articles');
+
+    assert.dom('#navbar-page-actions .page-actions-buttons').exists();
+    assert
+      .dom('#navbar-page-actions [data-test-link="articles.new"]')
+      .doesNotExist();
   });
 
   test('the sidebar renders for a user with every permission', async function (assert) {
