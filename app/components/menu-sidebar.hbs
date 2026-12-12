@@ -3,14 +3,14 @@
     {{if this.layoutManager.leftSideBarOpen "left-sidebar-open"}}
     {{if this.layoutManager.leftSideBarExpanded "expanded"}}'
 >
-  <EmberWormhole @to='ember-wormhole-destination'>
+  {{#in-element (wormhole-destination) insertBefore=null}}
     <div role='button'
       class='close-left-sidebar-panel
         {{if this.layoutManager.leftSideBarOpen "open"}}'
       {{on 'click' this.layoutManager.toggleLeftSidebar}}
     >
     </div>
-  </EmberWormhole>
+  {{/in-element}}
 
   <div class='menu-items-holder'>
     {{! the first sidebar item is a dropdown, otherwise show login item }}
