@@ -5,13 +5,13 @@
   // issue offers a "run Renovate again" checkbox and lets scheduled PRs be
   // created early.
   "dependencyDashboard": true,
-  // These dependencies are handled by ember-cli-update.
-  // Refreshes yarn.lock (including caniuse-lite) so `ember s` stops warning
-  // that the browser data is outdated.
+  // Refreshes yarn.lock (including caniuse-lite and transitive security
+  // fixes) weekly, on the same Monday-morning slot as the grouped npm updates.
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on the first day of the month"]
+    "schedule": ["before 4am on monday"]
   },
+  // These dependencies are handled by ember-cli-update.
   "ignoreDeps": [
     "@ember/optional-features",
     "@ember/test-helpers",
@@ -62,6 +62,7 @@
       "matchUpdateTypes": ["major", "minor"],
       "prBodyNotes": "### Upgrade Instructions\n\
 * Follow this guide: https://cli.emberjs.com/release/basic-use/upgrading/#upgradinganemberappitself\n\
+* `ember-cli-update` is not a dependency of this repo: run it with `npx ember-cli-update` (it reads `config/ember-cli-update.json`)\n\
 * Make sure any package that was added to `package.json` by this process is added to `ignoreDeps` in [`renovate.json5`](https://github.com/csvalpha/amber-ui/blob/staging/.github/renovate.json5)"
     },
     {
