@@ -1,8 +1,10 @@
 import Component from '@glimmer/component';
+import { cached } from '@glimmer/tracking';
 import { create } from 'qrcode';
 
 // Renders @text as an SVG QR code, @size pixels wide (defaults to 100%).
 export default class QrCode extends Component {
+  @cached
   get modules() {
     return create(this.args.text).modules;
   }
@@ -17,11 +19,11 @@ export default class QrCode extends Component {
 
   // One path with a 1x1 square per dark module
   get path() {
-    const { size } = this.modules;
+    const modules = this.modules;
     let d = '';
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        if (this.modules.get(y, x)) {
+    for (let y = 0; y < modules.size; y++) {
+      for (let x = 0; x < modules.size; x++) {
+        if (modules.get(y, x)) {
           d += `M${x} ${y}h1v1h-1z`;
         }
       }
