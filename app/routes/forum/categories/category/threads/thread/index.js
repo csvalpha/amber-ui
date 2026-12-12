@@ -1,8 +1,11 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
+import { service } from '@ember/service';
 
 export default class ThreadIndexRoute extends AuthenticatedRoute {
+  @service router;
+
   beforeModel() {
-    this.transitionTo('forum.categories.category.threads.thread.posts');
+    this.router.transitionTo('forum.categories.category.threads.thread.posts');
   }
 
   canAccess() {

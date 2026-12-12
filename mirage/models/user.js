@@ -3,6 +3,7 @@ import { Model, hasMany } from 'miragejs';
 export default Model.extend({
   memberships: hasMany(),
   permissions: hasMany(),
+  userPermissions: hasMany('permission'),
   fullName() {
     if (this.lastNamePrefix) {
       return `${this.firstName} ${this.lastNamePrefix} ${this.lastName}`;
