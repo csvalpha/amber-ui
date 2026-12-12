@@ -1,8 +1,10 @@
 import showdown from 'showdown';
 
-// Showdown replaces `$` with `¨D` before it runs `lang` extensions, so match both.
+// Matches `$(youtube-url)` and nothing around it, so text on the same line
+// stays. Showdown replaces `$` with `¨D` before it runs `lang` extensions, so
+// match both.
 export const youtubeRegex =
-  /.*(?:\$|¨D)\(.*(youtu\.|youtube\.).*(v\/|e\/|u\/\w+\/|embed\/|v=)([\w-]+)\).*/g;
+  /(?:\$|¨D)\([^()\s]*(youtu\.|youtube\.)[^()\s]*?(v\/|e\/|u\/\w+\/|embed\/|v=)([\w-]+)[^()\s]*\)/g;
 
 export function initialize() {
   showdown.extension('youtubeEmbed', () => {
@@ -10,12 +12,8 @@ export function initialize() {
       {
         type: 'lang',
         regex: youtubeRegex,
-        replace(text) {
-          const url = `https://www.youtube.com/embed/${
-            youtubeRegex.exec(text)[3]
-          }`;
-          youtubeRegex.lastIndex = 0; // Reset index, see https://stackoverflow.com/questions/4724701/regexp-exec-returns-null-sporadically
-          return `<div class="js-video widescreen"><iframe src="${url}" frameborder="0" allowfullscreen></iframe></div>`;
+        replace(match, host, path, id) {
+          return `<div class="js-video widescreen"><iframe src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe></div>`;
         },
       },
     ];

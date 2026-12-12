@@ -26,6 +26,22 @@ module('Integration | Component | markdown-to-html', function (hooks) {
     assert.dom(this.element).doesNotIncludeText('$(');
   });
 
+  test('it keeps text on the same line as a YouTube embed', async function (assert) {
+    this.set(
+      'markdown',
+      'Intro $(https://www.youtube.com/watch?v=Sr0g_A00Vvo) outro'
+    );
+    await render(
+      hbs`<MarkdownToHtml @markdown={{this.markdown}} @extensions='youtubeEmbed bootstrapTable' />`
+    );
+
+    assert
+      .dom('.js-video iframe')
+      .hasAttribute('src', 'https://www.youtube.com/embed/Sr0g_A00Vvo');
+    assert.dom(this.element).includesText('Intro');
+    assert.dom(this.element).includesText('outro');
+  });
+
   test('it renders a Nextcloud iframe written as HTML', async function (assert) {
     this.set(
       'markdown',
