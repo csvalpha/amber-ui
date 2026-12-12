@@ -30,7 +30,7 @@ module.exports = function (environment) {
     'media-src': ["'self'"],
     'manifest-src': ["'self'"],
     'object-src': ["'self'"],
-    'frame-src': ["'self'", 'www.youtube.com'],
+    'frame-src': ["'self'", 'www.youtube.com', 'nextcloud.csvalpha.nl'],
     'worker-src': ["'self'"],
     'base-uri': ["'none'"],
     'form-action': ["'self'"],

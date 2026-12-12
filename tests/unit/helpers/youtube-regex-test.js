@@ -12,6 +12,15 @@ module('Unit | Helper | youtube regex', function () {
     assert.strictEqual(youtubeRegex.exec(youtubeUrl)[3], youtubeID);
   });
 
+  test('youtube is recognized after showdown escaped the $', function (assert) {
+    youtubeRegex.lastIndex = 0;
+    assert.strictEqual(
+      youtubeRegex.exec('¨D(https://www.youtube.com/watch?v=Sr0g_A00Vvo)')[3],
+      youtubeID
+    );
+    youtubeRegex.lastIndex = 0;
+  });
+
   test('non youtube is not recognized', function (assert) {
     assert.strictEqual(youtubeRegex.exec(nonYoutubeUrl), null);
   });
