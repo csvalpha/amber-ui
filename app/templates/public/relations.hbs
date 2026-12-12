@@ -1,0 +1,47 @@
+<div class="public">
+  <Public::Header
+    @imageUrl="/images/public/identity/banner.jpg"
+    @title="{{t 'template.public.relations.header'}}"
+  />
+  <div class="board row my-4 d-flex flex-column align-items-center">
+    <p class="mt-2 text-center public-text">{{t 'template.public.relations.intro'}}</p>
+    <p class="text-center public-text">{{t 'template.public.relations.paragraph2'}}</p>
+    <h1 class="public-title mt-5">{{t 'template.public.relations.associations.title'}}</h1>
+    <hr class="public-title-border border border-secondary bg-secondary border-3 opacity-100" />
+    <p class="text-center public-text mt-1">{{t 'template.public.relations.associations.intro'}}</p>
+    <div class="row px-5">
+      <div class="col-12 mt-5">
+        <Public::Card
+          @imgurl="/images/public/relations/fact.jpg"
+          @title="{{t 'template.public.relations.associations.fact-title'}}"
+          @text="{{t 'template.public.relations.associations.fact'}}"
+          @horizontal = true
+        />
+      </div>
+      <div class="col-12 mt-5">
+        <Public::Card
+          @imgurl="/images/public/relations/ozon.jpg"
+          @title="{{t 'template.public.relations.associations.ozon-title'}}"
+          @text="{{t 'template.public.relations.associations.ozon'}}"
+          @horizontal = true
+        />
+      </div>
+      <div class="col-12 mt-5">
+        <Public::Card
+          @imgurl="/images/public/relations/choose.jpg"
+          @title="{{t 'template.public.relations.associations.choose-title'}}"
+          @text="{{t 'template.public.relations.associations.choose'}}"
+          @horizontal = true
+        />
+      </div>
+      <div class="col-12 mt-5">
+        <Public::Card
+          @imgurl="/images/public/relations/ifes.jpg"
+          @title="{{t 'template.public.relations.associations.ifes-title'}}"
+          @text="{{t 'template.public.relations.associations.ifes'}}"
+          @horizontal = true
+        />
+      </div>
+    </div>
+  </div>
+</div>

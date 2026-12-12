@@ -153,6 +153,40 @@ template:
         partner-1: LANG-TODO
         partner-2: LANG-TODO
         partner-3: LANG-TODO
+    relations:
+      header: Relations
+      intro: As an association, Alpha does not stand on its own. Within and beyond Enschede we work together with other
+        student associations and organisations. Together with the other associations in Enschede we work on student life in
+        the city, we team up with the other Christian student associations, and we have sister associations all over the
+        Netherlands.
+      paragraph2: Below you can read which umbrella organisations Alpha is part of and what they mean for the association and its members.
+      associations:
+        title: Our relations
+        intro: "Alpha is part of four umbrella organisations:"
+        fact-title: P.K.v.V. Fact
+        fact: Fact, the local chamber of associations, is the partnership of the four largest student associations in
+          Enschede, AEGEE-Enschede, A.S.V. Taste, DSCC/DJCR Audentis et Virtutis and C.S.V. Alpha. All four have their own
+          society in De Pakkerij on the Oude Markt. Fact started as informal talks between Alpha, Cheiron and Taste under the
+          name F.A.C.T. and has been an official association since 1993. Fact represents the associations towards the
+          university, the university of applied sciences, the municipality and the national chamber of associations
+          (LKvV), coordinates joint activities, and promotes student life in Enschede, for example with activities for
+          (prospective) students.
+        ozon-title: O.Z.O.N.
+        ozon: O.Z.O.N. (Overkoepelend Zuster Overleg Nederland) connects Alpha with its three sister associations CSR Delft,
+          SSR-Nu and Lux ad Mosam. Like Alpha, they are Christian student associations with a traditional student character,
+          where Christian and social activities go hand in hand. The boards meet regularly, for example at galas and lunches,
+          and every year there is the OZON congress. Members meet each other too, at each other's parties and at the OZON drinks.
+        choose-title: ChOOSE
+        choose: ChOOSE, the Christian consultative body of Enschede, is the partnership of the four Christian student
+          associations in Enschede, VGST, NSE, RSK and Alpha. The associations stay independent, but organise activities
+          together, share knowledge and consult each other. The idea behind it comes from the prayer of Jesus in John 17:21,
+          in which he prays that all may be one.
+        ifes-title: IFES
+        ifes: IFES Netherlands is a movement of (international) students who pray, read the Bible and witness together. Alpha
+          is a member, together with associations such as Ichthus and C.S.F.R. Worldwide, IFES, the International Fellowship
+          of Evangelical Students, is active in more than 170 countries, with the shared motto “Changing the world – one
+          student at a time”. Would you like to be more involved with IFES as a member of Alpha? You can become a student
+          donor via wijzijnifes.nl/studentdonateur.
 component:
   cards:
     articleCard:
@@ -221,6 +255,7 @@ component:
       choose-text: LANG-TODO
       fact-text: LANG-TODO
       ozon-text: LANG-TODO
+      ifes-text: LANG-TODO
     flux:
       header: LANG-TODO
       intro: LANG-TODO
@@ -345,6 +380,7 @@ mixin:
     sog: SOG
     board: General Board
     identity: Identity
+    relations: Relations
 tag:
   button:
     close: Close
