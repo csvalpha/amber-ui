@@ -158,40 +158,37 @@ template:
         partner-3: LANG-TODO
     relations:
       header: Verbanden
-      intro: C.S.V. Alpha is opgericht in 1980 en is dé christelijke gezelligheidsvereniging in
-        Enschede waar gezelligheid en christelijke vorming gecombineerd worden tot één unieke studentenvereniging.
-      paragraph2: De grondslag van Alpha is "de boodschap van de Bijbel als richtsnoer voor het leven". Als je lid
-        wordt kan je kiezen of je deze grondslag onderschrijft of respecteert. We staan hiermee niet alleen open voor
-        christenen, maar ook voor iedereen die respect heeft voor het christelijk geloof. Met deze grondslag blijft het
-        christelijk karakter van Alpha gewaarborgd, maar is Alpha tegelijkertijd voor allerlei soorten mensen een geschikte vereniging.
+      intro: Als vereniging staat Alpha niet op zichzelf. Binnen en buiten Enschede werken we samen met andere
+        studentenverenigingen en organisaties. Samen met de andere Enschedese verenigingen zetten we ons in voor het
+        studentenleven in de stad, we trekken op met de andere christelijke studentenverenigingen en we hebben
+        zusterverenigingen door heel Nederland.
+      paragraph2: Hieronder lees je bij welke verbanden Alpha is aangesloten en wat ze voor de vereniging en haar leden betekenen.
       associations:
         title: Onze verbanden
-        intro: "Deze grondslag uit zich in de drie kernaspecten van de vereniging: vriendschap, vorming en verantwoordelijkheid.
-          Rondom deze drie kernaspecten is de vereniging opgebouwd en alles wat we doen sluit hierop aan:"
-        fact: Onze eigen Sociëteit Flux is de ideale plek om vriendschappen op te bouwen en te onderhouden. Elke donderdag
-          ontmoeten we elkaar hier, het is de plek waar een drankje en een goed gesprek hand in hand gaan. Naast dat we elke donderdag
-          bij elkaar komen om elkaar te spreken op een laagdrempelige borrel, vinden er jaarlijks ook meerdere (thema) feesten plaats in
-          Flux. Hier is menig Alphaan wel voor te porren, en dat uit zich in de leukste outfits. Activiteiten op de kroeg lenen zich perfect
-          voor het opbouwen van vriendschappen, maar ook hierbuiten zijn er genoeg mogelijkheden. Samen lunchen in de bestuurskamer op de uni,
-          je innodigen bij een Alpha huis om mee te eten of een potje volleybal in het volkspark; het kan allemaal!
-        ozon: Bij Alpha hebben we persoonlijke ontwikkeling hoog in het vaandel staan. Deze vorming uit zich in activiteiten
-          als verenigingsavonden, sing-ins en natuurlijk de twee wekelijkse kring. Aan het begin van elk jaar kies je een kring
-          uit die bij jou past, waarmee je één keer in de twee weken samenkomt. Na een goede maaltijd snijden we hier serieuze thema’s
-          aan die ons bezighouden, zowel op geloofsgebied als maatschappelijk gebied. Daarnaast komen we meerdere keren per jaar met de
-          hele vereniging samen op de verenigingsavond, waar we luisteren naar een spreker en God aanbidden met de band van Alpha. Door de
-          diversiteit aan christelijke achtergronden binnen de vereniging is er altijd de mogelijkheid tot een interessante discussie waarbij elke mening telt!
-        choose: Alpha is een vereniging voor en door de leden. Daarom worden leden aangespoord zich in te zetten
-          voor de vereniging, maar ook voor hun omgeving. Dit kan bijvoorbeeld door middel van commissies, besturen of vrijwilligersacties.
-          Deze verantwoordelijkheid nemen draagt bij aan je persoonlijke groei en stoomt je klaar voor het “volwassen” leven. Alles
-           wat Alpha aan activiteiten aanbiedt, wordt georganiseerd door de leden van Alpha, aan de hand van verschillende commissies.
-           Denk hierbij aan het organiseren van grotere activiteiten zoals het gala, een skireis en weekenden weg. Maar ook het organiseren
-           van “slechts” avondvullende activiteiten, zoals een vormingsavond of een sportactiviteit, er is voor ieder wat wils!
-        ifes: Onze eigen Sociëteit Flux is de ideale plek om vriendschappen op te bouwen en te onderhouden. Elke donderdag
-          ontmoeten we elkaar hier, het is de plek waar een drankje en een goed gesprek hand in hand gaan. Naast dat we elke donderdag
-          bij elkaar komen om elkaar te spreken op een laagdrempelige borrel, vinden er jaarlijks ook meerdere (thema) feesten plaats in
-          Flux. Hier is menig Alphaan wel voor te porren, en dat uit zich in de leukste outfits. Activiteiten op de kroeg lenen zich perfect
-          voor het opbouwen van vriendschappen, maar ook hierbuiten zijn er genoeg mogelijkheden. Samen lunchen in de bestuurskamer op de uni,
-          je innodigen bij een Alpha huis om mee te eten of een potje volleybal in het volkspark; het kan allemaal!
+        intro: "Alpha is aangesloten bij vier verbanden:"
+        fact-title: P.K.v.V. Fact
+        fact: Fact, de Plaatselijke Kamer van Verenigingen, is het samenwerkingsorgaan van de vier grootste studentenverenigingen
+          van Enschede, AEGEE-Enschede, A.S.V. Taste, DSCC/DJCR Audentis et Virtutis en C.S.V. Alpha. Alle vier hebben ze een
+          eigen sociëteit in De Pakkerij aan de Oude Markt. Fact begon als informeel overleg tussen Alpha, Cheiron en Taste
+          onder de naam F.A.C.T. en is sinds 1993 een officiële vereniging. Fact behartigt de belangen van de verenigingen bij
+          de universiteit, de hogeschool, de gemeente en de Landelijke Kamer van Verenigingen, coördineert gezamenlijke
+          activiteiten en promoot het studentenleven in Enschede, onder andere met activiteiten voor (aankomende) studenten.
+        ozon-title: O.Z.O.N.
+        ozon: O.Z.O.N., het Overkoepelend Zuster Overleg Nederland, verbindt Alpha met haar drie zusterverenigingen CSR Delft,
+          SSR-Nu en Lux ad Mosam. Net als Alpha zijn het christelijke studentenverenigingen met een studentikoos karakter,
+          waar christelijke en gezellige activiteiten samengaan. De besturen zien elkaar regelmatig, bijvoorbeeld op gala's
+          en lunches, en elk jaar is er het OZON-congres. Ook als lid kom je de zusters tegen, op elkaars feesten en tijdens
+          de OZON-borrels.
+        choose-title: ChOOSE
+        choose: ChOOSE, het Christelijk Overlegorgaan Enschede, is de samenwerking tussen de vier christelijke
+          studentenverenigingen van Enschede, VGST, NSE, RSK en Alpha. De verenigingen blijven zelfstandig, maar organiseren
+          samen activiteiten, wisselen kennis uit en overleggen met elkaar. Het idee hierachter komt uit het gebed van Jezus
+          in Johannes 17:21, waarin hij bidt dat allen één mogen zijn.
+        ifes-title: IFES
+        ifes: IFES Nederland is een beweging van (internationale) studenten die samen bidden, de Bijbel lezen en getuigen.
+          Alpha is hier lid van, samen met onder andere Ichthus en C.S.F.R. Wereldwijd is IFES, de International Fellowship of
+          Evangelical Students, actief in meer dan 170 landen, met als gedeeld motto “Changing the world – one student at a
+          time”. Wil je als Alphaan meer betrokken zijn bij IFES? Dan kun je studentdonateur worden via wijzijnifes.nl/studentdonateur.
 component:
   cards:
     articleCard:

@@ -155,39 +155,38 @@ template:
         partner-3: LANG-TODO
     relations:
       header: Relations
-      intro: "C.S.V. Alpha was founded in 1980 and is the Christian social association in
-        Enschede where fellowship and Christian development are combined into one unique student association."
-      paragraph2: "Alpha’s foundation is \"the message of the Bible as a guideline for life.\" When you join,
-        you can choose whether to endorse or respect this foundation. This means we are open not only to Christians,
-        but also to anyone who respects the Christian faith. With this foundation, Alpha’s Christian character is preserved,
-        while at the same time Alpha is a suitable association for people from all kinds of backgrounds."
+      intro: As an association, Alpha does not stand on its own. Within and beyond Enschede we work together with other
+        student associations and organisations. Together with the other associations in Enschede we work on student life in
+        the city, we team up with the other Christian student associations, and we have sister associations all over the
+        Netherlands.
+      paragraph2: Below you can read which umbrella organisations Alpha is part of and what they mean for the association and its members.
       associations:
-        title: "Our relations"
-        intro: "This foundation is expressed in the three core aspects of the association: friendship, formation, and responsibility.
-          The association is built around these three core aspects, and everything we do aligns with them:"
-        fact: "Our own society, Flux, is the ideal place to build and maintain friendships. Every Thursday
-          we meet here, it’s the place where a drink and a good conversation go hand in hand. In addition to our weekly
-          casual gatherings on Thursdays, several (themed) parties are held in Flux each year. Many Alpha members are eager
-          to join in, often showing up in the most creative outfits. Activities at the bar are perfect for building friendships,
-          but there are also plenty of opportunities outside of it. Having lunch together in the boardroom at the university,
-          getting invited to an Alpha house for dinner, or playing a game of volleyball in the city park; it’s all possible!"
-        ozon: "At Alpha, personal development is a high priority. This formation takes shape in activities
-          such as association evenings, sing-ins, and of course the biweekly “kring” (small group). At the start of each year,
-          you choose a group that suits you, meeting once every two weeks. After a good meal, we discuss serious topics that matter to us,
-          both in terms of faith and social issues. Several times a year, the whole association comes together for the association evening,
-          where we listen to a speaker and worship God with Alpha’s band. Thanks to the diversity of Christian backgrounds within the association,
-          there is always room for an engaging discussion where every opinion matters!"
-        choose: "Alpha is an association run by and for its members. Members are encouraged to contribute
-          not only to the association but also to the wider community. This can be done through committees, boards, or volunteer work.
-          Taking on this responsibility contributes to personal growth and prepares you for “adult” life. All activities offered by Alpha
-          are organized by Alpha members through various committees. This includes organizing large events such as the gala, a ski trip,
-          and weekend getaways, as well as “smaller” evening activities, such as a formation night or a sports event, there’s something for everyone!"
-        ifes: "Our own society, Flux, is the ideal place to build and maintain friendships. Every Thursday
-          we meet here, it’s the place where a drink and a good conversation go hand in hand. In addition to our weekly
-          casual gatherings on Thursdays, several (themed) parties are held in Flux each year. Many Alpha members are eager
-          to join in, often showing up in the most creative outfits. Activities at the bar are perfect for building friendships,
-          but there are also plenty of opportunities outside of it. Having lunch together in the boardroom at the university,
-          getting invited to an Alpha house for dinner, or playing a game of volleyball in the city park; it’s all possible!"
+        title: Our relations
+        intro: "Alpha is part of four umbrella organisations:"
+        fact-title: P.K.v.V. Fact
+        fact: Fact, the local chamber of associations, is the partnership of the four largest student associations in
+          Enschede, AEGEE-Enschede, A.S.V. Taste, DSCC/DJCR Audentis et Virtutis and C.S.V. Alpha. All four have their own
+          society in De Pakkerij on the Oude Markt. Fact started as informal talks between Alpha, Cheiron and Taste under the
+          name F.A.C.T. and has been an official association since 1993. Fact represents the associations towards the
+          university, the university of applied sciences, the municipality and the national chamber of associations
+          (LKvV), coordinates joint activities, and promotes student life in Enschede, for example with activities for
+          (prospective) students.
+        ozon-title: O.Z.O.N.
+        ozon: O.Z.O.N. (Overkoepelend Zuster Overleg Nederland) connects Alpha with its three sister associations CSR Delft,
+          SSR-Nu and Lux ad Mosam. Like Alpha, they are Christian student associations with a traditional student character,
+          where Christian and social activities go hand in hand. The boards meet regularly, for example at galas and lunches,
+          and every year there is the OZON congress. Members meet each other too, at each other's parties and at the OZON drinks.
+        choose-title: ChOOSE
+        choose: ChOOSE, the Christian consultative body of Enschede, is the partnership of the four Christian student
+          associations in Enschede, VGST, NSE, RSK and Alpha. The associations stay independent, but organise activities
+          together, share knowledge and consult each other. The idea behind it comes from the prayer of Jesus in John 17:21,
+          in which he prays that all may be one.
+        ifes-title: IFES
+        ifes: IFES Netherlands is a movement of (international) students who pray, read the Bible and witness together. Alpha
+          is a member, together with associations such as Ichthus and C.S.F.R. Worldwide, IFES, the International Fellowship
+          of Evangelical Students, is active in more than 170 countries, with the shared motto “Changing the world – one
+          student at a time”. Would you like to be more involved with IFES as a member of Alpha? You can become a student
+          donor via wijzijnifes.nl/studentdonateur.
 component:
   cards:
     articleCard:
