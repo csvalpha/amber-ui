@@ -165,7 +165,11 @@ export default class User extends Model {
   }
 
   get currentMemberships() {
-    return this.memberships.filter((membership) =>
+    // memberships is an async relationship: a PromiseManyArray, which no longer
+    // has array methods such as filter. Use its loaded content; reading it also
+    // starts loading the memberships, and this getter updates once they load.
+    const memberships = this.memberships.content ?? [];
+    return memberships.filter((membership) =>
       membership.get('userIsCurrentlyMember')
     );
   }

@@ -2,7 +2,12 @@ import { module, test } from 'qunit';
 import { setupApplicationTest } from 'ember-qunit';
 import { setupMirage } from 'ember-cli-mirage/test-support';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { currentURL, visit } from '@ember/test-helpers';
+import { currentURL, settled, visit } from '@ember/test-helpers';
+import { tracked } from '@glimmer/tracking';
+
+class Permissions {
+  @tracked loaded = false;
+}
 
 module('Acceptance | page actions', function (hooks) {
   setupApplicationTest(hooks);
@@ -55,6 +60,28 @@ module('Acceptance | page actions', function (hooks) {
     assert
       .dom('#navbar-page-actions [data-test-link="articles.new"]')
       .doesNotExist();
+  });
+
+  test('page actions update when the permissions load after the page', async function (assert) {
+    // Mimic permissions that finish loading after the page was set up, as
+    // happens right after logging in
+    const permissions = new Permissions();
+    this.owner.lookup('service:session').hasPermission = (name) =>
+      permissions.loaded && name === 'article.update';
+    this.server.create('article', { id: 1 });
+
+    await visit('/articles/1');
+
+    assert
+      .dom('#navbar-page-actions [data-test-link="articles.article.edit"]')
+      .doesNotExist('no edit button before the permissions are loaded');
+
+    permissions.loaded = true;
+    await settled();
+
+    assert
+      .dom('#navbar-page-actions [data-test-link="articles.article.edit"]')
+      .exists('the edit button shows without a reload');
   });
 
   test('the sidebar renders for a user with every permission', async function (assert) {
