@@ -26,6 +26,65 @@ import n from 'eslint-plugin-n';
 
 import babelParser from '@babel/eslint-parser';
 
+/**
+ * ESLint 10 asks the parser's scope manager to add the configured globals
+ * through `scopeManager.addGlobals()`. @babel/eslint-parser 7 ships an older
+ * eslint-scope without that method, and @babel/eslint-parser 8 needs Babel 8,
+ * which ember-cli-babel does not support yet. Until then, add the method the
+ * same way eslint-scope 9 does (GlobalScope#__addVariables).
+ * TODO: remove this and use babelParser directly with @babel/eslint-parser 8.
+ */
+function addGlobals(names) {
+  const globalScope = this.globalScope;
+  const namesSet = new Set(names);
+
+  for (const name of names) {
+    globalScope.__defineGeneric(
+      name,
+      globalScope.set,
+      globalScope.variables,
+      null,
+      null
+    );
+  }
+
+  globalScope.through = globalScope.through.filter((reference) => {
+    const variable = globalScope.set.get(reference.identifier.name);
+
+    if (!namesSet.has(reference.identifier.name)) {
+      return true;
+    }
+
+    reference.resolved = variable;
+    variable.references.push(reference);
+    return false;
+  });
+
+  globalScope.implicit.variables = globalScope.implicit.variables.filter(
+    (variable) => {
+      if (!namesSet.has(variable.name)) {
+        return true;
+      }
+
+      globalScope.implicit.set.delete(variable.name);
+      return false;
+    }
+  );
+
+  globalScope.implicit.left = globalScope.implicit.left.filter(
+    (reference) => !namesSet.has(reference.identifier.name)
+  );
+}
+
+const babelParserWithAddGlobals = {
+  meta: { name: 'babel-eslint-parser-with-add-globals' },
+  parseForESLint(code, options) {
+    const result = babelParser.parseForESLint(code, options);
+    result.scopeManager.addGlobals ??= addGlobals;
+    return result;
+  },
+};
+
 const esmParserOptions = {
   ecmaFeatures: { modules: true },
   ecmaVersion: 'latest',
@@ -70,7 +129,7 @@ export default [
   {
     files: ['**/*.js'],
     languageOptions: {
-      parser: babelParser,
+      parser: babelParserWithAddGlobals,
     },
   },
   {
