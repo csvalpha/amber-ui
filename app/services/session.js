@@ -38,15 +38,18 @@ export default class SessionService extends BaseSessionService {
   }
 
   async handleAuthentication() {
-    super.handleAuthentication(...arguments);
-
+    // Load the user before redirecting, so the permission checks of the page
+    // the user tried to open (the attempted transition) can pass
     try {
       await this.loadUser();
     } catch (err) {
       if (err.name !== 'AbortError') {
         await this.invalidate();
+        return;
       }
     }
+
+    super.handleAuthentication(...arguments);
   }
 
   async loadUser() {
