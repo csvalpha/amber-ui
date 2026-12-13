@@ -24,7 +24,7 @@ First time on Node 26: `nvm install && npm install --global yarn@1.22.22` (Node 
 8. Don't over-abstract: write code inline where it is used; add a util, service or base class only when several places share real logic
 
 ## Linting
-ESLint 9 flat config: `eslint.config.mjs`, based on the ember-cli classic app blueprint (eslint:recommended, ember/recommended, warp-drive/recommended, prettier, qunit/recommended for tests, n for node files). ESLint 10 needs @babel/eslint-parser 8, which is blocked with Babel 8
+ESLint 10 flat config: `eslint.config.mjs`, based on the ember-cli classic app blueprint (eslint:recommended, ember/recommended, warp-drive/recommended, prettier, qunit/recommended for tests, n for node files)
 Prettier: `.prettierrc.js` → `singleQuote: true`
 Errors: camelcase (properties: always), lines-between-class-members (except single line), ember/no-array-prototype-extensions
 Off with `TODO: activate this`: ember/no-runloop, qunit/require-expect, warp-drive legacy store/import rules
@@ -401,6 +401,7 @@ Logs: `docker logs development-environment-alpha-1`
 Temporary fixes needed for `use-ember-modules` / Ember 7. Remove each one when its upstream fix ships.
 - `resolutions["ember-ref-bucket/ember-cli-htmlbars"]`: ember-ref-bucket 5 (pulled in by ember-bootstrap 6.7) depends on ember-cli-htmlbars 6, which breaks the build with `use-ember-modules`. ember-ref-bucket 6 drops it but is breaking, and ember-bootstrap only supports it from 7.0 ([ember-bootstrap#2270](https://github.com/ember-bootstrap/ember-bootstrap/pull/2270)). Remove after upgrading to ember-bootstrap 7.
 - `.yarn/patches/ember-auto-import-npm-2.13.2-*.patch` (via `resolutions["ember-auto-import"]`): ember-auto-import 2.13.x rewrites `@ember/*` imports in v2 addons to `ember-source/@ember/...` and then externalizes them when the addon does not depend on `ember-source`, so the app fails at boot with `Could not find module ember-source/@ember/runloop/index.js`. The patch stops externalizing `ember-source`. Related upstream: [ember-auto-import#683](https://github.com/embroider-build/ember-auto-import/issues/683). Remove once a release fixes it; to bump ember-auto-import, change the version in the resolution and run `yarn patch ember-auto-import` again.
+- `eslint.config.mjs` wraps `@babel/eslint-parser` 7 to add `scopeManager.addGlobals()`, which ESLint 10 calls and the parser's old eslint-scope lacks (crash: `scopeManager.addGlobals is not a function`). @babel/eslint-parser 8 has it but needs Babel 8, which ember-cli-babel does not support yet (#1131). Remove the wrapper when moving to Babel 8.
 
 ## Key Packages
 ember-data / WarpDrive (`@warp-drive/legacy`, `@warp-drive/ember`), ember-simple-auth (OAuth2 with amber-api), ember-can, ember-intl, ember-bootstrap, ember-concurrency, ember-power-select, ember-file-upload, ember-cli-mirage, ember-moment, Font Awesome, Sentry
