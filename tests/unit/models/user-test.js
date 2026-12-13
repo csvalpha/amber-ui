@@ -135,4 +135,44 @@ module('Unit | Model | user', function (hooks) {
       assert.notOk(user.get('hasBirthdayToday'));
     });
   });
+
+  test('User#currentMemberships returns the loaded current memberships', async function (assert) {
+    const store = this.owner.lookup('service:store');
+    const past = moment().subtract(2, 'years').toDate();
+    const ended = moment().subtract(1, 'year').toDate();
+
+    const member = store.push({
+      data: {
+        id: '10',
+        type: 'user',
+        relationships: {
+          memberships: {
+            data: [
+              { id: '1', type: 'membership' },
+              { id: '2', type: 'membership' },
+            ],
+          },
+        },
+      },
+      included: [
+        { id: '1', type: 'membership', attributes: { startDate: past } },
+        {
+          id: '2',
+          type: 'membership',
+          attributes: { startDate: past, endDate: ended },
+        },
+      ],
+    });
+
+    await member.memberships;
+
+    assert.deepEqual(
+      member.currentMemberships.map((membership) => membership.id),
+      ['1']
+    );
+  });
+
+  test('User#currentMemberships is empty without memberships', function (assert) {
+    assert.deepEqual(user.currentMemberships, []);
+  });
 });

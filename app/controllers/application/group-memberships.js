@@ -18,7 +18,8 @@ export default class GroupMembershipsController extends Controller {
   @tracked selectedTab = this.currentMembershipsTab;
 
   get models() {
-    return this.model.memberships;
+    // memberships is an async hasMany: filter its loaded content
+    return this.model.memberships.content ?? [];
   }
 
   get selectedModels() {

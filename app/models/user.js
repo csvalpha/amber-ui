@@ -164,7 +164,7 @@ export default class User extends Model {
   }
 
   get currentMemberships() {
-    return this.memberships.filter((membership) =>
+    return (this.memberships.content ?? []).filter((membership) =>
       membership.get('userIsCurrentlyMember')
     );
   }
