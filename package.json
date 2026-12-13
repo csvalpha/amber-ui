@@ -54,7 +54,7 @@
     "bootstrap": "^5.2.3",
     "broccoli-asset-rev": "^3.0.0",
     "ember-async-data": "^2.0.0",
-    "ember-auto-import": "^2.13.1",
+    "ember-auto-import": "^2.13.2",
     "ember-basic-dropdown": "^9.1.0",
     "ember-bootstrap": "^6.7.0",
     "ember-can": "^8.0.0",
@@ -123,7 +123,9 @@
   "resolutions": {
     "@embroider/macros": "^1.20.2",
     "@ember/test-waiters": "^4.1.2",
-    "fast-sourcemap-concat": "ef4/fast-sourcemap-concat#ec9dc9981503f2e56d2233430681866741bc170c"
+    "fast-sourcemap-concat": "ef4/fast-sourcemap-concat#ec9dc9981503f2e56d2233430681866741bc170c",
+    "ember-ref-bucket/ember-cli-htmlbars": "^7.0.1",
+    "ember-auto-import": "patch:ember-auto-import@npm%3A2.13.2#./.yarn/patches/ember-auto-import-npm-2.13.2-79ef2ce122.patch"
   },
   "engines": {
     "node": ">= 22.22"
