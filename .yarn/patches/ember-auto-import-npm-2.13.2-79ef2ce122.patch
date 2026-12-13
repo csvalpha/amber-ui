@@ -1,0 +1,20 @@
+Workaround for Ember 7 / `use-ember-modules`: ember-auto-import 2.13.x renames
+`@ember/*` imports in v2 addons to `ember-source/@ember/...` and then externalizes
+them when the addon does not list `ember-source` as a dependency, which breaks
+boot ("Could not find module ember-source/@ember/runloop/index.js imported from
+@sentry/ember"). Remove this patch once upstream stops externalizing ember-source.
+Upstream: https://github.com/embroider-build/ember-auto-import/issues/683
+
+diff --git a/js/webpack.js b/js/webpack.js
+index 590bf626a41208ba632bbd9b38938bcfb04ac043..0ae51215c243ec4187002649e0e9e423fd54635e 100644
+--- a/js/webpack.js
++++ b/js/webpack.js
+@@ -330,7 +330,7 @@ class WebpackBundler extends broccoli_plugin_1.default {
+                     this.externalizedByUs.add(request);
+                     return callback(undefined, 'commonjs ' + request);
+                 }
+-                if (!pkg.hasDependency(name)) {
++                if (!pkg.hasDependency(name) && name !== 'ember-source') {
+                     // v2 addons are allowed to resolve these special virtual peers from
+                     // the app
+                     if (shared_internals_1.emberVirtualPeerDeps.has(name) &&
