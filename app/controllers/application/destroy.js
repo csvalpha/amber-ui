@@ -8,7 +8,13 @@ export default class DestroyController extends EditController {
   successMessage = 'Verwijderen gelukt!';
   cancelMessage = 'Verwijderen geannuleerd.';
   cancelTransitionTarget = null;
-  successTransitionModel = null;
+
+  // A getter and not a class field: a class field would shadow the
+  // successTransitionModel getters of subclasses, so they would redirect
+  // without a model
+  get successTransitionModel() {
+    return null;
+  }
 
   get cancelTransitionModel() {
     return this.model;
