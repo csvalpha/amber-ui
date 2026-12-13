@@ -10,11 +10,12 @@
 // };
 
 module.exports = function (app) {
-  const globSync = require('glob').sync;
-  const mocks = globSync('./mocks/**/*.js', { cwd: __dirname }).map(require);
-  const proxies = globSync('./proxies/**/*.js', { cwd: __dirname }).map(
-    require
-  );
+  const { globSync } = require('glob');
+  // dotRelative keeps the leading `./`, so require() resolves the files
+  // relative to this directory instead of looking for a package.
+  const options = { cwd: __dirname, dotRelative: true };
+  const mocks = globSync('./mocks/**/*.js', options).map(require);
+  const proxies = globSync('./proxies/**/*.js', options).map(require);
 
   // Log proxy requests
   const morgan = require('morgan');
