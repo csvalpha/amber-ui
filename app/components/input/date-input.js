@@ -1,5 +1,6 @@
 import { action } from '@ember/object';
 import { service } from '@ember/service';
+import { isNone } from '@ember/utils';
 import moment from 'moment';
 import InputTimeInputComponent from './time-input';
 
@@ -26,6 +27,28 @@ export default class InputDateInputComponent extends InputTimeInputComponent {
 
   get showNativeDateInput() {
     return this.media.isMobile;
+  }
+
+  get inputValue() {
+    return isNone(this.args.dateValue) ? '' : super.inputValue;
+  }
+
+  // An emptied input clears the date, so an optional date can be removed again
+  @action
+  updateInputValue(event) {
+    if (event.target.value === '') {
+      this.args.onChange(null);
+    } else {
+      super.updateInputValue(event);
+    }
+  }
+
+  // Pikaday only reports picked dates, so clearing the text is handled here
+  @action
+  onPikadayInputChange(event) {
+    if (event.target.value === '') {
+      this.args.onChange(null);
+    }
   }
 
   @action
