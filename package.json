@@ -97,7 +97,7 @@
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-qunit": "^8.1.2",
     "file-saver": "^2.0.5",
-    "glob": "^4.0.5",
+    "glob": "^14.0.0",
     "http-proxy": "^1.1.6",
     "loader.js": "^4.7.0",
     "miragejs": "^0.1.48",
