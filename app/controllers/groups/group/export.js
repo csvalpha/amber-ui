@@ -1,4 +1,3 @@
-// eslint-disable-next-line ember/no-computed-properties-in-native-classes
 import { action, computed } from '@ember/object';
 import Controller from '@ember/controller';
 import { service } from '@ember/service';
@@ -125,6 +124,7 @@ export default class GroupExportController extends Controller {
     },
   ];
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('questions.@each.answer')
   get questionAnswered() {
     return (
@@ -133,6 +133,7 @@ export default class GroupExportController extends Controller {
     );
   }
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('userPropertyOptions.@each.isChecked')
   get checkedFieldsValid() {
     return this.userPropertyOptions.filter((p) => p.isChecked).length > 0;

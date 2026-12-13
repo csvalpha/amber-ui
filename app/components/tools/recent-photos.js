@@ -22,13 +22,11 @@ export default class RecentPhotos extends Component {
   }
 
   async loadPhotosWithComments() {
-    /* eslint-disable camelcase */
     const comments = await this.store.query('photo-comment', {
       sort: '-created_at',
       include: 'photo',
       page: { number: '1', size: AMOUNT_OF_COMMENTS },
     });
-    /* eslint-enable camelcase */
 
     const photos = [];
     for (const comment of comments) {
