@@ -1,7 +1,7 @@
 # AI Dev Guide - AMBER UI
 
 ## Env
-Ember 6.12 LTS (Octane), ember-cli 7.4 (classic build), ember-data 5.8 (WarpDrive), Node 26 (`.nvmrc`, `node:26` image in `Dockerfile`), Yarn 3.5.1 (`.yarn/releases`)
+Ember 7.4 LTS (Octane), ember-cli 7.4 (classic build), ember-data 5.8 (WarpDrive), Node 26 (`.nvmrc`, `node:26` image in `Dockerfile`), Yarn 4.19 (`.yarn/releases`)
 Container: `development-environment-alpha-1` (same as AMBER API and SOFIA)
 Path in container: `~/amber-ui`
 Shell: Must use `/bin/bash -l` for PATH, then load Node 26 with nvm (the container's default Node is older)
@@ -11,7 +11,7 @@ API: amber-api v1 (JSON:API) via `/api/v1` (proxied), SOFIA at http://localhost:
 Run: enter container, `cd ~/amber-ui`, `nvm use`, `ember s`, open http://localhost:4200
 CMD: `docker exec -it development-environment-alpha-1 /bin/bash -l -c "source ~/.nvm/nvm.sh && cd ~/amber-ui && nvm use && yarn <cmd>"`
 Direct: Enter container, `cd ~/amber-ui`, `nvm use`, then run `yarn <cmd>` / `ember <cmd>`
-First time on Node 26: `nvm install && npm install --global yarn@1.22.22` (Node 25+ has no corepack; Yarn 1 hands over to 3.5.1 in `.yarn/releases`), then `yarn install`
+First time on Node 26: `nvm install && npm install --global yarn@1.22.22` (Node 25+ has no corepack; Yarn 1 hands over to Yarn 4 in `.yarn/releases`), then `yarn install`
 
 ## Rules
 1. Follow existing patterns
@@ -396,6 +396,11 @@ Run cmd: `docker exec -it development-environment-alpha-1 /bin/bash -l -c "sourc
 Git Bash on Windows: prefix with `MSYS_NO_PATHCONV=1`, else `/bin/bash` is rewritten to a Windows path
 Logs: `docker logs development-environment-alpha-1`
 `node_modules` is a Docker volume: run `yarn install` inside the container, not on the host
+
+## Dependency workarounds
+Temporary fixes needed for `use-ember-modules` / Ember 7. Remove each one when its upstream fix ships.
+- `resolutions["ember-ref-bucket/ember-cli-htmlbars"]`: ember-ref-bucket 5 (pulled in by ember-bootstrap 6.7) depends on ember-cli-htmlbars 6, which breaks the build with `use-ember-modules`. ember-ref-bucket 6 drops it but is breaking, and ember-bootstrap only supports it from 7.0 ([ember-bootstrap#2270](https://github.com/ember-bootstrap/ember-bootstrap/pull/2270)). Remove after upgrading to ember-bootstrap 7.
+- `.yarn/patches/ember-auto-import-npm-2.13.2-*.patch` (via `resolutions["ember-auto-import"]`): ember-auto-import 2.13.x rewrites `@ember/*` imports in v2 addons to `ember-source/@ember/...` and then externalizes them when the addon does not depend on `ember-source`, so the app fails at boot with `Could not find module ember-source/@ember/runloop/index.js`. The patch stops externalizing `ember-source`. Related upstream: [ember-auto-import#683](https://github.com/embroider-build/ember-auto-import/issues/683). Remove once a release fixes it; to bump ember-auto-import, change the version in the resolution and run `yarn patch ember-auto-import` again.
 
 ## Key Packages
 ember-data / WarpDrive (`@warp-drive/legacy`, `@warp-drive/ember`), ember-simple-auth (OAuth2 with amber-api), ember-can, ember-intl, ember-bootstrap, ember-concurrency, ember-power-select, ember-file-upload, ember-cli-mirage, ember-moment, Font Awesome, Sentry
