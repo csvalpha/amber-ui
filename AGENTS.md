@@ -1,7 +1,7 @@
 # AI Dev Guide - AMBER UI
 
 ## Env
-Ember 6.12 LTS (Octane), ember-cli 7.4 (classic build), ember-data 5.8 (WarpDrive), Node 26 (`.nvmrc`, `node:26` image in `Dockerfile`), Yarn 3.5.1 (`.yarn/releases`)
+Ember 6.12 LTS (Octane), ember-cli 7.4 (classic build), ember-data 5.8 (WarpDrive), Node 26 (`.nvmrc`, `node:26` image in `Dockerfile`), Yarn 4.19 (`.yarn/releases`)
 Container: `development-environment-alpha-1` (same as AMBER API and SOFIA)
 Path in container: `~/amber-ui`
 Shell: Must use `/bin/bash -l` for PATH, then load Node 26 with nvm (the container's default Node is older)
@@ -11,7 +11,7 @@ API: amber-api v1 (JSON:API) via `/api/v1` (proxied), SOFIA at http://localhost:
 Run: enter container, `cd ~/amber-ui`, `nvm use`, `ember s`, open http://localhost:4200
 CMD: `docker exec -it development-environment-alpha-1 /bin/bash -l -c "source ~/.nvm/nvm.sh && cd ~/amber-ui && nvm use && yarn <cmd>"`
 Direct: Enter container, `cd ~/amber-ui`, `nvm use`, then run `yarn <cmd>` / `ember <cmd>`
-First time on Node 26: `nvm install && npm install --global yarn@1.22.22` (Node 25+ has no corepack; Yarn 1 hands over to 3.5.1 in `.yarn/releases`), then `yarn install`
+First time on Node 26: `nvm install && npm install --global yarn@1.22.22` (Node 25+ has no corepack; Yarn 1 hands over to Yarn 4 in `.yarn/releases`), then `yarn install`
 
 ## Rules
 1. Follow existing patterns
