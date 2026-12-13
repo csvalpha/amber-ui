@@ -33,7 +33,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7.0.0, @babel/core@npm:^7.12.0, @babel/core@npm:^7.12.3, @babel/core@npm:^7.16.10, @babel/core@npm:^7.16.7, @babel/core@npm:^7.22.20, @babel/core@npm:^7.24.4, @babel/core@npm:^7.25.2, @babel/core@npm:^7.26.0, @babel/core@npm:^7.29.0, @babel/core@npm:^7.29.16, @babel/core@npm:^7.3.4":
+"@babel/core@npm:^7.0.0, @babel/core@npm:^7.12.0, @babel/core@npm:^7.12.3, @babel/core@npm:^7.16.10, @babel/core@npm:^7.16.7, @babel/core@npm:^7.22.20, @babel/core@npm:^7.24.4, @babel/core@npm:^7.25.2, @babel/core@npm:^7.29.0, @babel/core@npm:^7.29.16, @babel/core@npm:^7.29.19, @babel/core@npm:^7.3.4":
   version: 7.29.19
   resolution: "@babel/core@npm:7.29.19"
   dependencies:
@@ -56,7 +56,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/eslint-parser@npm:^7.23.10, @babel/eslint-parser@npm:^7.25.1, @babel/eslint-parser@npm:^7.28.6":
+"@babel/eslint-parser@npm:^7.23.10, @babel/eslint-parser@npm:^7.28.6, @babel/eslint-parser@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/eslint-parser@npm:7.29.17"
   dependencies:
@@ -435,7 +435,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-proposal-decorators@npm:^7.13.5, @babel/plugin-proposal-decorators@npm:^7.16.7, @babel/plugin-proposal-decorators@npm:^7.24.7, @babel/plugin-proposal-decorators@npm:^7.29.7":
+"@babel/plugin-proposal-decorators@npm:^7.13.5, @babel/plugin-proposal-decorators@npm:^7.16.7, @babel/plugin-proposal-decorators@npm:^7.29.17, @babel/plugin-proposal-decorators@npm:^7.29.7":
   version: 7.29.17
   resolution: "@babel/plugin-proposal-decorators@npm:7.29.17"
   dependencies:
@@ -1846,7 +1846,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember/test-helpers@npm:^5.8.0":
+"@ember/test-helpers@npm:^5.8.1":
   version: 5.8.1
   resolution: "@ember/test-helpers@npm:5.8.1"
   dependencies:
@@ -2009,7 +2009,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@faker-js/faker@npm:^10.0.0":
+"@faker-js/faker@npm:^10.6.0":
   version: 10.6.0
   resolution: "@faker-js/faker@npm:10.6.0"
   checksum: 8/36ddfdbb34dbd262c7aeb3cb918b8ed3456b0d7a9dc4b0a61050bf731c37f17a236b316d40af29cc281019cd1870004008609ecb8161c4346f5d61836ed7c07b
@@ -2850,7 +2850,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/ember@npm:^11.21.0":
+"@sentry/ember@npm:^11.27.0":
   version: 11.27.0
   resolution: "@sentry/ember@npm:11.27.0"
   dependencies:
@@ -3453,17 +3453,17 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "amber-ui@workspace:."
   dependencies:
-    "@babel/core": "npm:^7.26.0"
-    "@babel/eslint-parser": "npm:^7.25.1"
-    "@babel/plugin-proposal-decorators": "npm:^7.24.7"
+    "@babel/core": "npm:^7.29.19"
+    "@babel/eslint-parser": "npm:^7.29.17"
+    "@babel/plugin-proposal-decorators": "npm:^7.29.17"
     "@ember-intl/lint": "npm:^2.5.0"
     "@ember-intl/v1-compat": "npm:^2.0.8"
     "@ember/optional-features": "npm:^3.0.0"
     "@ember/render-modifiers": "npm:^4.0.0"
     "@ember/string": "npm:^4.0.1"
-    "@ember/test-helpers": "npm:^5.8.0"
+    "@ember/test-helpers": "npm:^5.8.1"
     "@ember/test-waiters": "npm:^4.1.2"
-    "@faker-js/faker": "npm:^10.0.0"
+    "@faker-js/faker": "npm:^10.6.0"
     "@fortawesome/ember-fontawesome": "npm:^3.1.1"
     "@fortawesome/fontawesome-free": "npm:^7.3.1"
     "@fortawesome/fontawesome-svg-core": "npm:^7.3.1"
@@ -3472,14 +3472,14 @@ __metadata:
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@glimmer/component": "npm:^2.2.1"
     "@glimmer/tracking": "npm:^1.1.2"
-    "@sentry/ember": "npm:^11.21.0"
+    "@sentry/ember": "npm:^11.27.0"
     "@warp-drive/ember": "npm:~5.8.2"
     "@warp-drive/json-api": "npm:~5.8.2"
     "@warp-drive/legacy": "npm:~5.8.2"
     "@warp-drive/utilities": "npm:~5.8.2"
-    bootstrap: "npm:^5.2.3"
+    bootstrap: "npm:^5.3.9"
     broccoli-asset-rev: "npm:^3.0.0"
-    ember-async-data: "npm:^2.0.0"
+    ember-async-data: "npm:^2.0.1"
     ember-auto-import: "npm:^2.13.2"
     ember-basic-dropdown: "npm:^9.1.0"
     ember-bootstrap: "npm:^6.7.0"
@@ -3493,58 +3493,58 @@ __metadata:
     ember-cli-htmlbars: "npm:^7.0.1"
     ember-cli-inject-live-reload: "npm:^2.1.0"
     ember-cli-mirage: "npm:^3.0.4"
-    ember-cli-page-object: "npm:^2.0.0"
+    ember-cli-page-object: "npm:^2.3.2"
     ember-cli-sass: "npm:^11.0.1"
     ember-cli-showdown: "npm:^10.0.0"
     ember-cli-sri: "npm:^2.1.1"
     ember-cli-terser: "npm:^4.0.2"
     ember-composable-helpers: "npm:^5.0.0"
-    ember-concurrency: "npm:^5.0.0"
+    ember-concurrency: "npm:^5.3.1"
     ember-data: "npm:~5.8.2"
     ember-file-upload: "npm:^10.1.0"
     ember-intl: "npm:^9.4.2"
     ember-keyboard-shortcuts: "npm:^1.2.0"
     ember-load-initializers: "npm:^3.0.1"
-    ember-modifier: "npm:^4.2.0"
+    ember-modifier: "npm:^4.3.0"
     ember-moment: "npm:^11.1.0"
-    ember-pikaday: "npm:^5.1.1"
+    ember-pikaday: "npm:^5.1.2"
     ember-power-select: "npm:^9.0.7"
-    ember-qunit: "npm:^9.2.0"
-    ember-resolver: "npm:^13.2.0"
+    ember-qunit: "npm:^9.3.0"
+    ember-resolver: "npm:^13.3.0"
     ember-simple-auth: "npm:^8.4.1"
     ember-source: "npm:~7.4.0"
     ember-template-lint: "npm:^7.9.4"
     ember-test-selectors: "npm:^7.1.0"
     ember-truth-helpers: "npm:^5.0.0"
     eslint: "npm:^8.57.1"
-    eslint-config-prettier: "npm:^9.1.0"
-    eslint-plugin-ember: "npm:^12.2.1"
+    eslint-config-prettier: "npm:^9.1.2"
+    eslint-plugin-ember: "npm:^12.7.5"
     eslint-plugin-n: "npm:^18.6.0"
-    eslint-plugin-prettier: "npm:^5.2.1"
-    eslint-plugin-qunit: "npm:^8.1.2"
+    eslint-plugin-prettier: "npm:^5.5.7"
+    eslint-plugin-qunit: "npm:^8.2.6"
     file-saver: "npm:^2.0.5"
-    glob: "npm:^14.0.0"
-    http-proxy: "npm:^1.1.6"
+    glob: "npm:^14.0.9"
+    http-proxy: "npm:^1.18.1"
     loader.js: "npm:^4.7.0"
     miragejs: "npm:^0.1.48"
-    moment: "npm:^2.29.4"
+    moment: "npm:^2.31.0"
     moment-locales-webpack-plugin: "npm:^1.2.0"
-    morgan: "npm:^1.3.2"
-    npm-run-all2: "npm:^5.0.0"
-    prettier: "npm:^3.3.3"
+    morgan: "npm:^1.12.1"
+    npm-run-all2: "npm:^5.0.2"
+    prettier: "npm:^3.10.2"
     qrcode: "npm:^1.5.4"
     qunit: "npm:^2.26.0"
     qunit-dom: "npm:^3.6.0"
-    remove-markdown: "npm:^0.5.0"
-    sass: "npm:^1.62.1"
+    remove-markdown: "npm:^0.8.3"
+    sass: "npm:^1.109.0"
     showdown: "npm:^2.1.0"
-    stylelint: "npm:^18.1.0"
+    stylelint: "npm:^18.2.0"
     stylelint-config-sass-guidelines: "npm:^14.0.0"
     stylelint-config-standard: "npm:^41.1.0"
     stylelint-order: "npm:^9.0.0"
     stylelint-scss: "npm:^7.5.0"
-    tracked-built-ins: "npm:^4.0.0"
-    webpack: "npm:^5.112.2"
+    tracked-built-ins: "npm:^4.1.2"
+    webpack: "npm:^5.113.0"
   languageName: unknown
   linkType: soft
 
@@ -4190,7 +4190,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bootstrap@npm:^5.2.3":
+"bootstrap@npm:^5.3.9":
   version: 5.3.9
   resolution: "bootstrap@npm:5.3.9"
   peerDependencies:
@@ -5963,7 +5963,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-async-data@npm:^2.0.0":
+"ember-async-data@npm:^2.0.1":
   version: 2.0.1
   resolution: "ember-async-data@npm:2.0.1"
   dependencies:
@@ -6392,7 +6392,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-page-object@npm:^2.0.0":
+"ember-cli-page-object@npm:^2.3.2":
   version: 2.3.2
   resolution: "ember-cli-page-object@npm:2.3.2"
   dependencies:
@@ -6674,7 +6674,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-concurrency@npm:^5.0.0":
+"ember-concurrency@npm:^5.3.1":
   version: 5.3.1
   resolution: "ember-concurrency@npm:5.3.1"
   dependencies:
@@ -6883,7 +6883,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.2.0, ember-modifier@npm:^4.3.0":
+"ember-modifier@npm:^3.2.7 || ^4.0.0, ember-modifier@npm:^4.0.0, ember-modifier@npm:^4.3.0":
   version: 4.3.0
   resolution: "ember-modifier@npm:4.3.0"
   dependencies:
@@ -6919,7 +6919,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-pikaday@npm:^5.1.1":
+"ember-pikaday@npm:^5.1.2":
   version: 5.1.2
   resolution: "ember-pikaday@npm:5.1.2"
   dependencies:
@@ -6976,7 +6976,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-qunit@npm:^9.2.0":
+"ember-qunit@npm:^9.3.0":
   version: 9.3.0
   resolution: "ember-qunit@npm:9.3.0"
   dependencies:
@@ -7011,7 +7011,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-resolver@npm:^13.2.0":
+"ember-resolver@npm:^13.3.0":
   version: 13.3.0
   resolution: "ember-resolver@npm:13.3.0"
   checksum: 8/14a3a637673a0c0d66357e678488bb186bca85b94007fc9838c1083c2d503fd8bdbe0ed779bd7865836e6a55c809dd8f609fe32e1ed16a6756092fa97064060d
@@ -7429,7 +7429,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-prettier@npm:^9.1.0":
+"eslint-config-prettier@npm:^9.1.2":
   version: 9.1.2
   resolution: "eslint-config-prettier@npm:9.1.2"
   peerDependencies:
@@ -7440,7 +7440,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-ember@npm:^12.2.1":
+"eslint-plugin-ember@npm:^12.7.5":
   version: 12.7.5
   resolution: "eslint-plugin-ember@npm:12.7.5"
   dependencies:
@@ -7503,7 +7503,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-prettier@npm:^5.2.1":
+"eslint-plugin-prettier@npm:^5.5.7":
   version: 5.5.7
   resolution: "eslint-plugin-prettier@npm:5.5.7"
   dependencies:
@@ -7523,7 +7523,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-qunit@npm:^8.1.2":
+"eslint-plugin-qunit@npm:^8.2.6":
   version: 8.2.6
   resolution: "eslint-plugin-qunit@npm:8.2.6"
   dependencies:
@@ -8698,7 +8698,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^14.0.0, glob@npm:^14.0.3":
+"glob@npm:^14.0.3, glob@npm:^14.0.9":
   version: 14.0.9
   resolution: "glob@npm:14.0.9"
   dependencies:
@@ -9070,7 +9070,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"http-proxy@npm:^1.1.6, http-proxy@npm:^1.18.1":
+"http-proxy@npm:^1.18.1":
   version: 1.18.1
   resolution: "http-proxy@npm:1.18.1"
   dependencies:
@@ -10758,14 +10758,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"moment@npm:^2.29.4":
+"moment@npm:^2.31.0":
   version: 2.31.0
   resolution: "moment@npm:2.31.0"
   checksum: 8/e29cff3850438c66228cc43373ea8b6c480c7c3cfaf17ef9327653811d194734e7e2c1108b5cf2527ab0b2ba8907cbcb4f5dc3e764c044d5766eb7c4582759eb
   languageName: node
   linkType: hard
 
-"morgan@npm:^1.12.1, morgan@npm:^1.3.2":
+"morgan@npm:^1.12.1":
   version: 1.12.1
   resolution: "morgan@npm:1.12.1"
   dependencies:
@@ -10983,7 +10983,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"npm-run-all2@npm:^5.0.0":
+"npm-run-all2@npm:^5.0.2":
   version: 5.0.2
   resolution: "npm-run-all2@npm:5.0.2"
   dependencies:
@@ -11701,7 +11701,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.3.3, prettier@npm:^3.8.1":
+"prettier@npm:^3.10.2, prettier@npm:^3.8.1":
   version: 3.10.2
   resolution: "prettier@npm:3.10.2"
   bin:
@@ -12110,10 +12110,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remove-markdown@npm:^0.5.0":
-  version: 0.5.5
-  resolution: "remove-markdown@npm:0.5.5"
-  checksum: 8/2e429168c23bafe0bd45b9b95511bdfb2ff98a8795afc0e830b1f854c0863c331a5696646fbad92c2cc50ca150cd91bb9803fe50d27bb606d50eaee851f9ec9f
+"remove-markdown@npm:^0.8.3":
+  version: 0.8.3
+  resolution: "remove-markdown@npm:0.8.3"
+  checksum: 10c0/b8239da8f721d90128309932ff9db697fe925cb50ca96fa3efd155b3e984455d7b581482eb3f022bb1e1ecf49c7c747e293c02348dbaaf46b0d016892b3d9a63
   languageName: node
   linkType: hard
 
@@ -12532,7 +12532,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.62.1":
+"sass@npm:^1.109.0":
   version: 1.109.0
   resolution: "sass@npm:1.109.0"
   dependencies:
@@ -13429,7 +13429,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylelint@npm:^18.1.0":
+"stylelint@npm:^18.2.0":
   version: 18.2.0
   resolution: "stylelint@npm:18.2.0"
   dependencies:
@@ -13791,7 +13791,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tracked-built-ins@npm:^4.0.0":
+"tracked-built-ins@npm:^4.1.2":
   version: 4.1.2
   resolution: "tracked-built-ins@npm:4.1.2"
   dependencies:
@@ -14291,7 +14291,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:^5.112.2":
+"webpack@npm:^5.113.0":
   version: 5.113.0
   resolution: "webpack@npm:5.113.0"
   dependencies:
