@@ -54,7 +54,7 @@ export default class PhotoUploaderComponent extends Component {
           headers: this.args.headers,
         });
         this.finish(item, 'done');
-      } catch (error) {
+      } catch {
         this.finish(item, 'failed', 'Uploaden mislukt');
       }
     }

@@ -24,10 +24,10 @@ First time on Node 26: `nvm install && npm install --global yarn@1.22.22` (Node 
 8. Don't over-abstract: write code inline where it is used; add a util, service or base class only when several places share real logic
 
 ## Linting
-ESLint: `.eslintrc.js` (eslint:recommended, ember/recommended, prettier, qunit/recommended for tests)
+ESLint 9 flat config: `eslint.config.mjs`, based on the ember-cli classic app blueprint (eslint:recommended, ember/recommended, warp-drive/recommended, prettier, qunit/recommended for tests, n for node files). ESLint 10 needs @babel/eslint-parser 8, which is blocked with Babel 8
 Prettier: `.prettierrc.js` → `singleQuote: true`
 Errors: camelcase (properties: always), lines-between-class-members (except single line), ember/no-array-prototype-extensions
-Off with `TODO: activate this`: ember/no-runloop, qunit/require-expect
+Off with `TODO: activate this`: ember/no-runloop, qunit/require-expect, warp-drive legacy store/import rules
 Templates: `.template-lintrc.js` extends recommended, `no-bare-strings` off, several rules off with `TODO: activate those`
 SCSS: `.stylelintrc.js` (standard + sass-guidelines), max-nesting-depth 3, concentric property order (`.stylelintrc.order.js`)
 Exceptions: Must explain why in a comment in the config file
