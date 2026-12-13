@@ -1,7 +1,7 @@
 # AI Dev Guide - AMBER UI
 
 ## Env
-Ember 6.12 LTS (Octane), ember-cli 7.4 (classic build), ember-data 5.8 (WarpDrive), Node 26 (`.nvmrc`, `node:26` image in `Dockerfile`), Yarn 4.19 (`.yarn/releases`)
+Ember 7.4 LTS (Octane), ember-cli 7.4 (classic build), ember-data 5.8 (WarpDrive), Node 26 (`.nvmrc`, `node:26` image in `Dockerfile`), Yarn 4.19 (`.yarn/releases`)
 Container: `development-environment-alpha-1` (same as AMBER API and SOFIA)
 Path in container: `~/amber-ui`
 Shell: Must use `/bin/bash -l` for PATH, then load Node 26 with nvm (the container's default Node is older)
