@@ -22,7 +22,7 @@ export default class ArticleIndexController extends Controller {
   @action
   submitArticleComment() {
     if (this.newArticleComment.trim().length > 0) {
-      const articleComment = this.store.createRecord('articleComment', {
+      const articleComment = this.store.createRecord('article-comment', {
         content: this.newArticleComment,
         article: this.model,
         user: this.session.get('currentUser'),
