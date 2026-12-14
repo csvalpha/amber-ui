@@ -13,7 +13,8 @@ export default class Poll extends Model {
 
   // getters
   get question() {
-    return this.form.get('closedQuestions').content?.[0];
+    // Undefined until the form and its questions have loaded
+    return this.form.get('closedQuestions')?.content?.[0];
   }
 
   get currentUserCanRespond() {
