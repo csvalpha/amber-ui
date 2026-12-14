@@ -38,15 +38,18 @@ export default class SessionService extends BaseSessionService {
   }
 
   async handleAuthentication() {
-    super.handleAuthentication(...arguments);
-
+    // Load the user before redirecting, so the permission checks of the page
+    // the user tried to open (the attempted transition) can pass
     try {
       await this.loadUser();
     } catch (err) {
       if (err.name !== 'AbortError') {
         await this.invalidate();
+        return;
       }
     }
+
+    super.handleAuthentication(...arguments);
   }
 
   async loadUser() {
@@ -61,6 +64,10 @@ export default class SessionService extends BaseSessionService {
         include: 'user_permissions',
       });
       await user[0].permissions; // Load the permissions
+      // Abilities based on group membership (like editing an activity or
+      // article of your group) read the current memberships synchronously,
+      // so load them before any route checks access
+      await user[0].memberships;
       this.currentUser = user[0];
       Sentry.setUser({ id: this.currentUser?.id });
     }

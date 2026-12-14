@@ -86,7 +86,8 @@ export default class User extends Model {
   @hasMany('mail-alias', { async: true, inverse: null }) groupMailAliases;
   @hasMany('photo-tag', { async: true, inverse: 'author' }) createdPhotoTags;
   @hasMany('photo-tag', { async: true, inverse: 'taggedUser' }) photoTags;
-  @hasMany('photo', { async: true, inverse: 'uploader' }) photos;
+  // The photos the user is tagged in, so not the inverse of photo.uploader
+  @hasMany('photo', { async: true, inverse: null }) photos;
 
   // Computed properties
   get fullName() {
@@ -164,7 +165,11 @@ export default class User extends Model {
   }
 
   get currentMemberships() {
-    return (this.memberships.content ?? []).filter((membership) =>
+    // memberships is an async relationship: a PromiseManyArray, which no longer
+    // has array methods such as filter. Use its loaded content; reading it also
+    // starts loading the memberships, and this getter updates once they load.
+    const memberships = this.memberships.content ?? [];
+    return memberships.filter((membership) =>
       membership.get('userIsCurrentlyMember')
     );
   }

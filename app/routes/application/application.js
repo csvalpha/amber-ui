@@ -24,8 +24,14 @@ export class ApplicationRoute extends Route {
 
   setupController(controller) {
     super.setupController(...arguments);
-    controller.pageActions = this.pageActions;
-    controller.tabItems = this.tabItems;
+    // Read pageActions and tabItems through the route on every render instead
+    // of copying them once, so their canAccess checks update when the user's
+    // permissions load after the page was set up.
+    const route = this;
+    Object.defineProperties(controller, {
+      pageActions: { configurable: true, get: () => route.pageActions },
+      tabItems: { configurable: true, get: () => route.tabItems },
+    });
   }
 
   buildRouteInfoMetadata() {

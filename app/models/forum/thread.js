@@ -34,10 +34,8 @@ export default class Thread extends Model {
         filter: { thread: this.id },
         sort: 'created_at',
       });
-      // eslint-disable-next-line no-undef
       this.pagingParams = structuredClone(params);
     } else {
-      // eslint-disable-next-line no-undef
       params = structuredClone(this.pagingParams);
     }
     this.postsPaged = await this.store.queryPaged('forum/post', params);

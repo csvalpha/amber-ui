@@ -1,4 +1,3 @@
-// eslint-disable-next-line ember/no-computed-properties-in-native-classes
 import EmberObject, { action, computed } from '@ember/object';
 import Controller from '@ember/controller';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
@@ -19,6 +18,7 @@ export default class PollIndexController extends Controller {
     this.formLoadOrCreateUtil = new FormLoadOrCreateUtil(this);
   }
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('model.form.currentUserCanRespond')
   get canSubmitResponse() {
     const { form } = this.model;
