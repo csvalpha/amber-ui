@@ -3795,7 +3795,7 @@ __metadata:
     file-saver: "npm:^2.0.5"
     glob: "npm:^15.0.3"
     globals: "npm:^17.15.0"
-    http-proxy: "npm:^1.18.1"
+    http-proxy-3: "npm:^2.0.2"
     loader.js: "npm:^4.7.0"
     miragejs: "npm:^0.1.48"
     moment: "npm:^2.31.0"
@@ -8617,7 +8617,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"follow-redirects@npm:^1.0.0":
+"follow-redirects@npm:^1.0.0, follow-redirects@npm:^1.16.1":
   version: 1.16.3
   resolution: "follow-redirects@npm:1.16.3"
   peerDependenciesMeta:
@@ -9412,6 +9412,16 @@ __metadata:
   version: 0.5.10
   resolution: "http-parser-js@npm:0.5.10"
   checksum: 10c0/8bbcf1832a8d70b2bd515270112116333add88738a2cc05bfb94ba6bde3be4b33efee5611584113818d2bcf654fdc335b652503be5a6b4c0b95e46f214187d93
+  languageName: node
+  linkType: hard
+
+"http-proxy-3@npm:^2.0.2":
+  version: 2.0.2
+  resolution: "http-proxy-3@npm:2.0.2"
+  dependencies:
+    debug: "npm:^4.4.3"
+    follow-redirects: "npm:^1.16.1"
+  checksum: 10c0/42436b9ccf23a6acbf8bd04e1356fd7996bab22aa140f36aebc7f889817d25485424efb5a3b367406b29e74d4d669f28bf90aa208ca3595cb47bab810e07ea9a
   languageName: node
   linkType: hard
 
