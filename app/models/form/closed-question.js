@@ -32,15 +32,13 @@ export default class ClosedQuestion extends Model {
   }
 
   // Methods
-  saveWithOptions() {
-    return this.save().then((closedQuestion) => {
-      const optionSavePromises = closedQuestion.options.map((option) =>
-        option.save()
-      );
-      return all(optionSavePromises).then(() => {
-        return closedQuestion;
-      });
-    });
+  async saveWithOptions() {
+    const closedQuestion = await this.save();
+    const options = await closedQuestion.options;
+
+    await all(options.map((option) => option.save()));
+
+    return closedQuestion;
   }
 
   rollbackAttributesAndOptions() {
