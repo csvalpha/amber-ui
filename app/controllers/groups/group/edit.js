@@ -54,8 +54,9 @@ export default class GroupEditController extends EditController {
       let failedMembershipSavings = 0;
       try {
         await this.model.save();
+        const memberships = await this.model.memberships;
         await all(
-          this.model.get('memberships').map((membership) => {
+          memberships.map((membership) => {
             if (membership.get('hasDirtyAttributes')) {
               return membership.save().catch((error) => {
                 membershipErrors.push({ membership, error });
