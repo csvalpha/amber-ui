@@ -12,7 +12,7 @@
       (or @formActionWrapperClass 'col-sm-10')
     }}
   >
-    {{#if (or @errors @errorMessage)}}
+    {{#if (or @errors.length @errorMessage)}}
       <div class='alert alert-danger form-submit-error'>
         Er zijn nog fouten in de invoer
         <ul>
