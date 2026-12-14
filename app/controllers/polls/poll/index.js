@@ -26,7 +26,8 @@ export default class PollIndexController extends Controller {
   }
 
   get optionsWithResults() {
-    const { options } = this.model.poll.question;
+    // options is an async hasMany: use its loaded content
+    const options = this.model.poll.question?.options.content ?? [];
     const amountOfResponses = this.model.poll.form.get('amountOfResponses');
 
     const results = options.map((option) => {
