@@ -3852,7 +3852,7 @@ __metadata:
     ember-concurrency: "npm:^5.3.1"
     ember-data: "npm:~5.8.2"
     ember-file-upload: "npm:^10.1.0"
-    ember-inflector: "npm:^5.0.2"
+    ember-inflector: "npm:^7.0.2"
     ember-intl: "npm:^9.4.3"
     ember-keyboard-shortcuts: "npm:^1.2.0"
     ember-load-initializers: "npm:^3.0.1"
@@ -7252,13 +7252,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-inflector@npm:^2.0.0 || ^3.0.0 || ^4.0.2 || ^5.0.0, ember-inflector@npm:^5.0.2":
+"ember-inflector@npm:^2.0.0 || ^3.0.0 || ^4.0.2 || ^5.0.0":
   version: 5.0.2
   resolution: "ember-inflector@npm:5.0.2"
   dependencies:
     "@embroider/addon-shim": "npm:^1.8.7"
     decorator-transforms: "npm:^2.0.0"
   checksum: 10c0/500250ccc20d8834262599c43ec94bd17746183ed49951b8b4bd6a254d96f914fba370baa29d645de25e2151d9f6181ab1195430008df51636c21822dd2f509a
+  languageName: node
+  linkType: hard
+
+"ember-inflector@npm:^7.0.2":
+  version: 7.0.2
+  resolution: "ember-inflector@npm:7.0.2"
+  dependencies:
+    "@embroider/addon-shim": "npm:^1.10.3"
+    decorator-transforms: "npm:^2.4.0"
+  checksum: 10c0/694e5d4bcf11cf1b30a3240e0f5497d49b124c8c4bdcf8287fa14ab9ff7b812ed883dba235cac8e15f2334ecc6a273d851228032f6525967ea7e6de128f7f152
   languageName: node
   linkType: hard
 

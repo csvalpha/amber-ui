@@ -80,7 +80,7 @@
     "ember-concurrency": "^5.3.1",
     "ember-data": "~5.8.2",
     "ember-file-upload": "^10.1.0",
-    "ember-inflector": "^5.0.2",
+    "ember-inflector": "^7.0.2",
     "ember-intl": "^9.4.3",
     "ember-keyboard-shortcuts": "^1.2.0",
     "ember-load-initializers": "^3.0.1",
