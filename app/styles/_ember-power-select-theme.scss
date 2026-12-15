@@ -1,20 +1,31 @@
-// Bootstrap look for ember-power-select. ember-power-select 9 no longer ships
-// its bootstrap theme, so these are the variables of the old theme.
-$ember-power-select-line-height: 2 !default;
-$ember-power-select-border-color: #ccc !default;
-$ember-power-select-trigger-icon-color: #999 !default;
-$ember-power-select-focus-outline: 0 !default;
-$ember-power-select-opened-border-radius: 4px !default;
-$ember-power-select-search-input-border-radius: 3px !default;
-$ember-power-select-dropdown-margin: 3px !default;
-$ember-power-select-dropdown-box-shadow: rgb(0 0 0 / 17.3%) 0px 6px 12px
-  0px !default;
-$ember-power-select-highlighted-color: inherit !default;
-$ember-power-select-highlighted-background: #f5f5f5 !default;
-$ember-power-select-selected-background: #f5f5f5 !default;
-$ember-power-select-focus-border-color: #66afe9 !default;
-$ember-power-select-focus-box-shadow:
-  inset 0 1px 1px rgb(0 0 0 / 7.5%),
-  0 0 8px rgb(102 175 233 / 60%) !default;
-$ember-power-select-dropdown-border: 1px solid $ember-power-select-border-color !default;
-$ember-power-select-dropdown-contiguous-border: $ember-power-select-dropdown-border !default;
+// Bootstrap look for ember-power-select. ember-power-select 9 and
+// ember-basic-dropdown 9 load their variables with @use, so global variables
+// don't reach them: configure the variables module before the styles use it.
+@use 'ember-power-select/scss/variables' with (
+  $ember-power-select-border-color: $input-border-color,
+  $ember-power-select-focus-border-color: $input-focus-border-color,
+  $ember-power-select-focus-box-shadow: $input-focus-box-shadow,
+  $ember-power-select-default-border-radius: $input-border-radius,
+  $ember-power-select-line-height: $input-line-height * 1em,
+  $ember-power-select-trigger-ltr-padding: $input-padding-y 2rem $input-padding-y $input-padding-x,
+  $ember-power-select-option-padding: $input-padding-x,
+  $ember-power-select-trigger-icon-color: $gray-600,
+  $ember-power-select-highlighted-background: $brand-primary-transparent-halfly,
+  $ember-power-select-highlighted-color: inherit,
+  $ember-power-select-selected-background: $gray-200,
+  $ember-power-select-dropdown-margin: 3px,
+  $ember-power-select-dropdown-box-shadow: $box-shadow-sm
+);
+@use 'ember-basic-dropdown';
+@use 'ember-power-select';
+
+// Don't hyphenate names in the options
+.ember-power-select-option {
+  hyphens: none;
+}
+
+// The trigger padding already lines the text up with other inputs
+.ember-power-select-selected-item,
+.ember-power-select-placeholder {
+  margin-left: 0;
+}

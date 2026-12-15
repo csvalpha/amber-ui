@@ -16,4 +16,15 @@ module('Integration | Component | advertisement tool', function (hooks) {
       18 // Number of advertisements times two
     );
   });
+
+  test('image paths are root-relative so they load on nested URLs', async function (assert) {
+    await render(hbs`{{advertisement-tool}}`);
+
+    const sources = [...this.element.querySelectorAll('img')].map((img) =>
+      img.getAttribute('src')
+    );
+
+    assert.true(sources.length > 0);
+    assert.true(sources.every((src) => src.startsWith('/advertisements/')));
+  });
 });

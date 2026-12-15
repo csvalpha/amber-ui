@@ -35,7 +35,6 @@ module.exports = function (environment) {
     'base-uri': ["'none'"],
     'form-action': ["'self'"],
     'frame-ancestors': ["'self'"],
-    'block-all-mixed-content': [],
   };
 
   if (['development', 'test'].includes(environment)) {

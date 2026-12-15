@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 .breadcrumb-item + .breadcrumb-item::before {
   color: $black;
   font-weight: normal;
@@ -21,7 +23,7 @@
   font-size: 1.1rem;
 }
 
-@media (max-width: #{map-get($grid-breakpoints, md)}) {
+@media (max-width: #{map.get($grid-breakpoints, md)}) {
   .breadcrumb-item {
     display: none;
     font-size: 1.2rem;

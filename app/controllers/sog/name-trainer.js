@@ -44,7 +44,8 @@ export default class SogNameTrainerController extends Controller {
     if (!this.groupId) {
       return null;
     }
-    return this.store.find('group', this.groupId);
+    // The route has loaded all groups
+    return this.store.peekRecord('group', this.groupId);
   }
 
   get humanizedDifficulty() {

@@ -65,19 +65,17 @@ export default class Form extends Model {
   }
 
   // Methods
-  saveWithQuestions() {
-    return this.save().then((form) => {
-      const questionSavePromises = [
-        ...form.get('openQuestions').map((question) => question.save()),
-        ...form
-          .get('closedQuestions')
-          .map((question) => question.saveWithOptions()),
-      ];
+  async saveWithQuestions() {
+    const form = await this.save();
+    const openQuestions = await form.openQuestions;
+    const closedQuestions = await form.closedQuestions;
 
-      return all(questionSavePromises).then(() => {
-        return form;
-      });
-    });
+    await all([
+      ...openQuestions.map((question) => question.save()),
+      ...closedQuestions.map((question) => question.saveWithOptions()),
+    ]);
+
+    return form;
   }
 
   rollbackAttributesAndQuestions() {

@@ -14,7 +14,7 @@ export default class Comments extends Component {
 
     if (content.length > 0) {
       const photo = this.args.model;
-      const photoComment = this.store.createRecord('photoComment', {
+      const photoComment = this.store.createRecord('photo-comment', {
         content,
         photo,
       });

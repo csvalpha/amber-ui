@@ -4,8 +4,8 @@ const proxyPath = '/ical';
 
 module.exports = function (app) {
   // For options, see:
-  // https://github.com/nodejitsu/node-http-proxy
-  let proxy = require('http-proxy').createProxyServer({});
+  // https://github.com/sagemathinc/http-proxy-3
+  let proxy = require('http-proxy-3').createProxyServer({});
 
   proxy.on('error', function (err, req, res) {
     console.error(err, req.url);

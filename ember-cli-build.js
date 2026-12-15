@@ -7,7 +7,17 @@ module.exports = function (defaults) {
   let app = new EmberApp(defaults, {
     // Add options here
     tests: process.env.EMBER_ENV === 'test',
-    sassOptions: { includePaths: ['node_modules'] },
+    sassOptions: {
+      includePaths: ['node_modules'],
+      // Bootstrap 5.3 uses deprecated Sass (global color functions, the old
+      // if() syntax), which Dart Sass warns about on every build. Only silence
+      // warnings from dependencies, so warnings from app styles still show.
+      quietDeps: true,
+      // app.scss can't move from @import to @use while Bootstrap 5.3 needs
+      // @import. Remove both after upgrading to Bootstrap 6 (which needs
+      // ember-bootstrap support).
+      silenceDeprecations: ['import'],
+    },
     sourcemaps: {
       enabled: true,
       extensions: ['js'],
@@ -38,6 +48,7 @@ module.exports = function (defaults) {
     'ember-bootstrap': {
       bootstrapVersion: 5,
       importBootstrapCSS: false,
+      insertEmberWormholeElementToDom: false,
     },
 
     'ember-composable-helpers': {
