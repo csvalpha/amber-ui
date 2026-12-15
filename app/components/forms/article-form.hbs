@@ -52,7 +52,7 @@
           <PowerSelect
             @options={{@groups}}
             @onChange={{fn (mut @model.group)}}
-            @selected={{@model.group}}
+            @selected={{@model.group.content}}
             @searchEnabled={{true}}
             @searchField='name'
             @allowClear={{true}}
