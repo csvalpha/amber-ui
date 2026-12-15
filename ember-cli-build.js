@@ -7,7 +7,18 @@ module.exports = function (defaults) {
   let app = new EmberApp(defaults, {
     // Add options here
     tests: process.env.EMBER_ENV === 'test',
-    sassOptions: { includePaths: ['node_modules'] },
+    sassOptions: {
+      includePaths: ['node_modules'],
+      // Bootstrap 5.3 still uses @import, global color functions and the old
+      // if() syntax, which Dart Sass warns about on every build. Remove this
+      // after upgrading to Bootstrap 6 (which needs ember-bootstrap support).
+      silenceDeprecations: [
+        'import',
+        'color-functions',
+        'global-builtin',
+        'if-function',
+      ],
+    },
     sourcemaps: {
       enabled: true,
       extensions: ['js'],
