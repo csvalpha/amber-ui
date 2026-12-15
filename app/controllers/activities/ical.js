@@ -1,7 +1,6 @@
 import EditController from 'amber-ui/controllers/application/edit';
-// eslint-disable-next-line ember/no-computed-properties-in-native-classes
 import { computed } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { ActivityCategories } from 'amber-ui/constants';
 import { tracked } from '@glimmer/tracking';
 
@@ -21,6 +20,7 @@ export default class ActivitiesIcalController extends EditController {
     });
   }
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('activityCategoryOptions.@each.checked')
   get categoriesParams() {
     return this.activityCategoryOptions

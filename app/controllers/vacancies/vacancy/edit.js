@@ -1,6 +1,6 @@
 import EditController from 'amber-ui/controllers/application/edit';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class VacancyEditController extends EditController {
   @service store;

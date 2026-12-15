@@ -9,18 +9,22 @@ export default class OpenQuestion extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/form') form;
-  @hasMany('form/open-question-answer') answers;
+  @belongsTo('form/form', { async: true, inverse: 'openQuestions' }) form;
+  @hasMany('form/open-question-answer', { async: true, inverse: 'question' })
+  answers;
 
   // Getters
   isOpenQuestion = true;
 
   get sumOfAnswers() {
     if (this.fieldType === 'number') {
-      const answers = this.answers.filterBy('completed', true);
-      return answers.mapBy('answer').reduce((a, b) => {
-        return parseFloat(a) + parseFloat(b);
-      }, 0);
+      const answers =
+        this.answers.content?.filter((answer) => answer.completed) ?? [];
+      return answers
+        .map((answer) => answer.answer)
+        .reduce((a, b) => {
+          return parseFloat(a) + parseFloat(b);
+        }, 0);
     }
 
     return null;

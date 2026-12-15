@@ -1,6 +1,6 @@
 import EditController from 'amber-ui/controllers/application/edit';
 import { MailAliasModerationTypes } from 'amber-ui/constants';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class MailAliasEditController extends EditController {
   @service store;

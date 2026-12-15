@@ -1,6 +1,6 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}} />
-</EmberWormhole>
+{{/in-element}}
 
 <div class='card'>
   <div
@@ -12,7 +12,7 @@
       }}'
   >
     {{#if @model.coverPhotoUrl}}
-      <img alt='' role='presentation' class='card-img-top' src={{@model.coverPhotoUrl}} />
+      <img alt='' class='card-img-top' src={{@model.coverPhotoUrl}} />
     {{/if}}
 
     <div class='card-title-bar gradient-overlay'>

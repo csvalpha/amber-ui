@@ -18,8 +18,8 @@ export default class Vacancy extends Model {
   @attr avatarThumbUrl;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('group') group;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('group', { async: true, inverse: null }) group;
 
   // Getters
   get coverPhotoUrlOrDefault() {

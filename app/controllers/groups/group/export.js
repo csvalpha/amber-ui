@@ -1,10 +1,9 @@
-// eslint-disable-next-line ember/no-computed-properties-in-native-classes
 import { action, computed } from '@ember/object';
-import { A } from '@ember/array';
 import Controller from '@ember/controller';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class GroupExportController extends Controller {
+  @service router;
   @service fetch;
   @service fileSaver;
 
@@ -125,6 +124,7 @@ export default class GroupExportController extends Controller {
     },
   ];
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('questions.@each.answer')
   get questionAnswered() {
     return (
@@ -133,6 +133,7 @@ export default class GroupExportController extends Controller {
     );
   }
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('userPropertyOptions.@each.isChecked')
   get checkedFieldsValid() {
     return this.userPropertyOptions.filter((p) => p.isChecked).length > 0;
@@ -148,7 +149,7 @@ export default class GroupExportController extends Controller {
 
   @action
   async exportUsers() {
-    const selectedProperties = A();
+    const selectedProperties = [];
     this.userPropertyOptions.forEach((property) => {
       if (property.isChecked) {
         selectedProperties.push(property.value);
@@ -172,6 +173,6 @@ export default class GroupExportController extends Controller {
       blob,
       'application/csv'
     );
-    this.transitionToRoute('groups.group', this.model);
+    this.router.transitionTo('groups.group', this.model);
   }
 }

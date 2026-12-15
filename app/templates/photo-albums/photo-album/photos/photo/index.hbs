@@ -1,4 +1,4 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}}>
     <div class='col col-md-auto page-action'>
       <button
@@ -31,7 +31,7 @@
       </div>
     {{/if}}
   </PageActionsButtons>
-</EmberWormhole>
+{{/in-element}}
 
 <Swipeable @onSwipeHorizontal={{this.onSwipe}}>
   <div class='col'>

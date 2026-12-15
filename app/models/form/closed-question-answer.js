@@ -6,8 +6,11 @@ export default class ClosedQuestionAnswer extends DirtySaveModel {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/closed-question-option') option;
-  @belongsTo('form/response') response;
+  @belongsTo('form/closed-question-option', { async: true, inverse: 'answers' })
+  option;
+
+  @belongsTo('form/response', { async: true, inverse: 'closedQuestionAnswers' })
+  response;
 
   // Getters
   get question() {

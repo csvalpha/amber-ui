@@ -1,11 +1,11 @@
-// eslint-disable-next-line ember/no-computed-properties-in-native-classes
 import EmberObject, { action, computed } from '@ember/object';
 import Controller from '@ember/controller';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
 import { htmlSafe } from '@ember/template';
 import { isNone } from '@ember/utils';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import { compare } from '@ember/utils';
 
 export default class PollIndexController extends Controller {
   @service flashNotice;
@@ -18,39 +18,34 @@ export default class PollIndexController extends Controller {
     this.formLoadOrCreateUtil = new FormLoadOrCreateUtil(this);
   }
 
+  // eslint-disable-next-line ember/no-computed-properties-in-native-classes
   @computed('model.form.currentUserCanRespond')
   get canSubmitResponse() {
     const { form } = this.model;
     return !isNone(form) && form.get('currentUserCanRespond');
   }
 
-  @computed(
-    'model.poll.question.options.@each.{option,sumOfAnswers}',
-    'model.poll.form.amountOfResponses'
-  )
   get optionsWithResults() {
-    const { options } = this.model.poll.question;
+    // options is an async hasMany: use its loaded content
+    const options = this.model.poll.question?.options.content ?? [];
     const amountOfResponses = this.model.poll.form.get('amountOfResponses');
 
-    return options
-      .map((option) => {
-        // When multiple answers per user are allowed we need to divide by the total amount of users
-        // When only one answer is allowed we need to divided by the total amount of answers,
-        // which is equal to the total amount of users in that case
-        const percentage =
-          (option.get('sumOfAnswers') / amountOfResponses) * 100;
+    const results = options.map((option) => {
+      // When multiple answers per user are allowed we need to divide by the total amount of users
+      // When only one answer is allowed we need to divided by the total amount of answers,
+      // which is equal to the total amount of users in that case
+      const percentage = (option.get('sumOfAnswers') / amountOfResponses) * 100;
 
-        const roundedPercentage = percentage.toFixed();
+      const roundedPercentage = percentage.toFixed();
 
-        return EmberObject.create({
-          label: option.get('option'),
-          value: option.get('sumOfAnswers'),
-          percentage: roundedPercentage,
-          style: htmlSafe(`width: ${percentage}%`),
-        });
-      })
-      .sortBy('value')
-      .reverse();
+      return EmberObject.create({
+        label: option.get('option'),
+        value: option.get('sumOfAnswers'),
+        percentage: roundedPercentage,
+        style: htmlSafe(`width: ${percentage}%`),
+      });
+    });
+    return results.toSorted((a, b) => compare(a.value, b.value)).reverse();
   }
 
   @action
@@ -65,13 +60,16 @@ export default class PollIndexController extends Controller {
         // We now reload the response and the corresponding form.
         currentUserResponse.reload();
         form.reload();
+        this.model.poll.loadResults();
         this.flashNotice.sendSuccess('Keuze opgeslagen');
       })
       .catch((error) => {
         this.errorMessage = error.message;
         if (
           error.errors &&
-          error.errors.isAny('source.pointer', '/data/relationships/user')
+          error.errors.some(
+            (e) => e.source?.pointer === '/data/relationships/user'
+          )
         ) {
           this.errorMessage =
             'Er is al een keuze gevonden, probeer eerst te refreshen, zie je dit formulier dan nog? Neem dan contact op met de ict-commissie.';

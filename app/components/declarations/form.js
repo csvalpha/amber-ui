@@ -1,5 +1,4 @@
 import Component from '@glimmer/component';
-import EmberArray from '@ember/array';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 
@@ -8,7 +7,7 @@ export default class DeclarationFormComponent extends Component {
   @tracked receiptFileName = null;
 
   validMimetypes = 'image/jpeg,image/png,application/pdf';
-  validExtensions = EmberArray.apply(['jpg', 'jpeg', 'png', 'pdf']);
+  validExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
 
   constructor() {
     super(...arguments);

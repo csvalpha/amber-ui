@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 const AMOUNT_OF_PHOTOS = 4;
@@ -22,16 +22,14 @@ export default class RecentPhotos extends Component {
   }
 
   async loadPhotosWithComments() {
-    /* eslint-disable camelcase */
     const comments = await this.store.query('photo-comment', {
       sort: '-created_at',
       include: 'photo',
       page: { number: '1', size: AMOUNT_OF_COMMENTS },
     });
-    /* eslint-enable camelcase */
 
     const photos = [];
-    for (const comment of comments.toArray()) {
+    for (const comment of comments) {
       const photo = await comment.photo;
       if (photo && !photos.includes(photo)) photos.push(photo);
       if (photos.length === AMOUNT_OF_PHOTOS) break;

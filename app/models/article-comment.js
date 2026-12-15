@@ -7,6 +7,6 @@ export default class ArticleComment extends Model {
   @attr('string') content;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('article') article;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('article', { async: true, inverse: 'comments' }) article;
 }

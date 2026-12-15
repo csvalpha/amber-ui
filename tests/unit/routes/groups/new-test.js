@@ -17,11 +17,11 @@ module('Unit | Route | groups/new', function (hooks) {
     );
   });
 
-  test('memberships are removed on deactivation', function (assert) {
+  test('memberships are removed on deactivation', async function (assert) {
     assert.expect(1);
     const relationshipType = 'membership';
     const relationshipName = 'memberships';
-    itShouldRemoveRelationship(
+    await itShouldRemoveRelationship(
       assert,
       this.owner.lookup('route:groups/new'),
       relationshipName,

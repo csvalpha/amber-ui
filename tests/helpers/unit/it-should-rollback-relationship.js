@@ -20,7 +20,7 @@ export default function (
   const relatedModel = createEmberModel(generatedRelatedModel, route.store);
 
   run(() => {
-    model.get(relationshipName).pushObject(relatedModel);
+    model.get(relationshipName).push(relatedModel);
     route.set('controller', EmberObject.create({ model }));
   });
 
@@ -42,7 +42,7 @@ export default function (
 
   // All properties should be rolled back.
   properties.forEach((property) => {
-    assert.equal(
+    assert.strictEqual(
       relatedModel.get(property),
       oldValues[property],
       `the property '${property}' should be rolled back`

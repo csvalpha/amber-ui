@@ -1,8 +1,10 @@
+import { service } from '@ember/service';
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 
 export default class FilterableAndSortableController extends Controller {
+  @service router;
   @tracked sortedAttribute = null;
   @tracked sortedAscending = true;
 
@@ -49,9 +51,9 @@ export default class FilterableAndSortableController extends Controller {
   selectFirstItem() {
     if (this.routeOnEnter && this.model.length > 0) {
       const routeOnEnterParam = this.routeOnEnterParam || 'id';
-      this.transitionToRoute(
+      this.router.transitionTo(
         this.routeOnEnter,
-        this.model.firstObject[routeOnEnterParam]
+        this.model[0][routeOnEnterParam]
       );
     }
   }

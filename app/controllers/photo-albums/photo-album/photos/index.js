@@ -2,7 +2,7 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { dasherize } from '@ember/string';
 import moment from 'moment';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class PhotosIndexController extends Controller {
   @service session;

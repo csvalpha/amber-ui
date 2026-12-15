@@ -1,6 +1,6 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}} />
-</EmberWormhole>
+{{/in-element}}
 
 <div class='card mb-3'>
   <div class='card-header d-flex justify-content-between align-items-center'>

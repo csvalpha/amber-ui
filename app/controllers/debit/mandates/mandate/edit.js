@@ -1,5 +1,5 @@
 import EditController from 'amber-ui/controllers/application/edit';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class MandateEditController extends EditController {
   @service store;

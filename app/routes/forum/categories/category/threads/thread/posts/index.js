@@ -4,7 +4,7 @@ import {
 } from 'ember-keyboard-shortcuts';
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class PostsIndexRoute extends AuthenticatedRoute {
   @service fetch;

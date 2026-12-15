@@ -8,12 +8,13 @@ export default class Poll extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('form/form') form;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('form/form', { async: true, inverse: null }) form;
 
   // getters
   get question() {
-    return this.form.get('closedQuestions').firstObject;
+    // Undefined until the form and its questions have loaded
+    return this.form.get('closedQuestions')?.content?.[0];
   }
 
   get currentUserCanRespond() {
@@ -40,6 +41,16 @@ export default class Poll extends Model {
   }
 
   // Methods
+  // The API only gives the ids of the answers of an option, so fetch them to be able to count them
+  async loadResults() {
+    const form = await this.form;
+    const questions = await form.closedQuestions;
+    const options = await questions[0].options;
+    await Promise.all(
+      options.map((option) => option.hasMany('answers').reload())
+    );
+  }
+
   saveWithForm() {
     return this.form.then((form) => {
       if (!isNone(form)) {

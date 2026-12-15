@@ -4,12 +4,13 @@ import {
 } from 'amber-ui/constants';
 import Component from '@glimmer/component';
 import ModelSaveUtil from 'amber-ui/utils/model-save';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { isPresent } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
 
 export default class PrivacySettingsComponent extends Component {
   @service flashNotice;
+  @service router;
   @service session;
 
   @tracked errorMessage = null;

@@ -1,10 +1,18 @@
+/* eslint-disable camelcase */
+import { Response } from 'miragejs';
 import { module, test } from 'qunit';
-import { setupTest } from 'ember-qunit';
+import { setupTest, setupRenderingTest } from 'ember-qunit';
 import { setupMirage } from 'ember-cli-mirage/test-support';
+import { render, settled } from '@ember/test-helpers';
+import { hbs } from 'ember-cli-htmlbars';
 
 module('Unit | Service | store', function (hooks) {
   setupTest(hooks);
   setupMirage(hooks);
+
+  hooks.beforeEach(function () {
+    this.store = this.owner.lookup('service:store');
+  });
 
   test('queryPaged converts paging params and exposes page meta', async function (assert) {
     assert.expect(5);
@@ -13,15 +21,158 @@ module('Unit | Service | store', function (hooks) {
       assert.strictEqual(request.queryParams['page[number]'], '2');
       assert.strictEqual(request.queryParams['page[size]'], '5');
       const json = this.serialize(schema.articles.all());
-      json.meta = { page_count: 4 }; // eslint-disable-line camelcase
+      json.meta = { page_count: 4 };
       return json;
     });
 
-    const store = this.owner.lookup('service:store');
-    const result = await store.queryPaged('article', { page: 2, perPage: 5 });
+    const result = await this.store.queryPaged('article', {
+      page: 2,
+      perPage: 5,
+    });
 
     assert.strictEqual(result.length, 3);
     assert.strictEqual(result.meta.totalPages, 4);
     assert.strictEqual(result.meta.page, 2);
+  });
+
+  test('findRecord goes through the adapter and serializer', async function (assert) {
+    this.server.get('/static_pages/:id', (schema, request) => ({
+      data: {
+        id: '7',
+        type: 'static_pages',
+        attributes: {
+          slug: request.params.id,
+          title: 'About',
+          publicly_visible: true,
+        },
+      },
+    }));
+
+    const page = await this.store.findRecord('static-page', 'about');
+
+    assert.strictEqual(page.id, 'about', 'the slug is used as id');
+    assert.strictEqual(page.title, 'About');
+    assert.true(page.publiclyVisible, 'snake_case attributes are mapped');
+  });
+
+  test('findAll maps API types to namespaced models', async function (assert) {
+    this.server.get('/forum/categories', () => ({
+      data: [
+        { id: '1', type: 'categories', attributes: { name: 'General' } },
+        { id: '2', type: 'categories', attributes: { name: 'Off topic' } },
+      ],
+    }));
+
+    const categories = await this.store.findAll('forum/category');
+
+    assert.deepEqual(
+      categories.map((category) => category.name),
+      ['General', 'Off topic']
+    );
+    assert.strictEqual(
+      this.store.peekRecord('forum/category', '1').name,
+      'General'
+    );
+  });
+
+  test('query maps the search param to a filter', async function (assert) {
+    assert.expect(2);
+    this.server.get('/articles', (schema, request) => {
+      assert.strictEqual(request.queryParams['filter[search]'], 'agenda');
+      assert.strictEqual(request.queryParams.search, undefined);
+      return { data: [] };
+    });
+
+    await this.store.query('article', { search: 'agenda' });
+  });
+
+  test('query on users uses the me filter', async function (assert) {
+    this.server.create('user', { id: 1 });
+    this.server.create('user', { id: 2 });
+
+    const users = await this.store.query('user', { me: true });
+
+    assert.deepEqual(
+      users.map((user) => user.id),
+      ['1']
+    );
+  });
+
+  test('saving a record sends underscored attributes', async function (assert) {
+    assert.expect(4);
+    this.server.post('/static_pages', (schema, request) => {
+      const { data } = JSON.parse(request.requestBody);
+      assert.strictEqual(data.type, 'static_pages');
+      assert.true(data.attributes.publicly_visible);
+      return {
+        data: {
+          id: '3',
+          type: 'static_pages',
+          attributes: { ...data.attributes, slug: 'new-page' },
+        },
+      };
+    });
+
+    const page = this.store.createRecord('static-page', {
+      title: 'New page',
+      publiclyVisible: true,
+    });
+    await page.save();
+
+    assert.strictEqual(page.id, 'new-page');
+    assert.false(page.isNew);
+  });
+
+  test('records can be reloaded and destroyed', async function (assert) {
+    let title = 'First';
+    this.server.get('/articles/:id', (schema, request) => ({
+      data: { id: request.params.id, type: 'articles', attributes: { title } },
+    }));
+    this.server.delete('/articles/:id', () => new Response(204));
+
+    const article = await this.store.findRecord('article', '1');
+    title = 'Second';
+    await article.reload();
+    assert.strictEqual(article.title, 'Second');
+
+    await article.destroyRecord();
+    assert.true(article.isDeleted);
+    assert.strictEqual(this.store.peekRecord('article', '1'), null);
+  });
+
+  test('hasMany relationships can be reloaded', async function (assert) {
+    const thread = this.server.create('forum-thread');
+    const posts = this.server.createList('forum-post', 2, { thread });
+    this.server.get('/forum/threads/:id', () => ({
+      data: {
+        id: thread.id,
+        type: 'threads',
+        attributes: { title: 'Thread' },
+        relationships: {
+          posts: { data: posts.map(({ id }) => ({ id, type: 'posts' })) },
+        },
+      },
+    }));
+
+    const record = await this.store.findRecord('forum/thread', thread.id);
+    const reloaded = await record.hasMany('posts').reload();
+
+    assert.strictEqual(reloaded.length, 2);
+  });
+});
+
+module('Integration | Service | store reactivity', function (hooks) {
+  setupRenderingTest(hooks);
+
+  test('templates update when a record changes', async function (assert) {
+    const store = this.owner.lookup('service:store');
+    this.page = store.createRecord('static-page', { title: 'Before' });
+
+    await render(hbs`<p>{{this.page.title}}</p>`);
+    assert.dom('p').hasText('Before');
+
+    this.page.title = 'After';
+    await settled();
+    assert.dom('p').hasText('After');
   });
 });

@@ -1,6 +1,6 @@
 import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class Group extends Ability {
   @service session;
@@ -34,10 +34,9 @@ export default class Group extends Ability {
     const { currentUser } = this.session;
     return (
       !isNone(currentUser) &&
-      group
-        .get('memberships')
-        .filterBy('userIsCurrentlyMember')
-        .mapBy('user.id')
+      (group.get('memberships').content ?? [])
+        .filter((membership) => membership.userIsCurrentlyMember)
+        .map((membership) => membership.get('user.id'))
         .includes(currentUser.get('id'))
     );
   }

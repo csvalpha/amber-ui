@@ -1,6 +1,6 @@
 import { Ability } from 'ember-can';
 import { isNone } from '@ember/utils';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class PhotoTag extends Ability {
   @service session;

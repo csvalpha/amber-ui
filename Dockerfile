@@ -1,4 +1,4 @@
-FROM node:24.23.0-trixie@sha256:2d5b3bbabeb66d5e7085875cd770003ce5f8cb1fec00843ed6f48546a22cdc85 AS base
+FROM node:26.15.0-trixie@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS base
 
 # Chromium is needed to run the Ember tests in CI. testem's "Chrome" launcher
 # looks for google-chrome, so link Chromium under that name.
@@ -9,6 +9,10 @@ RUN apt-get update \
 
 ARG DEPLOY_TARGET='production'
 ARG BUILD_HASH='unknown'
+
+# Node 25+ images no longer include Yarn (or Corepack). Yarn 1 only reads
+# .yarnrc.yml and hands over to the Yarn version in .yarn/releases.
+RUN npm install --global yarn@1.22.22
 
 WORKDIR /opt/app
 COPY package.json yarn.lock .yarnrc.yml ./
@@ -23,7 +27,7 @@ FROM base AS builder
 RUN DEPLOY_TARGET=$DEPLOY_TARGET BUILD_HASH=$BUILD_HASH yarn ember build --environment=production
 
 
-FROM nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 LABEL maintainer="C.S.V. Alpha <ict@csvalpha.nl>"
 
 RUN rm /etc/nginx/conf.d/default.conf

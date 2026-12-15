@@ -1,6 +1,6 @@
 import FilterableAndSortableController from 'amber-ui/controllers/application/filterable-and-sortable';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class PhotoCommentsIndexController extends FilterableAndSortableController {
@@ -23,10 +23,10 @@ export default class PhotoCommentsIndexController extends FilterableAndSortableC
   selectFirstItem() {
     if (this.routeOnEnter && this.model.length > 0) {
       const routeOnEnterParam = this.routeOnEnterParam || 'id';
-      this.transitionToRoute(
+      this.router.transitionTo(
         this.routeOnEnter,
-        this.model.firstObject.photoAlbum,
-        this.model.firstObject[routeOnEnterParam]
+        this.model[0].photoAlbum,
+        this.model[0][routeOnEnterParam]
       );
     }
   }

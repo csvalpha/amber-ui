@@ -16,6 +16,11 @@
   min-height: $navbar-height;
   overflow: hidden;
 
+  // ember-bootstrap 6 wraps the toggle in a div.dropdown, so center that wrapper
+  > .dropdown {
+    align-self: center;
+  }
+
   .dropdown-toggle {
     align-self: center;
     height: fit-content;

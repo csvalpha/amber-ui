@@ -30,7 +30,7 @@
           <PowerSelect
             @options={{@groups}}
             @onChange={{fn (mut @model.moderatorGroup)}}
-            @selected={{@model.moderatorGroup}}
+            @selected={{@model.moderatorGroup.content}}
             @disabled={{@moderationTypeOpen}}
             @placeholder='Moderator'
             @searchEnabled={{true}}
@@ -60,7 +60,7 @@
           <PowerSelect
             @options={{@groups}}
             @onChange={{fn (mut @model.group)}}
-            @selected={{@model.group}}
+            @selected={{@model.group.content}}
             @disabled={{@anyUser}}
             @placeholder='Groep'
             @searchEnabled={{true}}
@@ -82,7 +82,7 @@
           <PowerSelect
             @options={{@users}}
             @onChange={{fn (mut @model.user)}}
-            @selected={{@model.user}}
+            @selected={{@model.user.content}}
             @disabled={{@anyGroup}}
             @placeholder='Gebruiker'
             @searchEnabled={{true}}

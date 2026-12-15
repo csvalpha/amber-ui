@@ -19,7 +19,7 @@ export default class ModelFormCheckboxButtonComponent extends Component {
       isArray(this.groupValue)
     );
     const { value } = this.args;
-    const groupValue = this.groupValue.toArray();
+    const groupValue = Array.from(this.groupValue);
     const newGroupValue = groupValue.includes(value)
       ? groupValue.filter((item) => item !== value)
       : [...groupValue, value];

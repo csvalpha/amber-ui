@@ -9,7 +9,8 @@ export default class MailAlias extends Model {
   @attr('date') lastReceivedAt;
 
   // Relations
-  @belongsTo({ inverse: 'mailAliases' }) user;
-  @belongsTo group;
-  @belongsTo('group', { inverse: 'moderatorForMailAliases' }) moderatorGroup;
+  @belongsTo('user', { async: true, inverse: 'mailAliases' }) user;
+  @belongsTo('group', { async: true, inverse: 'mailAliases' }) group;
+  @belongsTo('group', { async: true, inverse: 'moderatorForMailAliases' })
+  moderatorGroup;
 }

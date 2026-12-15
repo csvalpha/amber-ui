@@ -1,6 +1,6 @@
 import PhotoAlbumsNewController from '../new';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 // TODO: it would follow the pattern more if we let the PhotoAlbumsNewController
 //  extend the PhotoAlbumEditController, instead of vice versa.

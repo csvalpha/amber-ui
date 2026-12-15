@@ -30,7 +30,7 @@ export default class PhotoCommentDestroyController extends DestroyController {
   //  anywhere.
   async transition(transitionTarget, transitionModelId) {
     const photoAlbumModel = await this.photo.photoAlbum;
-    this.transitionToRoute(
+    this.router.transitionTo(
       transitionTarget,
       photoAlbumModel.id,
       transitionModelId

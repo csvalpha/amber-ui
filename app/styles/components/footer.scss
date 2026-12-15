@@ -52,6 +52,11 @@
   padding: 20px;
   width: 100%;
 
+  // Bootstrap 5.3 gives table cells the body background, keep the footer color
+  .table {
+    --bs-table-bg: transparent;
+  }
+
   .table td {
     border: 0;
   }

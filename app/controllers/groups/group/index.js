@@ -23,9 +23,9 @@ export default class GroupIndexController extends GroupMembershipsController {
   @action
   selectFirstItem() {
     if (this.filteredModels.length > 0) {
-      this.transitionToRoute(
+      this.router.transitionTo(
         'users.user',
-        this.filteredModels.firstObject.user.get('id')
+        this.filteredModels[0].user.get('id')
       );
     }
   }

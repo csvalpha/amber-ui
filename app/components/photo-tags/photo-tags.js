@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
@@ -32,7 +32,7 @@ export default class PhotoTags extends Component {
       this.users = users;
       this.usersLoadedFor = includeOldMembers;
       return true;
-    } catch (e) {
+    } catch {
       if (includeOldMembers === this.includeOldMembers) {
         this.flashNotice.sendError('Gebruikers laden mislukt.');
       }
@@ -105,7 +105,7 @@ export default class PhotoTags extends Component {
       this.flashNotice.sendSuccess('Tag opgeslagen!');
       photo.reload();
       this.showTags = true;
-    } catch (e) {
+    } catch {
       this.flashNotice.sendError(
         'Tag opslaan mislukt. Is deze gebruiker al getagged?'
       );
@@ -120,7 +120,7 @@ export default class PhotoTags extends Component {
       await tag.save();
       this.flashNotice.sendSuccess('Tag verwijderd!');
       this.args.model.reload();
-    } catch (e) {
+    } catch {
       this.flashNotice.sendError('Tag verwijderen mislukt.');
       tag.rollbackAttributes();
     }

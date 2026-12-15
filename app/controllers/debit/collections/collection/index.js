@@ -1,9 +1,10 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class CollectionIndexController extends Controller {
+  @service router;
   @service fetch;
   @service flashNotice;
 
@@ -68,7 +69,7 @@ export default class CollectionIndexController extends Controller {
     }
 
     if (isActive()) {
-      this.transitionToRoute(
+      this.router.transitionTo(
         'debit.collections.collection.sepa',
         collection.id
       );

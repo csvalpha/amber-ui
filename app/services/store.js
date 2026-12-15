@@ -1,6 +1,23 @@
-import EmberDataStore from '@ember-data/store';
+import { JSONAPICache } from '@warp-drive/json-api';
+import { useLegacyStore } from '@warp-drive/legacy';
+import {
+  Model,
+  restoreDeprecatedModelRequestBehaviors,
+} from '@warp-drive/legacy/model';
 
-export default class StoreService extends EmberDataStore {
+// The app is built on adapters/serializers and on the store and record request
+// methods (findRecord, query, save, reload, destroyRecord). Opt into them
+// explicitly, as @warp-drive/legacy supports, instead of through the
+// deprecated implicit setup of the 'ember-data/store' service.
+restoreDeprecatedModelRequestBehaviors(Model);
+
+const LegacyStore = useLegacyStore({
+  linksMode: false,
+  legacyRequests: true,
+  cache: JSONAPICache,
+});
+
+export default class StoreService extends LegacyStore {
   perPage = 10;
 
   async queryPaged(modelName, params) {

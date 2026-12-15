@@ -16,13 +16,15 @@ export default class CategoriesIndexRoute extends AuthenticatedRoute {
     return this.abilities.can('show forum/categories');
   }
 
-  model() {
-    return {
-      categories: this.store.query('forum/category', { sort: '-updated_at' }),
-      recentThreads: this.store.query('forum/thread', {
+  async model() {
+    // store.query returns a plain promise, which the template can't iterate
+    const [categories, recentThreads] = await Promise.all([
+      this.store.query('forum/category', { sort: '-updated_at' }),
+      this.store.query('forum/thread', {
         sort: '-updated_at',
         page: { number: '1', size: 7 },
       }),
-    };
+    ]);
+    return { categories, recentThreads };
   }
 }

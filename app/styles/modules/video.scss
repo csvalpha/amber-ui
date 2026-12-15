@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 // source: https://jonsuh.com/blog/responsive-youtube-vimeo-embed-and-html5-video-with-css/
 .js-video {
   position: relative;
@@ -45,7 +47,7 @@
   }
 }
 
-@media (max-width: #{map-get($grid-breakpoints, lg)}) {
+@media (max-width: #{map.get($grid-breakpoints, lg)}) {
   .public-index-videos {
     &__container {
       display: flex;
@@ -65,7 +67,7 @@
   }
 }
 
-@media (max-width: #{map-get($grid-breakpoints, sm)}) {
+@media (max-width: #{map.get($grid-breakpoints, sm)}) {
   .public-index-videos {
     &__video {
       flex-basis: 50%;

@@ -1,7 +1,6 @@
 <div class='d-flex comment' ...attributes>
   <LinkTo @route='users.user' @model={{@comment.author.id}}>
-    <img alt='' role='presentation'
-      class='profile-picture profile-picture-small me-2'
+    <img alt='' class='profile-picture profile-picture-small me-2'
       src='{{@comment.author.avatarThumbUrlOrDefault}}'
     />
   </LinkTo>

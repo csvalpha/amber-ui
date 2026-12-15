@@ -1,10 +1,10 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isInvalidResponse } from 'ember-fetch/errors';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class MailModerationAcceptController extends Controller {
+  @service router;
   @service fetch;
 
   @tracked errorMessage = null;
@@ -17,8 +17,8 @@ export default class MailModerationAcceptController extends Controller {
     );
     if (response.ok) {
       this.model.unloadRecord();
-      this.transitionToRoute('mail-moderations');
-    } else if (isInvalidResponse(response)) {
+      this.router.transitionTo('mail-moderations');
+    } else if (response.status === 422) {
       const json = await response.json();
       this.errorMessage = json.errors[0].detail;
     }

@@ -1,6 +1,6 @@
 import { ApplicationRoute } from 'amber-ui/routes/application/application';
 import { capitalize } from '@ember/string';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class PhotoAlbumsRoute extends ApplicationRoute {
   @service intl;

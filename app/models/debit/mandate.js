@@ -7,5 +7,5 @@ export default class Mandate extends Model {
   @attr ibanHolder;
 
   // Relationships
-  @belongsTo user;
+  @belongsTo('user', { async: true, inverse: 'mandates' }) user;
 }

@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 
@@ -14,7 +14,7 @@ export default class Comments extends Component {
 
     if (content.length > 0) {
       const photo = this.args.model;
-      const photoComment = this.store.createRecord('photoComment', {
+      const photoComment = this.store.createRecord('photo-comment', {
         content,
         photo,
       });

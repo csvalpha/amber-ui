@@ -1,15 +1,6 @@
 import Controller from '@ember/controller';
-import { run } from '@ember/runloop';
-import { inject as service } from '@ember/service';
 
 export default class ErrorController extends Controller {
-  @service flashNotice;
-
-  constructor() {
-    super();
-    run.scheduleOnce('afterRender', this, this.checkBackend);
-  }
-
   get showNotFound() {
     return (
       this.model.isAuthorizationError ||
@@ -22,7 +13,7 @@ export default class ErrorController extends Controller {
   }
 
   get status() {
-    const status = this.model.errors?.firstObject.status;
+    const status = this.model.errors?.[0]?.status;
     return status ? String(status) : status;
   }
 
@@ -52,15 +43,6 @@ export default class ErrorController extends Controller {
         return 'De website is momenteel niet beschikbaar. Probeer het later opnieuw.';
       default:
         return 'Er is iets mis gegaan. Probeer het later opnieuw.';
-    }
-  }
-
-  checkBackend() {
-    if (this.showStatic) {
-      this.flashNotice.sendWarning(
-        'De backend is momenteel niet bereikbaar. U ziet een statische versie van de website.',
-        true
-      );
     }
   }
 }

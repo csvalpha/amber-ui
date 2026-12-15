@@ -1,58 +1,52 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>csvalpha/.github"],
-  // These dependencies are handled by ember-cli-update.
+  // Overrides the org preset's :disableDependencyDashboard so the dashboard
+  // issue offers a "run Renovate again" checkbox and lets scheduled PRs be
+  // created early.
+  "dependencyDashboard": true,
+  // Refreshes yarn.lock (including caniuse-lite and transitive security
+  // fixes) weekly, on the same Monday-morning slot as the grouped npm updates.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 4am on monday"]
+  },
+  // Yarn 4 refuses npm versions younger than 1 day (npmMinimalAgeGate), so
+  // a PR with a fresher version fails `yarn install --immutable` in CI.
+  "minimumReleaseAge": "1 day",
   "ignoreDeps": [
-    "@ember/optional-features",
-    "@ember/test-helpers",
-    "@glimmer/component",
-    "@glimmer/tracking",
-    "babel-eslint",
-    "broccoli-asset-rev",
-    "ember-auto-import",
-    "ember-cli-babel",
-    "ember-cli-clean-css",
-    "ember-cli-dependency-checker",
-    "ember-cli-htmlbars",
-    "ember-cli-inject-live-reload",
-    "ember-cli-sri",
-    "ember-cli-uglify",
-    "ember-data",
-    "ember-fetch",
-    "ember-load-initializers",
-    "ember-maybe-import-regenerator",
-    "ember-page-title",
-    "ember-qunit",
-    "ember-resolver",
-    "ember-source",
-    "ember-template-lint",
-    "eslint",
-    "eslint-config-prettier",
-    "eslint-plugin-ember",
-    "eslint-plugin-node",
-    "eslint-plugin-prettier",
-    "eslint-plugin-qunit",
-    // ember-cli's server blueprint is responsible for this.
-    "glob",
-    // ember-cli's http-proxy blueprint is responsible for this.
-    "http-proxy",
-    "loader.js",
-    // ember-cli's server blueprint is responsible for this.
-    "morgan",
-    "npm-run-all",
-    "prettier",
-    "qunit",
-    "qunit-dom",
-    "webpack"
+    // Pinned to a patched version through `resolutions` (see "Dependency
+    // workarounds" in AGENTS.md). Bump it by hand and run `yarn patch` again.
+    "ember-auto-import"
   ],
   "packageRules": [
     {
+      // Own PR, kept out of the "all non-major" group.
       "matchPackageNames": ["ember-cli"],
+      "groupName": "ember-cli",
       "draftPR": true,
       "matchUpdateTypes": ["major", "minor"],
       "prBodyNotes": "### Upgrade Instructions\n\
 * Follow this guide: https://cli.emberjs.com/release/basic-use/upgrading/#upgradinganemberappitself\n\
-* Make sure any package that was added to `package.json` by this process is added to `ignoreDeps` in [`renovate.json5`](https://github.com/csvalpha/amber-ui/blob/staging/.github/renovate.json5)"
+* `ember-cli-update` is not a dependency of this repo: run it with `npx ember-cli-update` (it reads `config/ember-cli-update.json`)\n\
+* Packages the blueprint adds or bumps are updated by Renovate like any other dependency, so only take the config and file changes from the blueprint"
+    },
+    {
+      // Ember upgrades are deliberate: stay on LTS versions and clear new
+      // deprecations first. Renovate opens a draft PR to start from.
+      "matchPackageNames": ["ember-source"],
+      "groupName": "ember-source",
+      "draftPR": true,
+      "matchUpdateTypes": ["major", "minor"],
+      "prBodyNotes": "### Upgrade Instructions\n\
+* Prefer LTS versions (https://emberjs.com/releases/lts/)\n\
+* Check the test log for new deprecations (see the Deprecations command in AGENTS.md) and fix the ones from app code before merging"
+    },
+    {
+      // ember-data and the @warp-drive packages are released together and must
+      // stay on the same version.
+      "matchPackageNames": ["ember-data", "@ember-data/**", "@warp-drive/**"],
+      "groupName": "warp-drive"
     },
     {
       // Keep the Node version in the Docker image and .nvmrc in one PR

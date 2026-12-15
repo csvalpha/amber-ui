@@ -12,5 +12,19 @@ module(
       );
       assert.ok(route);
     });
+
+    test('it redirects with the router service', function (assert) {
+      const route = this.owner.lookup(
+        'route:forum/categories/category/threads/thread/index'
+      );
+      const calls = [];
+      route.router = { transitionTo: (...args) => calls.push(args) };
+
+      route.beforeModel();
+
+      assert.deepEqual(calls, [
+        ['forum.categories.category.threads.thread.posts'],
+      ]);
+    });
   }
 );

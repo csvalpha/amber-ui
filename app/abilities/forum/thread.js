@@ -1,5 +1,5 @@
 import { Ability } from 'ember-can';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class Thread extends Ability {
   @service session;

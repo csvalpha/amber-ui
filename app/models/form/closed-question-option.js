@@ -7,12 +7,14 @@ export default class ClosedQuestionOption extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/closed-question') question;
-  @hasMany('form/closed-question-answer') answers;
+  @belongsTo('form/closed-question', { async: true, inverse: 'options' })
+  question;
+
+  @hasMany('form/closed-question-answer', { async: true, inverse: 'option' })
+  answers;
 
   // Computed properties
   get sumOfAnswers() {
-    return this.answers.map((answer) => answer.get('response.completed'))
-      .length;
+    return this.answers.length;
   }
 }

@@ -1,6 +1,6 @@
 import DestroyController from 'amber-ui/controllers/application/destroy';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class ResponseDestroyController extends DestroyController {
   @service store;

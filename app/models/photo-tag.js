@@ -1,4 +1,5 @@
 import Model, { belongsTo, attr } from '@ember-data/model';
+import { htmlSafe } from '@ember/template';
 
 export default class PhotoTag extends Model {
   // Properties
@@ -8,11 +9,14 @@ export default class PhotoTag extends Model {
   @attr('date') createdAt;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('user') taggedUser;
-  @belongsTo photo;
+  @belongsTo('user', { async: true, inverse: 'createdPhotoTags' }) author;
+  @belongsTo('user', { async: true, inverse: 'photoTags' }) taggedUser;
+  @belongsTo('photo', { async: true, inverse: 'tags' }) photo;
 
   get tagStyle() {
-    return `left: ${parseFloat(this.x)}%; top: ${parseFloat(this.y)}%;`;
+    // Safe to bind: parseFloat leaves only numbers
+    return htmlSafe(
+      `left: ${parseFloat(this.x)}%; top: ${parseFloat(this.y)}%;`
+    );
   }
 }

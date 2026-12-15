@@ -20,9 +20,9 @@ export default class Activity extends Model {
   @attr coverPhotoUrl;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('group') group;
-  @belongsTo('form/form') form;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('group', { async: true, inverse: null }) group;
+  @belongsTo('form/form', { async: true, inverse: null }) form;
 
   // Getters
   get formattedPrice() {

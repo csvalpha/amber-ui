@@ -1,10 +1,9 @@
-import { A } from '@ember/array';
 import EditController from 'amber-ui/controllers/application/edit';
 import { GroupKinds } from 'amber-ui/constants';
 import { action } from '@ember/object';
 import { all } from 'rsvp';
 import { capitalize } from '@ember/string';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class GroupEditController extends EditController {
   @service store;
@@ -29,8 +28,9 @@ export default class GroupEditController extends EditController {
   }
 
   @action
-  addUser(user) {
-    this.model.get('memberships').pushObject(
+  async addUser(user) {
+    const memberships = await this.model.memberships;
+    memberships.push(
       this.store.createRecord('membership', {
         user,
         endDate: null,
@@ -48,14 +48,15 @@ export default class GroupEditController extends EditController {
     // todo: take a good look at this method, and see if its can be simplified to conform more to the
     //  EditController + model-save-utils pattern
     // Especially the error handling has to be cleaned up heavily. It's hard to read and understand what's going on
-    const membershipErrors = A();
+    const membershipErrors = [];
 
     if (this.model !== undefined) {
       let failedMembershipSavings = 0;
       try {
         await this.model.save();
+        const memberships = await this.model.memberships;
         await all(
-          this.model.get('memberships').map((membership) => {
+          memberships.map((membership) => {
             if (membership.get('hasDirtyAttributes')) {
               return membership.save().catch((error) => {
                 membershipErrors.push({ membership, error });

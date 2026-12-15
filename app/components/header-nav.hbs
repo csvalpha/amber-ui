@@ -24,7 +24,7 @@
             <LinkTo @route='index' class="page-actions-buttons">
               <BsButton @type="primary" class="public-navbar-button {{if (eq this.router.currentRouteName 'index') 'selected'}}">Home</BsButton>
             </LinkTo>
-            <BsDropdown class="position-static" as |dd| {{did-insert this.setStaticPages}}>
+            <BsDropdown class="position-static" {{did-insert this.setStaticPages}} as |dd|>
               <dd.button @type="primary" class="public-navbar-button {{if this.onAboutUsPage 'selected'}}">
                 {{t "component.headerNav.aboutUs"}}
               </dd.button>
@@ -54,7 +54,7 @@
         </div>
       </div>
 
-      <div id='navbar-wormhole'></div>
+      <div id='navbar-page-actions'></div>
 
       {{#unless this.session.isAuthenticated}}
         <LinkTo @route='login' class='d-none d-md-flex me-2'>
@@ -67,7 +67,7 @@
 
     {{#unless this.session.isAuthenticated}}
       <button
-        class='btn btn-locale btn-inverse-locale-{{this.intl.locale}} me-2'
+        class='btn btn-locale btn-inverse-locale-{{this.intl.primaryLocale}} me-2'
         title='{{t "component.headerNav.changeLocale"}}'
         {{on 'click' this.toggleLocale}}
         type='button'>

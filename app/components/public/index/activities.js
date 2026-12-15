@@ -44,9 +44,9 @@ export default class Activities extends Component {
         index < activities.length;
         index += doubleActivityColumns ? 2 : 1
       ) {
-        const pair = [activities.objectAt(index)];
+        const pair = [activities[index]];
         if (doubleActivityColumns && index + 1 < activities.length) {
-          pair.push(activities.objectAt(index + 1));
+          pair.push(activities[index + 1]);
         }
         matrix.push(pair);
       }

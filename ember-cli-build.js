@@ -7,6 +7,17 @@ module.exports = function (defaults) {
   let app = new EmberApp(defaults, {
     // Add options here
     tests: process.env.EMBER_ENV === 'test',
+    sassOptions: {
+      includePaths: ['node_modules'],
+      // Bootstrap 5.3 uses deprecated Sass (global color functions, the old
+      // if() syntax), which Dart Sass warns about on every build. Only silence
+      // warnings from dependencies, so warnings from app styles still show.
+      quietDeps: true,
+      // app.scss can't move from @import to @use while Bootstrap 5.3 needs
+      // @import. Remove both after upgrading to Bootstrap 6 (which needs
+      // ember-bootstrap support).
+      silenceDeprecations: ['import'],
+    },
     sourcemaps: {
       enabled: true,
       extensions: ['js'],
@@ -14,6 +25,13 @@ module.exports = function (defaults) {
 
     autoImport: {
       webpack: {
+        resolve: {
+          alias: {
+            // ember-bootstrap imports a file that @ember/test-helpers 5 no longer
+            // has. It is only a fallback in a try/catch, so resolve it to nothing.
+            '@ember/test-helpers/dom/get-root-element': false,
+          },
+        },
         plugins: [
           new MomentLocalesPlugin({
             localesToKeep: ['nl'],
@@ -27,14 +45,10 @@ module.exports = function (defaults) {
       sourceMaps: 'inline',
     },
 
-    emberCliDropzonejs: {
-      includeDropzoneCss: false,
-    },
-
     'ember-bootstrap': {
-      blacklist: ['bs-accordion', 'bs-carousel'],
       bootstrapVersion: 5,
       importBootstrapCSS: false,
+      insertEmberWormholeElementToDom: false,
     },
 
     'ember-composable-helpers': {
@@ -43,6 +57,21 @@ module.exports = function (defaults) {
 
     'ember-simple-auth': {
       useSessionSetupMethod: true,
+    },
+
+    // WarpDrive build config: deprecations the app has resolved. Setting one to
+    // false removes the deprecated code path, so using it fails in tests.
+    emberData: {
+      deprecations: {
+        // The store service no longer extends EmberObject
+        DEPRECATE_STORE_EXTENDS_EMBER_OBJECT: false,
+        // Reactivity comes from `import '@warp-drive/ember/install'` in app.js
+        DEPRECATE_TRACKING_PACKAGE: false,
+        // pluralize comes from @warp-drive/utilities/string
+        DEPRECATE_EMBER_INFLECTOR: false,
+        // Request methods are opted into explicitly in services/store.js
+        ENABLE_LEGACY_REQUEST_METHODS: false,
+      },
     },
 
     fingerprint: {

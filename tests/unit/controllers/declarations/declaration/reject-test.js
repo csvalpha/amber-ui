@@ -33,7 +33,9 @@ function setupController(owner, model) {
   const controller = owner.lookup('controller:declarations/declaration/reject');
   controller.model = model;
   controller.transitions = [];
-  controller.transitionToRoute = (...args) => controller.transitions.push(args);
+  controller.router = {
+    transitionTo: (...args) => controller.transitions.push(args),
+  };
   return controller;
 }
 
@@ -47,12 +49,12 @@ module('Unit | Controller | declarations/declaration/reject', function (hooks) {
 
     await controller.submit();
 
-    assert.equal(controller.rejectionReason, '');
+    assert.strictEqual(controller.rejectionReason, '');
     assert.strictEqual(controller.errorMessage, null);
     assert.deepEqual(controller.transitions, [
       ['declarations.declaration', '3'],
     ]);
-    assert.equal(flashes[0][0], 'success');
+    assert.strictEqual(flashes[0][0], 'success');
   });
 
   test('a failed response keeps the draft', async function (assert) {
@@ -62,7 +64,7 @@ module('Unit | Controller | declarations/declaration/reject', function (hooks) {
 
     await controller.submit();
 
-    assert.equal(controller.rejectionReason, 'Geen bon');
+    assert.strictEqual(controller.rejectionReason, 'Geen bon');
     assert.ok(controller.errorMessage);
     assert.deepEqual(controller.transitions, []);
   });
@@ -76,8 +78,8 @@ module('Unit | Controller | declarations/declaration/reject', function (hooks) {
 
     await controller.submit();
 
-    assert.equal(controller.rejectionReason, 'Geen bon');
-    assert.equal(
+    assert.strictEqual(controller.rejectionReason, 'Geen bon');
+    assert.strictEqual(
       controller.errorMessage,
       'Afkeuren mislukt, probeer het opnieuw.'
     );
@@ -118,7 +120,7 @@ module('Unit | Controller | declarations/declaration/reject', function (hooks) {
     resolvePost({ ok: true });
     await submission;
 
-    assert.equal(controller.rejectionReason, 'Nieuwe reden');
+    assert.strictEqual(controller.rejectionReason, 'Nieuwe reden');
     assert.deepEqual(controller.transitions, []);
   });
 
@@ -130,7 +132,7 @@ module('Unit | Controller | declarations/declaration/reject', function (hooks) {
 
     controller.resetDraft();
 
-    assert.equal(controller.rejectionReason, '');
+    assert.strictEqual(controller.rejectionReason, '');
     assert.strictEqual(controller.errorMessage, null);
   });
 });

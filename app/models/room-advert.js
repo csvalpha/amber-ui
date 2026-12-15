@@ -17,7 +17,7 @@ export default class RoomAdvert extends Model {
   @attr({ defaultValue: false }) publiclyVisible;
 
   // Relations
-  @belongsTo('user') author;
+  @belongsTo('user', { async: true, inverse: null }) author;
 
   // Getters
   get coverPhotoUrlOrDefault() {

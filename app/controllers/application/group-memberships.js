@@ -1,10 +1,14 @@
+import { service } from '@ember/service';
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { isBlank } from '@ember/utils';
 import moment from 'moment';
 import { tracked } from '@glimmer/tracking';
+import { get } from '@ember/object';
+import { compare } from '@ember/utils';
 
 export default class GroupMembershipsController extends Controller {
+  @service router;
   currentMembershipsTab = 'currentMemberships';
   oldMembershipsTab = 'oldMemberships';
   @tracked sortedAttribute = null;
@@ -14,7 +18,8 @@ export default class GroupMembershipsController extends Controller {
   @tracked selectedTab = this.currentMembershipsTab;
 
   get models() {
-    return this.model.memberships;
+    // memberships is an async hasMany: filter its loaded content
+    return this.model.memberships.content ?? [];
   }
 
   get selectedModels() {
@@ -102,7 +107,9 @@ export default class GroupMembershipsController extends Controller {
   }
 
   sortModels(models) {
-    const sortedModels = models.sortBy(this.sortedAttribute);
+    const sortedModels = models.toSorted((a, b) =>
+      compare(get(a, this.sortedAttribute), get(b, this.sortedAttribute))
+    );
     return this.sortedAscending ? sortedModels : sortedModels.reverse();
   }
 }

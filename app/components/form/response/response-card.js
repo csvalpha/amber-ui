@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 
@@ -21,7 +21,9 @@ export default class FormResponseCardComponent extends Component {
       this.errorMessage = error.message;
       if (
         error.payload?.errors &&
-        error.payload.errors.isAny('source.pointer', '/data/attributes/user')
+        error.payload.errors.some(
+          (e) => e.source?.pointer === '/data/attributes/user'
+        )
       ) {
         this.errorMessage =
           'Er is al een response gevonden, probeer eerst te refreshen, zie je dit formulier dan nog? Neem dan contact op met de ict-commissie.';

@@ -1,5 +1,6 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { all } from 'rsvp';
+import { compare } from '@ember/utils';
 
 export default class ClosedQuestion extends Model {
   @attr question;
@@ -10,9 +11,10 @@ export default class ClosedQuestion extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @belongsTo('form/form') form;
+  @belongsTo('form/form', { async: true, inverse: 'closedQuestions' }) form;
 
-  @hasMany('form/closed-question-option') options;
+  @hasMany('form/closed-question-option', { async: true, inverse: 'question' })
+  options;
 
   // Getters
   isOpenQuestion = false;
@@ -22,19 +24,21 @@ export default class ClosedQuestion extends Model {
   }
 
   get sortedOptions() {
-    return this.options.sortBy('position');
+    return (
+      this.options.content?.toSorted((a, b) =>
+        compare(a.position, b.position)
+      ) ?? []
+    );
   }
 
   // Methods
-  saveWithOptions() {
-    return this.save().then((closedQuestion) => {
-      const optionSavePromises = closedQuestion.options.map((option) =>
-        option.save()
-      );
-      return all(optionSavePromises).then(() => {
-        return closedQuestion;
-      });
-    });
+  async saveWithOptions() {
+    const closedQuestion = await this.save();
+    const options = await closedQuestion.options;
+
+    await all(options.map((option) => option.save()));
+
+    return closedQuestion;
   }
 
   rollbackAttributesAndOptions() {

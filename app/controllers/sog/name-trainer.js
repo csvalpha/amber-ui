@@ -1,7 +1,7 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { run } from '@ember/runloop';
-import { inject as service } from '@ember/service';
+import { later } from '@ember/runloop';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class SogNameTrainerController extends Controller {
@@ -44,7 +44,8 @@ export default class SogNameTrainerController extends Controller {
     if (!this.groupId) {
       return null;
     }
-    return this.store.find('group', this.groupId);
+    // The route has loaded all groups
+    return this.store.peekRecord('group', this.groupId);
   }
 
   get humanizedDifficulty() {
@@ -58,7 +59,7 @@ export default class SogNameTrainerController extends Controller {
   }
 
   get currentQuestion() {
-    return this.questions.objectAt(this.currentQuestionIndex - 1);
+    return this.questions[this.currentQuestionIndex - 1];
   }
 
   get progress() {
@@ -88,10 +89,12 @@ export default class SogNameTrainerController extends Controller {
     let memberships = await group.get('memberships');
 
     if (!this.showFormerMembers) {
-      memberships = memberships.filterBy('userIsCurrentlyMember', true);
+      memberships = memberships.filter(
+        (membership) => membership.userIsCurrentlyMember
+      );
     }
 
-    return await Promise.all(memberships.mapBy('user'));
+    return await Promise.all(memberships.map((membership) => membership.user));
   }
 
   @action
@@ -176,7 +179,7 @@ export default class SogNameTrainerController extends Controller {
   goToNextQuestion() {
     this.answered = true;
     let _this = this;
-    run.later(function () {
+    later(function () {
       if (_this.currentQuestionIndex < _this.questions.length) {
         _this.answered = false;
         _this.currentQuestionIndex++;

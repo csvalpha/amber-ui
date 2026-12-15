@@ -1,6 +1,6 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}} />
-</EmberWormhole>
+{{/in-element}}
 
 <TabbedView @tabItems={{this.tabItems}}>
   <h5>Foto's</h5>

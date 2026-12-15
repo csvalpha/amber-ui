@@ -1,12 +1,12 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isNotFoundResponse } from 'ember-fetch/errors';
 import { isNone } from '@ember/utils';
-import { run } from '@ember/runloop';
-import { inject as service } from '@ember/service';
+import { later } from '@ember/runloop';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class ActivateAccountController extends Controller {
+  @service router;
   @service fetch;
 
   @tracked errorMessage = null;
@@ -53,10 +53,10 @@ export default class ActivateAccountController extends Controller {
 
     if (response.ok) {
       this.successMessage = 'Wachtwoord is aangepast';
-      run.later(() => {
-        this.transitionToRoute('login');
+      later(() => {
+        this.router.transitionTo('login');
       }, 2000);
-    } else if (isNotFoundResponse(response)) {
+    } else if (response.status === 404) {
       this.errorMessage = 'Token niet geldig, vraag een nieuwe aan';
     } else {
       this.errorMessage = 'Er ging iets mis...';

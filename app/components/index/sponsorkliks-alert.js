@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { action, set } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class SponsorkliksAlertComponent extends Component {
   localStorage = service();
@@ -11,7 +11,7 @@ export default class SponsorkliksAlertComponent extends Component {
   popupClosed =
     localStorage.getItem('sponsorkliksExtensionPopupClosed') === 'true';
 
-  isFirefox = typeof InstallTrigger !== 'undefined';
+  isFirefox = navigator.userAgent.includes('Firefox');
 
   isChrome =
     !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);

@@ -8,13 +8,13 @@ export default class GroupsIndexController extends FilterableAndSortableControll
   @tracked showInactive = false;
 
   routeOnEnter = 'groups.group';
-  queryParams = {
-    selectedGroupKind: 'kind',
-    search: 'search',
-    sort: 'sort',
-    showAdministrative: 'administrative',
-    showInactive: 'inactive',
-  };
+  queryParams = [
+    { selectedGroupKind: 'kind' },
+    'search',
+    'sort',
+    { showAdministrative: 'administrative' },
+    { showInactive: 'inactive' },
+  ];
 
   sortableAttributes = [
     {
@@ -69,7 +69,7 @@ export default class GroupsIndexController extends FilterableAndSortableControll
   get selectedGroupKind() {
     return this.search
       ? 'zoekresultaten'
-      : this._selectedGroupKindOverride || this.groupKinds.firstObject;
+      : this._selectedGroupKindOverride || this.groupKinds[0];
   }
 
   set selectedGroupKind(value) {

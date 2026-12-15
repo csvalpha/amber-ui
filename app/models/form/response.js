@@ -6,18 +6,21 @@ export default class Response extends DirtySaveModel {
   @attr('date') updatedAt;
   @attr('boolean') completed;
 
-  @belongsTo('form/form') form;
-  @belongsTo('user') user;
-  @hasMany('form/open-question-answer') openQuestionAnswers;
-  @hasMany('form/closed-question-answer') closedQuestionAnswers;
+  @belongsTo('form/form', { async: true, inverse: 'responses' }) form;
+  @belongsTo('user', { async: true, inverse: null }) user;
+  @hasMany('form/open-question-answer', { async: true, inverse: 'response' })
+  openQuestionAnswers;
+
+  @hasMany('form/closed-question-answer', { async: true, inverse: 'response' })
+  closedQuestionAnswers;
 
   get answersPromise() {
     return Promise.all([
       this.openQuestionAnswers,
       this.closedQuestionAnswers,
     ]).then(([openQuestionAnswers, closedQuestionAnswers]) => [
-      ...openQuestionAnswers.toArray(),
-      ...closedQuestionAnswers.toArray(),
+      ...openQuestionAnswers,
+      ...closedQuestionAnswers,
     ]);
   }
 
@@ -28,9 +31,9 @@ export default class Response extends DirtySaveModel {
     return this.answersPromise
       .then(async (answers) => {
         await Promise.all(
-          (
-            await this.closedQuestionAnswers
-          ).map((closedQuestionAnswer) => closedQuestionAnswer.option)
+          (await this.closedQuestionAnswers).map(
+            (closedQuestionAnswer) => closedQuestionAnswer.option
+          )
         );
         answers.sort((answer1, answer2) =>
           answer1.option && answer2.option

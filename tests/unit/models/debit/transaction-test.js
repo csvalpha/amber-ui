@@ -11,9 +11,9 @@ module('Unit | Model | debit/transaction', function (hooks) {
         .lookup('service:store')
         .createRecord('debit/transaction', { amount: -12.5 })
     );
-    assert.equal(transaction.absoluteAmount, 12.5);
+    assert.strictEqual(transaction.absoluteAmount, 12.5);
 
     run(() => transaction.set('amount', 7));
-    assert.equal(transaction.absoluteAmount, 7);
+    assert.strictEqual(transaction.absoluteAmount, 7);
   });
 });

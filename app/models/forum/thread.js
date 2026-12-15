@@ -1,8 +1,7 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { isNone } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
-import { assign } from '@ember/polyfills';
 
 export default class Thread extends Model {
   @service store;
@@ -15,9 +14,10 @@ export default class Thread extends Model {
   @attr amountOfPosts;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('forum/category') category;
-  @hasMany('forum/post', { sort: 'created_at' }) posts;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('forum/category', { async: true, inverse: 'threads' }) category;
+  @hasMany('forum/post', { async: true, inverse: 'thread', sort: 'created_at' })
+  posts;
 
   @tracked
   postsPaged;
@@ -25,16 +25,17 @@ export default class Thread extends Model {
   pagingParams;
 
   get firstPost() {
-    return this.posts.get('firstObject');
+    return this.posts.content?.[0];
   }
 
   async queryPostsPaged(params = null) {
     if (params) {
-      assign(params, { filter: { thread: this.id }, sort: 'created_at' });
-      // eslint-disable-next-line no-undef
+      Object.assign(params, {
+        filter: { thread: this.id },
+        sort: 'created_at',
+      });
       this.pagingParams = structuredClone(params);
     } else {
-      // eslint-disable-next-line no-undef
       params = structuredClone(this.pagingParams);
     }
     this.postsPaged = await this.store.queryPaged('forum/post', params);

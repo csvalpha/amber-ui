@@ -23,8 +23,8 @@ module('Unit | Helper | form opened label', function () {
       i18n: I18nStub.create(),
     });
 
-    assert.equal(subject.compute([mockForm()]), 'Sluit over 7 dagen');
-    assert.equal(
+    assert.strictEqual(subject.compute([mockForm()]), 'Sluit over 7 dagen');
+    assert.strictEqual(
       subject.compute([
         mockForm({
           respondUntil: moment().subtract(4, 'days').toDate(),
@@ -32,7 +32,7 @@ module('Unit | Helper | form opened label', function () {
       ]),
       'Sloot 4 dagen geleden'
     );
-    assert.equal(
+    assert.strictEqual(
       subject.compute([
         mockForm({
           respondFrom: moment().add(5, 'days').toDate(),

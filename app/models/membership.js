@@ -10,9 +10,9 @@ export default class Membership extends Model {
   @attr('date') updatedAt;
 
   // Relationships
-  @belongsTo user;
+  @belongsTo('user', { async: true, inverse: 'memberships' }) user;
 
-  @belongsTo group;
+  @belongsTo('group', { async: true, inverse: 'memberships' }) group;
 
   get administrative() {
     return this.group.get('administrative');

@@ -28,7 +28,7 @@
           <PowerSelect
             @options={{@users}}
             @onChange={{fn (mut @model.user)}}
-            @selected={{@model.user}}
+            @selected={{@model.user.content}}
             @searchEnabled={{true}}
             @searchField='fullName'
             as |user|

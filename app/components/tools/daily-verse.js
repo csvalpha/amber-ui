@@ -1,8 +1,23 @@
 import Component from '@glimmer/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
+import { tracked } from '@glimmer/tracking';
 
 export default class ToolsDailyVerseComponent extends Component {
   @service store;
 
-  verses = this.store.findAll('daily-verse');
+  @tracked verses = [];
+
+  constructor() {
+    super(...arguments);
+
+    this.store
+      .findAll('daily-verse')
+      .then((verses) => {
+        this.verses = verses;
+      })
+      .catch(() => {
+        // Hide the card when the verse service is down
+        this.verses = [];
+      });
+  }
 }

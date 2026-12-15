@@ -25,7 +25,7 @@ module('Rendering | Component | tools/recent-photos', function (hooks) {
     class StoreStub extends Service {
       query(type) {
         const result = type === 'photo-comment' ? comments : [];
-        return Promise.resolve({ toArray: () => result, ...result });
+        return Promise.resolve(result);
       }
     }
 

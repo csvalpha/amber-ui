@@ -1,42 +1,42 @@
-<EmberWormhole @to='navbar-wormhole'>
+{{#in-element (element-by-id 'navbar-page-actions') insertBefore=null}}
   <PageActionsButtons @pageActions={{this.pageActions}} />
-</EmberWormhole>
+{{/in-element}}
 
 <TabbedView @tabItems={{this.tabItems}}>
   <h5>Mail aliassen</h5>
   <div class='table-responsive'>
     <table class='table'>
       <thead>
-        <tr>
-          <td class='col-md-4'>Alias</td>
-          <td class='col-md-8'>Beschrijving</td>
-          <td class='col-md-8'>Moderatietype</td>
-          <td class='col-md-8'>Groep</td>
+        <tr class='text-nowrap'>
+          <th>Alias</th>
+          <th class='w-100'>Beschrijving</th>
+          <th>Moderatietype</th>
+          <th>Groep</th>
         </tr>
       </thead>
       <tbody>
         {{#each @model.mailAliases as |alias|}}
           <tr>
-            <td>
+            <td class='text-nowrap'>
               <LinkTo @route='mail-aliases.mail-alias' @model={{alias.id}}>
                 {{alias.email}}
               </LinkTo>
             </td>
             <td>{{alias.description}}</td>
-            <td>{{alias.moderationType}}</td>
+            <td class='text-nowrap'>{{alias.moderationType}}</td>
             <td>--</td>
           </tr>
         {{/each}}
         {{#each @model.groupMailAliases as |alias|}}
           <tr>
-            <td>
+            <td class='text-nowrap'>
               <LinkTo @route='mail-aliases.mail-alias' @model={{alias.id}}>
                 {{alias.email}}
               </LinkTo>
             </td>
             <td>{{alias.description}}</td>
-            <td>{{alias.moderationType}}</td>
-            <td>
+            <td class='text-nowrap'>{{alias.moderationType}}</td>
+            <td class='text-nowrap'>
               <LinkTo @route='groups.group' @model={{alias.group.id}}>
                 {{alias.group.name}}
               </LinkTo>

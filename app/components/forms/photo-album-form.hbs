@@ -44,7 +44,7 @@
           <PowerSelect
             @options={{@groups}}
             @onChange={{fn (mut @model.group)}}
-            @selected={{@model.group}}
+            @selected={{@model.group.content}}
             @searchEnabled={{true}}
             @searchField='name'
             @allowClear={{true}}
@@ -76,11 +76,10 @@
                 <li>Bestandsformaat: .jpg, .jpeg of .png</li>
               </ul>
             </div>
-            <DropZone
+            <PhotoUploader
               @url={{@model.dropzoneEndpoint}}
               @headers={{@dropzoneHeaders}}
               @maxFilesize={{@model.maxFilesize}}
-              @dictDefaultMessage="Sleep hier een nieuwe bestand naartoe of klik om een bestand te kiezen"
             />
           </div>
         </div>

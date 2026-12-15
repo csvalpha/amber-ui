@@ -1,10 +1,25 @@
-import Ember from 'ember';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import Model, { hasMany, attr } from '@ember-data/model';
 import { isEmpty } from '@ember/utils';
 import moment from 'moment';
 import { AvatarThumbFallback, AvatarFallback } from 'amber-ui/constants';
+import { compare } from '@ember/utils';
+
+const htmlEscapes = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#x27;',
+  '`': '&#x60;',
+  '=': '&#x3D;',
+};
+
+// Escapes a name part before it goes into the htmlSafe full name below.
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"'`=]/g, (char) => htmlEscapes[char]);
+}
 
 export default class User extends Model {
   @service session;
@@ -62,16 +77,17 @@ export default class User extends Model {
   @attr avatarThumbUrl;
 
   // Relations
-  @hasMany permissions;
-  @hasMany('permissions') userPermissions;
-  @hasMany memberships;
-  @hasMany groups;
-  @hasMany('debit/mandate') mandates;
-  @hasMany mailAliases;
-  @hasMany('mail-alias') groupMailAliases;
-  @hasMany('photo-tags', { inverse: 'author' }) createdPhotoTags;
-  @hasMany('photo-tags', { inverse: 'taggedUser' }) photoTags;
-  @hasMany('photos') photos;
+  @hasMany('permission', { async: true, inverse: null }) permissions;
+  @hasMany('permission', { async: true, inverse: null }) userPermissions;
+  @hasMany('membership', { async: true, inverse: 'user' }) memberships;
+  @hasMany('group', { async: true, inverse: null }) groups;
+  @hasMany('debit/mandate', { async: true, inverse: 'user' }) mandates;
+  @hasMany('mail-alias', { async: true, inverse: 'user' }) mailAliases;
+  @hasMany('mail-alias', { async: true, inverse: null }) groupMailAliases;
+  @hasMany('photo-tag', { async: true, inverse: 'author' }) createdPhotoTags;
+  @hasMany('photo-tag', { async: true, inverse: 'taggedUser' }) photoTags;
+  // The photos the user is tagged in, so not the inverse of photo.uploader
+  @hasMany('photo', { async: true, inverse: null }) photos;
 
   // Computed properties
   get fullName() {
@@ -99,19 +115,18 @@ export default class User extends Model {
   }
 
   _fullNameWithNickname(markdown = false) {
-    let escape = Ember.Handlebars.Utils.escapeExpression;
-    let name = `${escape(this.firstName)}`;
+    let name = escapeHtml(this.firstName);
 
     if (this.nickname !== null) {
-      if (markdown) name += ` *${escape(this.nickname)}*`;
-      else name += ` <i>${escape(this.nickname)}</i>`;
+      if (markdown) name += ` *${escapeHtml(this.nickname)}*`;
+      else name += ` <i>${escapeHtml(this.nickname)}</i>`;
     }
 
     if (this.lastNamePrefix !== null) {
-      name += ` ${escape(this.lastNamePrefix)}`;
+      name += ` ${escapeHtml(this.lastNamePrefix)}`;
     }
 
-    return htmlSafe(`${name} ${escape(this.lastName)}`);
+    return htmlSafe(`${name} ${escapeHtml(this.lastName)}`);
   }
 
   get age() {
@@ -138,7 +153,11 @@ export default class User extends Model {
   }
 
   hasPermission(name) {
-    return this.permissions.findBy('name', name) !== undefined;
+    return (
+      this.permissions.content?.some(
+        (permission) => permission.name === name
+      ) ?? false
+    );
   }
 
   get isCurrentUser() {
@@ -146,7 +165,11 @@ export default class User extends Model {
   }
 
   get currentMemberships() {
-    return this.memberships.filter((membership) =>
+    // memberships is an async relationship: a PromiseManyArray, which no longer
+    // has array methods such as filter. Use its loaded content; reading it also
+    // starts loading the memberships, and this getter updates once they load.
+    const memberships = this.memberships.content ?? [];
+    return memberships.filter((membership) =>
       membership.get('userIsCurrentlyMember')
     );
   }
@@ -160,7 +183,11 @@ export default class User extends Model {
   }
 
   get sortedPhotos() {
-    return this.photos?.sortBy('exifDateTimeOriginal', 'createdAt');
+    return this.photos.content?.toSorted(
+      (a, b) =>
+        compare(a.exifDateTimeOriginal, b.exifDateTimeOriginal) ||
+        compare(a.createdAt, b.createdAt)
+    );
   }
 
   // Methods

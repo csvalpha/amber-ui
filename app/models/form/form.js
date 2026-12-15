@@ -1,7 +1,7 @@
 import Model, { hasMany, attr } from '@ember-data/model';
-import { A } from '@ember/array';
 import { all } from 'rsvp';
 import moment from 'moment';
+import { compare } from '@ember/utils';
 
 export default class Form extends Model {
   @attr respondFrom;
@@ -13,9 +13,13 @@ export default class Form extends Model {
   @attr('date') updatedAt;
 
   // Relations
-  @hasMany('form/open-question') openQuestions;
-  @hasMany('form/closed-question') closedQuestions;
-  @hasMany('form/response') responses;
+  @hasMany('form/open-question', { async: true, inverse: 'form' })
+  openQuestions;
+
+  @hasMany('form/closed-question', { async: true, inverse: 'form' })
+  closedQuestions;
+
+  @hasMany('form/response', { async: true, inverse: 'form' }) responses;
 
   // Computed properties
   get hasResponses() {
@@ -23,16 +27,22 @@ export default class Form extends Model {
   }
 
   get questions() {
-    // A() is necessary because we should not modify the openQuestions array
-    return A(this.openQuestions.toArray()).addObjects(this.closedQuestions);
+    return [
+      ...(this.openQuestions.content ?? []),
+      ...(this.closedQuestions.content ?? []),
+    ];
   }
 
   get sortedQuestions() {
-    return this.questions.sortBy('position');
+    return this.questions.toSorted((a, b) => compare(a.position, b.position));
   }
 
   get sortedResponses() {
-    return this.responses.sortBy('user.id');
+    return (
+      this.responses.content?.toSorted((a, b) =>
+        compare(a.belongsTo('user').id(), b.belongsTo('user').id())
+      ) ?? []
+    );
   }
 
   get currentUserCanRespond() {
@@ -55,21 +65,17 @@ export default class Form extends Model {
   }
 
   // Methods
-  saveWithQuestions() {
-    return this.save().then((form) => {
-      const questionSavePromises = form
-        .get('openQuestions')
-        .map((question) => question.save());
-      questionSavePromises.pushObjects(
-        form
-          .get('closedQuestions')
-          .map((question) => question.saveWithOptions())
-      );
+  async saveWithQuestions() {
+    const form = await this.save();
+    const openQuestions = await form.openQuestions;
+    const closedQuestions = await form.closedQuestions;
 
-      return all(questionSavePromises).then(() => {
-        return form;
-      });
-    });
+    await all([
+      ...openQuestions.map((question) => question.save()),
+      ...closedQuestions.map((question) => question.saveWithOptions()),
+    ]);
+
+    return form;
   }
 
   rollbackAttributesAndQuestions() {

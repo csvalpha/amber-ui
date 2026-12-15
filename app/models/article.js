@@ -23,9 +23,9 @@ export default class Article extends Model {
   @attr avatarThumbUrl;
 
   // Relations
-  @belongsTo('user') author;
-  @belongsTo('group') group;
-  @hasMany('articleComment') comments;
+  @belongsTo('user', { async: true, inverse: null }) author;
+  @belongsTo('group', { async: true, inverse: 'articles' }) group;
+  @hasMany('article-comment', { async: true, inverse: 'article' }) comments;
 
   // Getters
   get excerpt() {

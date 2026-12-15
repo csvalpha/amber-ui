@@ -14,6 +14,12 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', function (event) {
+  // Leave other origins (like Google Fonts) to the browser: a fetch from the
+  // worker falls under connect-src, which does not allow them
+  if (new URL(event.request.url).origin !== self.location.origin) {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(function (response) {
       return response || fetch(event.request);

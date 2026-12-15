@@ -23,17 +23,17 @@
     </LinkTo>
   </td>
 
-  {{#each @form.sortedQuestions as |question|}}
-    <td>
-      {{#let (load @response.groupedAnswersPromise) as |groupedAnswers|}}
-        {{#let groupedAnswers.value as |answers|}}
-          {{#each (get answers question.id) as |answer|}}
+  {{#let (load @response.groupedAnswersPromise) as |groupedAnswers|}}
+    {{#each @form.sortedQuestions as |question|}}
+      <td>
+        {{#if groupedAnswers.isResolved}}
+          {{#each (get groupedAnswers.value question.id) as |answer|}}
             <p> {{if answer.option answer.option.option answer.answer}} </p>
           {{/each}}
-        {{/let}}
-      {{/let}}
-    </td>
-  {{/each}}
+        {{/if}}
+      </td>
+    {{/each}}
+  {{/let}}
 
   {{#if @showAllergyInfo}}
     <td>

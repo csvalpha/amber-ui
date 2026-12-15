@@ -8,15 +8,15 @@ module('Unit | Transform | date-only', function (hooks) {
     const transform = this.owner.lookup('transform:date-only');
     const date = transform.deserialize('2026-11-18');
 
-    assert.equal(date.getFullYear(), 2026);
-    assert.equal(date.getMonth(), 10);
-    assert.equal(date.getDate(), 18);
-    assert.equal(date.getHours(), 0);
+    assert.strictEqual(date.getFullYear(), 2026);
+    assert.strictEqual(date.getMonth(), 10);
+    assert.strictEqual(date.getDate(), 18);
+    assert.strictEqual(date.getHours(), 0);
   });
 
   test('serializes a local date without time', function (assert) {
     const transform = this.owner.lookup('transform:date-only');
-    assert.equal(
+    assert.strictEqual(
       transform.serialize(new Date(2026, 10, 18, 23, 30)),
       '2026-11-18'
     );
@@ -24,7 +24,7 @@ module('Unit | Transform | date-only', function (hooks) {
 
   test('round trips the same calendar day', function (assert) {
     const transform = this.owner.lookup('transform:date-only');
-    assert.equal(
+    assert.strictEqual(
       transform.serialize(transform.deserialize('2026-01-01')),
       '2026-01-01'
     );

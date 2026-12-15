@@ -10,11 +10,11 @@ module('Unit | Model | photo-album', function (hooks) {
   hooks.beforeEach(function () {
     const store = this.owner.lookup('service:store');
     photos = [
-      store.createRecord('Photo'),
-      store.createRecord('Photo'),
-      store.createRecord('Photo'),
+      store.createRecord('photo'),
+      store.createRecord('photo'),
+      store.createRecord('photo'),
     ];
-    album = store.createRecord('PhotoAlbum', { photos });
+    album = store.createRecord('photo-album', { photos });
   });
 
   test('Photo count', function (assert) {
@@ -22,8 +22,8 @@ module('Unit | Model | photo-album', function (hooks) {
     photos[0].amountOfTags = 0;
     photos[1].amountOfTags = 1;
     photos[2].amountOfTags = 5;
-    assert.equal(album.amountOfPhotos, 3, 'Amount of photos is correct');
-    assert.equal(
+    assert.strictEqual(album.amountOfPhotos, 3, 'Amount of photos is correct');
+    assert.strictEqual(
       album.amountOfTaggedPhotos,
       2,
       'Amount of tagged photos in album is correct'
@@ -31,7 +31,7 @@ module('Unit | Model | photo-album', function (hooks) {
   });
 
   test('Visibility defaults to members', function (assert) {
-    assert.equal(album.visibility, 'members');
+    assert.strictEqual(album.visibility, 'members');
     assert.false(album.isPublic);
   });
 

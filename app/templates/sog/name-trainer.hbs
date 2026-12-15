@@ -44,8 +44,7 @@
                 {{on 'click' (fn this.chooseOption opt)}}
               >
                 <img
-                  alt='' role='presentation'
-                  class='card-img-rounded'
+                  alt='' class='card-img-rounded'
                   src='{{opt.avatarThumbUrlOrDefault}}'
                 />
               </li>
@@ -56,8 +55,7 @@
           <div class='card-body text-center trainer-question'>
             <h2 class='card-title'>Wie is dit?</h2>
             <img
-              alt='' role='presentation'
-              class='card-img-rounded trainer-thumb-large'
+              alt='' class='card-img-rounded trainer-thumb-large'
               src='{{this.currentQuestion.question.avatarThumbUrlOrDefault}}'
             />
           </div>
@@ -88,8 +86,7 @@
               <h2 class='card-title'>Wie is dit?</h2>
             {{/if}}
             <img
-              alt='' role='presentation'
-              class='card-img-rounded trainer-thumb-large'
+              alt='' class='card-img-rounded trainer-thumb-large'
               src='{{this.currentQuestion.question.avatarThumbUrlOrDefault}}'
             />
           </div>
@@ -152,15 +149,13 @@
                   <td>Wie is {{item.question.fullNameWithNickname}}?</td>
                   <td>
                     <img
-                      alt='' role='presentation'
-                      class='card-img-rounded trainer-thumb-tiny'
+                      alt='' class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.question.avatarThumbUrlOrDefault}}'
                     />
                   </td>
                   <td>
                     <img
-                      alt='' role='presentation'
-                      class='card-img-rounded trainer-thumb-tiny'
+                      alt='' class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.answer.avatarThumbUrlOrDefault}}'
                     />
                     {{item.answer.fullNameWithNickname}}
@@ -169,8 +164,7 @@
                 {{else if (eq this.difficulty 2)}}
                   <td>
                     <img
-                      alt='' role='presentation'
-                      class='card-img-rounded trainer-thumb-tiny'
+                      alt='' class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.question.avatarThumbUrlOrDefault}}'
                     />
                     Wie is dit?
@@ -180,8 +174,7 @@
                   </td>
                   <td>
                     <img
-                      alt='' role='presentation'
-                      class='card-img-rounded trainer-thumb-tiny'
+                      alt='' class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.answer.avatarThumbUrlOrDefault}}'
                     />
                     {{item.answer.fullNameWithNickname}}
@@ -190,8 +183,7 @@
                 {{else if (eq this.difficulty 3)}}
                   <td>
                     <img
-                      alt='' role='presentation'
-                      class='card-img-rounded trainer-thumb-tiny'
+                      alt='' class='card-img-rounded trainer-thumb-tiny'
                       src='{{item.question.avatarThumbUrlOrDefault}}'
                     />
                     Wie is dit?

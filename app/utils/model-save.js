@@ -22,7 +22,7 @@ export default class ModelSaveUtil {
     if (this.entity.transition) {
       this.entity.transition(...transitionArgs);
     } else {
-      this.entity.transitionToRoute(...transitionArgs);
+      this.entity.router.transitionTo(...transitionArgs);
     }
   }
 

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import { setBreakpoint } from 'ember-responsive/test-support';
+import { setBreakpoint } from 'amber-ui/tests/helpers/media';
 import Service from '@ember/service';
 
 class SessionStub extends Service {

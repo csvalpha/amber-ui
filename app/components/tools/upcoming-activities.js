@@ -1,5 +1,18 @@
 import Component from '@glimmer/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
+import { tracked } from '@glimmer/tracking';
+
+// store.query returns a plain promise, which #each can't iterate: keep the
+// loaded activities in a tracked property instead
+class QueryResult {
+  @tracked activities = [];
+
+  constructor(promise) {
+    promise.then((activities) => {
+      this.activities = activities;
+    });
+  }
+}
 
 export default class ToolsUpcomingActivitiesComponent extends Component {
   @service store;
@@ -9,12 +22,12 @@ export default class ToolsUpcomingActivitiesComponent extends Component {
 
   // Remembers the query per current user, so it runs again once the user is
   // loaded (the page size depends on it) but not on every render
-  queryCache = { user: undefined, query: null };
+  queryCache = { user: undefined, result: null };
 
   get activities() {
     const { currentUser } = this.session;
     const { queryCache } = this;
-    if (!queryCache.query || queryCache.user !== currentUser) {
+    if (!queryCache.result || queryCache.user !== currentUser) {
       const params = {
         filter: { upcoming: true },
         sort: 'start_time',
@@ -25,9 +38,9 @@ export default class ToolsUpcomingActivitiesComponent extends Component {
       }
 
       queryCache.user = currentUser;
-      queryCache.query = this.store.query('activity', params);
+      queryCache.result = new QueryResult(this.store.query('activity', params));
     }
 
-    return queryCache.query;
+    return queryCache.result.activities;
   }
 }

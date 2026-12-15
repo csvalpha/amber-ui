@@ -10,5 +10,5 @@ export default class StoredMail extends Model {
   @attr attachments;
 
   // Relations
-  @belongsTo mailAlias;
+  @belongsTo('mail-alias', { async: true, inverse: null }) mailAlias;
 }
