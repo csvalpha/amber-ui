@@ -1,4 +1,6 @@
-@media (min-width: #{map-get($grid-breakpoints, md)}) {
+@use 'sass:map';
+
+@media (min-width: #{map.get($grid-breakpoints, md)}) {
   %active-nav-link {
     margin-right: -1px;
     border: 1px solid $gray-200;
