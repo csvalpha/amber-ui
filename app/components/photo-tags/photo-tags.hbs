@@ -38,14 +38,14 @@
       >
         {{user.fullName}}
       </PowerSelect>
-      <label class="form-check mt-2 mb-0">
+      <label class='form-check mt-2 mb-0'>
         <input
-          type="checkbox"
-          class="form-check-input"
+          type='checkbox'
+          class='form-check-input'
           checked={{this.includeOldMembers}}
           {{on 'change' this.toggleIncludeOldMembers}}
         />
-        <span class="form-check-label">Oudleden</span>
+        <span class='form-check-label'>Oudleden</span>
       </label>
     </div>
   {{/if}}
