@@ -4,12 +4,36 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class CollectionIndexController extends Controller {
+  @service abilities;
   @service router;
   @service fetch;
   @service flashNotice;
 
   @tracked finalizeErrors = null;
   @tracked isFinalizing = false;
+
+  // The treasurer gets everyone's credits, a member only their own (amber-api#668)
+  get showPendingCredits() {
+    return (
+      this.abilities.can('finalize debit/collection', this.model) ||
+      Boolean(this.model.pendingDeclarationCredits?.length)
+    );
+  }
+
+  // The credits with the member they are for, taken from the transactions on this collection:
+  // a member only gets a credit when they have something to pay on it
+  get pendingCredits() {
+    const transactions = [
+      ...(this.model.hasMany('transactions').value() ?? []),
+    ];
+    return (this.model.pendingDeclarationCredits ?? []).map((credit) => ({
+      ...credit,
+      user: transactions.find(
+        (transaction) =>
+          transaction.belongsTo('user').id() === String(credit.user_id)
+      )?.user,
+    }));
+  }
 
   get pendingCreditsTotal() {
     const credits = this.model.pendingDeclarationCredits || [];

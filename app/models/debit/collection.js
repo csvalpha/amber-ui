@@ -7,6 +7,13 @@ export default class Collection extends Model {
   @attr('date') finalizedAt;
   // Read only preview: [{ declaration_id, user_id, description, amount }]
   @attr pendingDeclarationCredits;
+  // What a member pays at most on this collection (at most 200), the rest carries over to the next one
+  @attr('number') maxUserAmount;
+  // Read only and only for the treasurer, computed by the API like the SEPA files
+  @attr('number') importTotal;
+  @attr('number') cappedTotal;
+  @attr('number') carryOverTotal;
+  @attr('number') sepaFileCount;
   @attr('date') createdAt;
   @attr('date') updatedAt;
 
