@@ -115,7 +115,7 @@
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "qrcode": "^1.5.4",
-    "qunit": "^2.26.0",
+    "qunit": "^3.0.0",
     "qunit-dom": "^3.6.0",
     "remove-markdown": "^0.8.3",
     "sass": "^1.109.0",
