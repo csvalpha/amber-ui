@@ -6,6 +6,7 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
     sort: { refreshModel: true },
     page: { refreshModel: true },
     status: { refreshModel: true },
+    fiscalYear: { refreshModel: true },
   };
 
   get pageActions() {
@@ -25,9 +26,17 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
 
   // The API only returns the declarations of the current user, unless they have declaration.read
   model(params) {
-    const { status, ...queryParams } = params;
+    const { status, fiscalYear, ...queryParams } = params;
+    const filter = {};
     if (status) {
-      queryParams.filter = { status };
+      filter.status = status;
+    }
+    if (fiscalYear) {
+      // eslint-disable-next-line camelcase -- API filter name
+      filter.fiscal_year = fiscalYear;
+    }
+    if (Object.keys(filter).length) {
+      queryParams.filter = filter;
     }
     return this.store.queryPaged('declaration', queryParams);
   }

@@ -29,6 +29,18 @@
       <dt class='col-sm-4'>Bedrag</dt>
       <dd class='col-sm-8'>&euro; {{format-number @model.amount minimumFractionDigits=2 maximumFractionDigits=2}}</dd>
 
+      {{#if @model.group.id}}
+        <dt class='col-sm-4'>Commissie</dt>
+        <dd class='col-sm-8'>
+          <LinkTo @route='groups.group' @model={{@model.group.id}}>{{@model.group.name}}</LinkTo>
+        </dd>
+      {{/if}}
+
+      {{#if @model.paidByAlpha}}
+        <dt class='col-sm-4'>Betaald door</dt>
+        <dd class='col-sm-8'>Alpha, er hoeft niets terugbetaald te worden</dd>
+      {{/if}}
+
       <dt class='col-sm-4'>Aankoopdatum</dt>
       <dd class='col-sm-8'>{{moment-format @model.purchaseDate 'DD-MM-YYYY'}}</dd>
 
@@ -45,6 +57,11 @@
           <span class='text-muted'>Ontbreekt:</span> {{@model.missingReceiptReason}}
         {{/if}}
       </dd>
+
+      {{#if @model.remarks}}
+        <dt class='col-sm-4'>Opmerkingen</dt>
+        <dd class='col-sm-8'>{{@model.remarks}}</dd>
+      {{/if}}
 
       {{#if @model.approvedAt}}
         <dt class='col-sm-4'>Goedgekeurd</dt>

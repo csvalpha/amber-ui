@@ -21,6 +21,32 @@
     @required={{true}}
   />
 
+  {{#if this.groups.length}}
+    <div class='mb-3'>
+      <label class='form-label'>Voor welke commissie?</label>
+      <PowerSelect
+        @options={{this.groups}}
+        @onChange={{fn (mut @model.group)}}
+        @selected={{@model.group.content}}
+        @searchEnabled={{true}}
+        @searchField='name'
+        @allowClear={{true}}
+        @placeholder='Geen commissie'
+        as |group|
+      >
+        {{group.name}}
+      </PowerSelect>
+      <FormControlFeedback @errors={{get @model.errors 'group'}} />
+    </div>
+  {{/if}}
+
+  <ModelForm::CheckboxInput
+    @model={{@model}}
+    @property='paidByAlpha'
+    @label='Betaald met geld of pas van Alpha (er hoeft niets terugbetaald te worden)'
+    @disabled={{not this.canChangePaidByAlpha}}
+  />
+
   <div class='form-check my-3'>
     <input
       id='declaration-receipt-missing'
@@ -62,6 +88,13 @@
     {{/if}}
     <FormControlFeedback @errors={{@model.errors.receipt}} />
   {{/if}}
+
+  <ModelForm::TextareaInput
+    @model={{@model}}
+    @property='remarks'
+    @label='Opmerkingen'
+    @maxlength={{1000}}
+  />
 
   <ModelForm::FormActions @model={{@model}} @errorMessage={{@errorMessage}}>
     {{yield}}
