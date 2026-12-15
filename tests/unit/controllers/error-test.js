@@ -1,5 +1,7 @@
+import Service from '@ember/service';
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
+import { settled } from '@ember/test-helpers';
 
 module('Unit | Controller | error', function (hooks) {
   setupTest(hooks);
@@ -52,4 +54,23 @@ module('Unit | Controller | error', function (hooks) {
       'Er is iets mis gegaan. Probeer het later opnieuw.'
     );
   });
+
+  for (const status of ['502', '503']) {
+    test(`it sends no warning for a ${status}`, async function (assert) {
+      const warnings = [];
+      this.owner.register(
+        'service:flash-notice',
+        class extends Service {
+          sendWarning(message) {
+            warnings.push(message);
+          }
+        }
+      );
+
+      controllerWith(this.owner, { errors: [{ status }] });
+      await settled();
+
+      assert.deepEqual(warnings, []);
+    });
+  }
 });
