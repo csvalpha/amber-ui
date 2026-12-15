@@ -19,4 +19,59 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
   model(params) {
     return this.store.queryPaged('debit/collection', params);
   }
+
+  // The current user's own numbers: their transactions on these collections and the open one,
+  // and their open declarations. The page still works when these can not be loaded.
+  async afterModel(collections, transition) {
+    await super.afterModel(collections, transition);
+    this.ownFinances = null;
+
+    const user = this.session.currentUser;
+    if (!user) {
+      return;
+    }
+
+    try {
+      const openCollection = await this.loadOpenCollection();
+      const ids = new Set([...collections].map((collection) => collection.id));
+      if (openCollection) {
+        ids.add(openCollection.id);
+      }
+
+      const [transactions, declarations] = await Promise.all([
+        ids.size
+          ? this.store.query('debit/transaction', {
+              filter: { user: user.id, collection: [...ids].join(',') },
+              include: 'collection',
+            })
+          : [],
+        this.store.query('declaration', {
+          filter: { user: user.id, status: 'pending,approved,partially_paid' },
+        }),
+      ]);
+
+      this.ownFinances = {
+        userId: user.id,
+        openCollection,
+        transactions: [...transactions],
+        declarations: [...declarations],
+      };
+    } catch {
+      // Leave ownFinances empty, the list of collections is shown anyway
+    }
+  }
+
+  // Like Debit::Collection.current in the API: the latest collection that is not finalized yet
+  async loadOpenCollection() {
+    const latest = await this.store.query('debit/collection', {
+      sort: '-date',
+      page: { number: 1, size: 5 },
+    });
+    return [...latest].find((collection) => !collection.isFinalized) ?? null;
+  }
+
+  setupController(controller) {
+    super.setupController(...arguments);
+    controller.ownFinances = this.ownFinances;
+  }
 }

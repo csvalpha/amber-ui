@@ -14,19 +14,40 @@
   </PageActionsButtons>
 {{/in-element}}
 
+{{#if this.ownFinances}}
+  <Debit::OwnSummary @finances={{this.ownFinances}} />
+{{/if}}
+
 <div class='card'>
   <div class='row rtable-row header d-none d-md-flex'>
     <span class='col'>Naam</span>
     <span class='col-3'>Datum</span>
+    {{#if this.ownFinances}}
+      <span class='col-2'>Jouw bedrag</span>
+    {{/if}}
   </div>
 
-  {{#each this.model as |collection|}}
-    <LinkTo @route='debit.collections.collection' @model={{collection.id}}>
+  {{#each this.collectionRows as |row|}}
+    <LinkTo @route='debit.collections.collection' @model={{row.collection.id}}>
       <div class='row rtable-row'>
-        <span class='col-12 col-md-9 rtable-item'>{{collection.name}}</span>
+        <span class='col-12 col-md rtable-item'>{{row.collection.name}}</span>
         <span class='col-8 col-md-3 text-muted rtable-item'>
-          {{moment-format collection.date 'DD-M-YYYY'}}
+          {{moment-format row.collection.date 'DD-M-YYYY'}}
         </span>
+        {{#if this.ownFinances}}
+          <span class='col-4 col-md-2 rtable-item'>
+            {{#if (eq row.ownAmount null)}}
+              &ndash;
+            {{else}}
+              &euro;
+              {{format-number
+                row.ownAmount
+                minimumFractionDigits=2
+                maximumFractionDigits=2
+              }}
+            {{/if}}
+          </span>
+        {{/if}}
       </div>
     </LinkTo>
   {{/each}}

@@ -1,0 +1,66 @@
+<div class='row mb-3'>
+  <div class='col-12 col-md-6 col-xl-3 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>Alpha is jou verschuldigd</div>
+        <h4 class='my-1'>
+          &euro;
+          {{format-number this.openAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+        </h4>
+        <LinkTo @route='declarations' class='small'>
+          {{this.openDeclarations.length}}
+          goedgekeurde declaraties
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+  <div class='col-12 col-md-6 col-xl-3 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>In behandeling</div>
+        <h4 class='my-1'>
+          &euro;
+          {{format-number this.pendingAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+        </h4>
+        <LinkTo @route='declarations' class='small'>
+          {{this.pendingDeclarations.length}}
+          declaraties
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+  <div class='col-12 col-md-6 col-xl-3 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>Volgend incasso</div>
+        {{#if this.openCollection}}
+          <h4 class='my-1'>
+            &euro;
+            {{format-number this.chargedAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+          </h4>
+          <LinkTo @route='debit.collections.collection' @model={{this.openCollection.id}} class='small'>
+            {{this.openCollection.name}}
+          </LinkTo>
+        {{else}}
+          <h4 class='my-1'>&ndash;</h4>
+          <span class='small text-muted'>Er is geen open incasso</span>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+  <div class='col-12 col-md-6 col-xl-3 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>Verrekend met volgend incasso</div>
+        {{#if this.openCollection}}
+          <h4 class='my-1'>
+            &euro; -{{format-number this.creditedAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+          </h4>
+          <span class='small text-muted'>Goedgekeurde declaraties</span>
+        {{else}}
+          <h4 class='my-1'>&ndash;</h4>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>
