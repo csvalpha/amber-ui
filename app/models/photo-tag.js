@@ -1,4 +1,5 @@
 import Model, { belongsTo, attr } from '@ember-data/model';
+import { htmlSafe } from '@ember/template';
 
 export default class PhotoTag extends Model {
   // Properties
@@ -13,6 +14,9 @@ export default class PhotoTag extends Model {
   @belongsTo('photo', { async: true, inverse: 'tags' }) photo;
 
   get tagStyle() {
-    return `left: ${parseFloat(this.x)}%; top: ${parseFloat(this.y)}%;`;
+    // Safe to bind: parseFloat leaves only numbers
+    return htmlSafe(
+      `left: ${parseFloat(this.x)}%; top: ${parseFloat(this.y)}%;`
+    );
   }
 }
