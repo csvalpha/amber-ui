@@ -17,7 +17,7 @@ module('Unit | Controller | error', function (hooks) {
 
     assert.strictEqual(controller.status, '503');
     assert.true(controller.showStatic);
-    assert.false(controller.showNotFound);
+    assert.notOk(controller.showNotFound);
   });
 
   test('it shows not found for a 404 adapter error', function (assert) {
@@ -36,7 +36,7 @@ module('Unit | Controller | error', function (hooks) {
     });
 
     assert.false(controller.showStatic);
-    assert.false(controller.showNotFound);
+    assert.notOk(controller.showNotFound);
     assert.strictEqual(
       controller.message,
       'Oh nee, de server is stuk! Geef de ICT-commissie even de tijd om dit op te lossen.'
