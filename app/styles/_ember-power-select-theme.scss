@@ -19,6 +19,11 @@
 @use 'ember-basic-dropdown';
 @use 'ember-power-select';
 
+// Keep an empty select as high as the other inputs
+.ember-power-select-trigger {
+  min-height: $input-height;
+}
+
 // Don't hyphenate names in the options
 .ember-power-select-option {
   hyphens: none;

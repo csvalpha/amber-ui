@@ -46,6 +46,16 @@ module('Integration | Component | forms/vacancy-form', function (hooks) {
     assert.dom('.ember-power-select-selected-item').hasText('Oud-Leden');
   });
 
+  test('an empty group select is as high as the other inputs', async function (assert) {
+    this.vacancy = this.store.createRecord('vacancy');
+    await this.renderForm();
+
+    assert.strictEqual(
+      document.querySelector('.ember-power-select-trigger').offsetHeight,
+      document.querySelector('#vacancy-form-deadline').offsetHeight
+    );
+  });
+
   test('it replaces the group of an existing vacancy', async function (assert) {
     this.vacancy = this.store.push({
       data: {
