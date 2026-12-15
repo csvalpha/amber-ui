@@ -3805,7 +3805,7 @@ __metadata:
     postcss: "npm:^8.5.6"
     prettier: "npm:^3.10.2"
     qrcode: "npm:^1.5.4"
-    qunit: "npm:^2.26.0"
+    qunit: "npm:^3.0.0"
     qunit-dom: "npm:^3.6.0"
     remove-markdown: "npm:^0.8.3"
     sass: "npm:^1.109.0"
@@ -5510,10 +5510,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:7.2.0":
-  version: 7.2.0
-  resolution: "commander@npm:7.2.0"
-  checksum: 10c0/8d690ff13b0356df7e0ebbe6c59b4712f754f4b724d4f473d3cc5b3fdcf978e3a5dc3078717858a2ceb50b0f84d0660a7f22a96cdc50fb877d0c9bb31593d23a
+"commander@npm:12.1.0":
+  version: 12.1.0
+  resolution: "commander@npm:12.1.0"
+  checksum: 10c0/6e1996680c083b3b897bfc1cfe1c58dfbcd9842fd43e1aaf8a795fbc237f65efcc860a3ef457b318e73f29a4f4a28f6403c3d653d021d960e4632dd45bde54a9
   languageName: node
   linkType: hard
 
@@ -11269,10 +11269,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-watch@npm:0.7.3":
-  version: 0.7.3
-  resolution: "node-watch@npm:0.7.3"
-  checksum: 10c0/dea5c2ab482280b6b2b39c9b8fcf67943f8e3dc033d103d4521c7106a39a1d214756663fa2c9bd1012dc840d69f763d865cd47f1e9374231ee3c0f42e95d14df
+"node-watch@npm:0.7.4":
+  version: 0.7.4
+  resolution: "node-watch@npm:0.7.4"
+  checksum: 10c0/05c3e66e7b5013d64c31a6dd96b55d87c14c8c0515d05d73554d706a1f8b962fe31781dce74740db29c0ec7c9a1f33a6bac07ef1e8aecc0d38c5ab4eef4c7ac0
   languageName: node
   linkType: hard
 
@@ -12284,16 +12284,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qunit@npm:^2.26.0":
-  version: 2.26.0
-  resolution: "qunit@npm:2.26.0"
+"qunit@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "qunit@npm:3.0.0"
   dependencies:
-    commander: "npm:7.2.0"
-    node-watch: "npm:0.7.3"
+    commander: "npm:12.1.0"
+    node-watch: "npm:0.7.4"
     tiny-glob: "npm:0.2.9"
   bin:
     qunit: bin/qunit.js
-  checksum: 10c0/e3fe76df52ec7e16ce7a7aae7aecee2e0f311de8e5b0577e11929357992b5f60215b3283079beab491db4d5425ecf6df1d8fc018568763e5dc00e066230ad465
+  checksum: 10c0/d225b5faa5577659d1e32a221b18425cec3f429db9aef50e5ec749c17992441c3959d7414e6bb1e7300a51f3807cae221cb3d6777368f981f76654aac122b4f9
   languageName: node
   linkType: hard
 
