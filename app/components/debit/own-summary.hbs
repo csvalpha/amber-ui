@@ -2,14 +2,13 @@
   <div class='col-12 col-md-6 col-xl-4 mb-2'>
     <div class='card h-100 mb-0'>
       <div class='card-body'>
-        <div class='text-muted'>Alpha is jou verschuldigd</div>
+        <div class='text-muted'>Alpha is je verschuldigd</div>
         <h4 class='my-1'>
           &euro;
           {{format-number this.openAmount minimumFractionDigits=2 maximumFractionDigits=2}}
         </h4>
         <LinkTo @route='declarations' class='small'>
-          {{this.openDeclarations.length}}
-          goedgekeurde declaraties
+          {{this.openDeclarationsLabel}}
         </LinkTo>
       </div>
     </div>
@@ -23,8 +22,7 @@
           {{format-number this.pendingAmount minimumFractionDigits=2 maximumFractionDigits=2}}
         </h4>
         <LinkTo @route='declarations' class='small'>
-          {{this.pendingDeclarations.length}}
-          declaraties
+          {{this.pendingDeclarationsLabel}}
         </LinkTo>
       </div>
     </div>

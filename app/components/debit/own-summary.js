@@ -4,6 +4,10 @@ function sum(values) {
   return values.reduce((total, value) => total + Number(value), 0);
 }
 
+function countLabel(count, singular, plural) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
 // The current user's own numbers on the incasso page, see routes/debit/collections/index.js
 export default class OwnSummary extends Component {
   get declarations() {
@@ -21,6 +25,14 @@ export default class OwnSummary extends Component {
     );
   }
 
+  get openDeclarationsLabel() {
+    return countLabel(
+      this.openDeclarations.length,
+      'goedgekeurde declaratie',
+      'goedgekeurde declaraties'
+    );
+  }
+
   get pendingDeclarations() {
     return this.declarations.filter((declaration) => declaration.isPending);
   }
@@ -31,11 +43,16 @@ export default class OwnSummary extends Component {
     );
   }
 
-  // What was above the cap of a previous collection and is not collected yet. The carry-out lines
-  // are negative (they move the amount out of that collection), so the outstanding amount is the opposite.
+  get pendingDeclarationsLabel() {
+    return countLabel(
+      this.pendingDeclarations.length,
+      'declaratie',
+      'declaraties'
+    );
+  }
+
+  // What was above the cap of a previous collection and is not collected yet
   get outstandingAmount() {
-    const lines = this.args.finances.outstandingTransactions ?? [];
-    // || 0 turns -0 into 0, which would otherwise show as € -0,00
-    return -sum(lines.map((transaction) => transaction.amount)) || 0;
+    return this.args.finances.outstandingAmount ?? 0;
   }
 }

@@ -30,14 +30,14 @@ module('Unit | Route | debit/collections/new', function (hooks) {
   test('afterModel loads what members still owe from a previous collection', async function (assert) {
     setupSession(this.owner);
     let params = null;
-    this.server.get('/debit/transactions', (schema, request) => {
+    this.server.get('/users', (schema, request) => {
       params = request.queryParams;
       return {
         data: [
           {
             id: '11',
-            type: 'transactions',
-            attributes: { amount: '-50.0', description: 'Doorgeschoven' },
+            type: 'users',
+            attributes: { outstanding_amount: '50.0' },
           },
         ],
       };
@@ -47,16 +47,15 @@ module('Unit | Route | debit/collections/new', function (hooks) {
     await route.afterModel({}, {});
 
     assert.deepEqual(
-      route.outstanding.map((transaction) => transaction.id),
-      ['11']
+      route.outstanding.map((user) => [user.id, user.outstandingAmount]),
+      [['11', 50]]
     );
-    assert.strictEqual(params['filter[carry_over_outstanding]'], 'true');
-    assert.strictEqual(params.include, 'user');
+    assert.strictEqual(params['filter[outstanding]'], 'true');
   });
 
   test('afterModel leaves outstanding empty when it can not be loaded', async function (assert) {
     setupSession(this.owner);
-    this.server.get('/debit/transactions', () => new Response(500));
+    this.server.get('/users', () => new Response(500));
     const route = this.owner.lookup('route:debit/collections/new');
 
     await route.afterModel({}, {});

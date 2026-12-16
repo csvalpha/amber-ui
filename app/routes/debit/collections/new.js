@@ -17,11 +17,10 @@ export default class CollectionsNewRoute extends AuthenticatedRoute {
     await super.afterModel(model, transition);
     this.outstanding = null;
     try {
-      const transactions = await this.store.query('debit/transaction', {
-        filter: { carry_over_outstanding: true },
-        include: 'user',
+      const users = await this.store.query('user', {
+        filter: { outstanding: true },
       });
-      this.outstanding = [...transactions];
+      this.outstanding = [...users];
     } catch {
       // Leave outstanding empty, the form is shown anyway
     }

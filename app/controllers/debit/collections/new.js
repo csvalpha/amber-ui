@@ -18,19 +18,15 @@ export default class CollectionsNewController extends EditController {
 
   validExtensions = ['csv', 'ods', 'xlsx', 'xlsm'];
 
-  // Set by the route: the carry-out lines of previous collections that are not collected yet
+  // Set by the route: the members who still owe something from a previous collection
   @tracked outstanding = null;
 
-  // Per member what the new collection takes over. The carry-out lines are negative, so the amount is the opposite.
+  // Per member what the new collection takes over
   get outstandingRows() {
-    const rows = new Map();
-    (this.outstanding ?? []).forEach((transaction) => {
-      const userId = transaction.belongsTo('user').id();
-      const row = rows.get(userId) ?? { user: transaction.user, amount: 0 };
-      row.amount -= Number(transaction.amount);
-      rows.set(userId, row);
-    });
-    return [...rows.values()];
+    return (this.outstanding ?? []).map((user) => ({
+      user,
+      amount: Number(user.outstandingAmount),
+    }));
   }
 
   get outstandingTotal() {

@@ -4,7 +4,7 @@ import { tracked } from '@glimmer/tracking';
 export default class CollectionsIndexController extends FilterableAndSortableController {
   @tracked sortedAttribute = 'date';
   @tracked sortedAscending = false;
-  // Set by the route: { userId, openCollection, transactions, declarations, outstandingTransactions }
+  // Set by the route: { userId, openCollection, transactions, declarations, outstandingAmount }
   @tracked ownFinances = null;
 
   queryParams = ['search', 'sort', 'page'];
