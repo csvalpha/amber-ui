@@ -104,7 +104,10 @@ export default class CollectionIndexController extends Controller {
         transactions.push(transactionGroup);
       }
       transactionGroup.transactions.push(transaction);
-      transactionGroup.totalTransactionAmount += transaction.get('amount');
+      // An amount typed in the edit form is a string until the transaction is saved
+      transactionGroup.totalTransactionAmount += Number(
+        transaction.get('amount')
+      );
     });
     transactions.forEach((transactionGroup) => {
       transactionGroup.totalTransactionAmount =

@@ -20,19 +20,18 @@ export default class Collection extends Model {
     return Boolean(this.finalizedAt);
   }
 
+  // Waits for every changed transaction, so the page shown next has the saved (numeric) amounts
   async saveWithTransactions() {
     const response = await this.save();
     const transactions = await response.transactions;
-    let failedTransactions = 0;
-    transactions.forEach((transaction) => {
-      if (transaction.hasDirtyAttributes) {
-        try {
-          transaction.save();
-        } catch {
-          failedTransactions++;
-        }
-      }
-    });
+    const results = await Promise.allSettled(
+      [...transactions]
+        .filter((transaction) => transaction.hasDirtyAttributes)
+        .map((transaction) => transaction.save())
+    );
+    const failedTransactions = results.filter(
+      (result) => result.status === 'rejected'
+    ).length;
     if (failedTransactions) {
       const prefix = failedTransactions > 1 ? 'zijn' : 'is';
       throw new Error(

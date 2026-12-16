@@ -174,5 +174,19 @@ module(
 
       assert.strictEqual(calls, 0);
     });
+    test('groupedTransactions adds up amounts that are still strings', function (assert) {
+      const user = { get: () => '1' };
+      const transaction = (amount) => ({
+        get: (key) => (key === 'user' ? user : amount),
+      });
+      const controller = setupController(this.owner, {
+        transactions: [transaction(10), transaction('2.5')],
+      });
+
+      const [group] = controller.groupedTransactions;
+
+      assert.strictEqual(group.totalTransactionAmount, '12.50');
+      assert.strictEqual(group.transactions.length, 2);
+    });
   }
 );
