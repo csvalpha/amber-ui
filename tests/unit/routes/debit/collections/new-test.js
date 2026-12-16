@@ -1,3 +1,4 @@
+/* eslint-disable camelcase -- the session and API payloads use snake_case keys */
 import { Response } from 'miragejs';
 import Service from '@ember/service';
 import { module, test } from 'qunit';
