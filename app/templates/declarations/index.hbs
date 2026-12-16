@@ -11,6 +11,20 @@
       @setSortedAscending={{this.setSortedAscending}}
       @enter={{this.selectFirstItem}}
     />
+    <div class='col-12 col-md-auto'>
+      <select
+        class='form-select'
+        aria-label='Boekjaar'
+        {{on 'change' this.setFiscalYear}}
+      >
+        <option value='' selected={{eq this.fiscalYear null}}>Alle boekjaren</option>
+        {{#each this.fiscalYearOptions as |fiscalYearOption|}}
+          <option value={{fiscalYearOption.value}} selected={{eq this.fiscalYear fiscalYearOption.value}}>
+            {{fiscalYearOption.label}}
+          </option>
+        {{/each}}
+      </select>
+    </div>
     {{#if (can 'show all declarations')}}
       <div class='col-12 col-md-auto'>
         <select

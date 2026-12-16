@@ -10,6 +10,8 @@ export default class Group extends Model {
   @attr('string') rejectedAtGma;
   @attr('date') createdAt;
   @attr({ defaultValue: false }) administrative;
+  // Whether the group can be chosen as the committee of a declaration
+  @attr({ defaultValue: false }) declarationsAllowed;
   @attr avatar;
   @attr avatarUrl;
   @attr avatarThumbUrl;

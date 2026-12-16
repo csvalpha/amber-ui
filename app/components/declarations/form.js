@@ -1,10 +1,15 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class DeclarationFormComponent extends Component {
+  @service store;
+
   @tracked receiptMissing;
   @tracked receiptFileName = null;
+  // The committees a declaration can be for
+  @tracked groups = [];
 
   validMimetypes = 'image/jpeg,image/png,application/pdf';
   validExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
@@ -14,6 +19,26 @@ export default class DeclarationFormComponent extends Component {
     const { model } = this.args;
     this.receiptMissing =
       Boolean(model.missingReceiptReason) && !model.hasReceipt;
+    this.loadGroups();
+  }
+
+  // Without committees (or when they can not be loaded) the select is hidden
+  async loadGroups() {
+    try {
+      const groups = await this.store.query('group', {
+        // eslint-disable-next-line camelcase -- API filter name
+        filter: { declarations_allowed: true },
+        sort: 'name',
+      });
+      this.groups = [...groups];
+    } catch {
+      this.groups = [];
+    }
+  }
+
+  // Approving depends on it, so the API only allows changing it while the declaration is pending
+  get canChangePaidByAlpha() {
+    return this.args.model.isNew || this.args.model.isPending;
   }
 
   @action

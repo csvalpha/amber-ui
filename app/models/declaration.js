@@ -38,6 +38,10 @@ export default class Declaration extends Model {
   // Paid outside of a collection by the treasurer, e.g. by bank transfer
   @attr('number') manuallyPaidAmount;
   @attr('date') manuallyPaidAt;
+  // The member's own explanation
+  @attr remarks;
+  // Paid with Alpha's money or card: nothing to pay back, approving it settles it right away
+  @attr('boolean', { defaultValue: false }) paidByAlpha;
   @attr('date') createdAt;
   @attr('date') updatedAt;
 
@@ -45,10 +49,15 @@ export default class Declaration extends Model {
   @belongsTo('user', { async: true, inverse: null }) user;
   @belongsTo('user', { async: true, inverse: null }) approvedBy;
   @belongsTo('user', { async: true, inverse: null }) manuallyPaidBy;
+  // The committee the costs are for, only groups that allow declarations
+  @belongsTo('group', { async: true, inverse: null }) group;
   @hasMany('debit/transaction', { async: true, inverse: 'declaration' })
   transactions;
 
   get statusLabel() {
+    if (this.paidByAlpha && this.status === 'paid') {
+      return 'Betaald door Alpha';
+    }
     return STATUS_LABELS[this.status];
   }
 
