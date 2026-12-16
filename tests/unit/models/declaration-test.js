@@ -31,6 +31,16 @@ module('Unit | Model | declaration', function (hooks) {
     assert.strictEqual(declaration.statusLabel, 'Uitbetaald');
   });
 
+  test('hasPayout only for an approved declaration not paid by Alpha', function (assert) {
+    assert.false(declaration.hasPayout);
+
+    run(() => declaration.setProperties({ approvedAt: new Date() }));
+    assert.true(declaration.hasPayout);
+
+    run(() => declaration.setProperties({ paidByAlpha: true }));
+    assert.false(declaration.hasPayout);
+  });
+
   test('isSettleable', function (assert) {
     run(() => declaration.setProperties({ status: 'approved' }));
     assert.true(declaration.isSettleable);

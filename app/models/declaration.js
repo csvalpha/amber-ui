@@ -81,6 +81,11 @@ export default class Declaration extends Model {
     return this.isApproved || this.isPartiallyPaid;
   }
 
+  // Paid by Alpha means nothing is paid back to the member, so there is no payout to show
+  get hasPayout() {
+    return Boolean(this.approvedAt) && !this.paidByAlpha;
+  }
+
   get hasPdf() {
     return Boolean(this.approvedAt) && this.status !== 'rejected';
   }
