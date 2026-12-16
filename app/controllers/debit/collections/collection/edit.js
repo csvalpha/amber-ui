@@ -28,8 +28,8 @@ export default class CollectionEditController extends EditController {
   }
 
   @action
-  async submit(event) {
-    event.preventDefault();
+  // The form calls this through the prevent-default helper, which already prevents the page reload
+  async submit() {
     this.errorMessage = null;
     try {
       await this.model.saveWithTransactions();
