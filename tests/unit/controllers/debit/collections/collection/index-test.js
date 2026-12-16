@@ -1,3 +1,4 @@
+/* eslint-disable camelcase -- the API payloads use snake_case keys */
 import Service from '@ember/service';
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
@@ -57,6 +58,50 @@ module(
     });
     hooks.afterEach(function () {
       window.confirm = originalConfirm;
+    });
+
+    test('showPendingCredits for the treasurer or a member with credits', function (assert) {
+      setupServices(this.owner, async () => ({ ok: true }));
+      let canFinalize = true;
+      this.owner.register(
+        'service:abilities',
+        class extends Service {
+          can() {
+            return canFinalize;
+          }
+        }
+      );
+      const controller = setupController(this.owner, {
+        pendingDeclarationCredits: [],
+      });
+      assert.true(controller.showPendingCredits);
+
+      canFinalize = false;
+      controller.model = { pendingDeclarationCredits: [] };
+      assert.false(controller.showPendingCredits);
+
+      controller.model = { pendingDeclarationCredits: [{ amount: '5.0' }] };
+      assert.true(controller.showPendingCredits);
+    });
+
+    test('pendingCredits adds the member from the transactions', function (assert) {
+      setupServices(this.owner, async () => ({ ok: true }));
+      const jan = { fullName: 'Jan' };
+      const transactions = [
+        { user: jan, belongsTo: () => ({ id: () => '7' }) },
+        { user: { fullName: 'Piet' }, belongsTo: () => ({ id: () => '8' }) },
+      ];
+      const controller = setupController(this.owner, {
+        pendingDeclarationCredits: [
+          { user_id: 7, amount: '5.0' },
+          { user_id: 9, amount: '1.0' },
+        ],
+        hasMany: () => ({ value: () => transactions }),
+      });
+
+      assert.strictEqual(controller.pendingCredits[0].user, jan);
+      assert.strictEqual(controller.pendingCredits[0].amount, '5.0');
+      assert.strictEqual(controller.pendingCredits[1].user, undefined);
     });
 
     test('pendingCreditsTotal sums the credits', function (assert) {
