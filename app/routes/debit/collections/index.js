@@ -38,7 +38,7 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
         ids.add(openCollection.id);
       }
 
-      const [transactions, declarations] = await Promise.all([
+      const [transactions, declarations, outstanding] = await Promise.all([
         ids.size
           ? this.store.query('debit/transaction', {
               filter: { user: user.id, collection: [...ids].join(',') },
@@ -48,6 +48,10 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
         this.store.query('declaration', {
           filter: { user: user.id, status: 'pending,approved,partially_paid' },
         }),
+        // What was above the cap of a previous collection and is not collected yet
+        this.store.query('debit/transaction', {
+          filter: { user: user.id, carry_over_outstanding: true },
+        }),
       ]);
 
       this.ownFinances = {
@@ -55,6 +59,7 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
         openCollection,
         transactions: [...transactions],
         declarations: [...declarations],
+        outstandingTransactions: [...outstanding],
       };
     } catch {
       // Leave ownFinances empty, the list of collections is shown anyway

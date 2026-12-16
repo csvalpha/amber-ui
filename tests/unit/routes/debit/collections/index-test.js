@@ -46,6 +46,18 @@ module('Unit | Route | debit/collections/index', function (hooks) {
       };
     });
     this.server.get('/debit/transactions', (schema, request) => {
+      if (request.queryParams['filter[carry_over_outstanding]']) {
+        this.requests.outstanding = request.queryParams;
+        return {
+          data: [
+            {
+              id: '11',
+              type: 'transactions',
+              attributes: { amount: '-50.0', description: 'Doorgeschoven' },
+            },
+          ],
+        };
+      }
       this.requests.transactions = request.queryParams;
       return {
         data: [
@@ -96,6 +108,17 @@ module('Unit | Route | debit/collections/index', function (hooks) {
     assert.deepEqual(
       route.ownFinances.declarations.map((declaration) => declaration.id),
       ['3']
+    );
+    assert.deepEqual(
+      route.ownFinances.outstandingTransactions.map(
+        (transaction) => transaction.id
+      ),
+      ['11']
+    );
+    assert.strictEqual(this.requests.outstanding['filter[user]'], '7');
+    assert.strictEqual(
+      this.requests.outstanding['filter[carry_over_outstanding]'],
+      'true'
     );
     assert.strictEqual(this.requests.transactions['filter[user]'], '7');
     assert.strictEqual(this.requests.transactions['filter[collection]'], '2,1');

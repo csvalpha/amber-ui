@@ -70,15 +70,13 @@ module('Integration | Component | debit/collection-cap', function (hooks) {
     assert.dom(this.element).includesText('€ 400,00');
     assert.dom(this.element).includesText('€ 50,00');
     assert.dom('#collection-cap').hasValue('200');
-    assert.dom('#collection-files').hasValue('1');
   });
 
-  test('it suggests a cap for the number of files', async function (assert) {
-    this.collection = collection({ sepaFileCount: 3 });
+  test('it suggests a cap for one file fewer than now', async function (assert) {
+    this.collection = collection({ sepaFileCount: 2 });
     await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
 
-    assert.dom('#collection-files').hasValue('2');
-    await fillIn('#collection-files', '1');
+    assert.dom('.form-text').includesText('1 bestand(en)');
     await click('.btn-secondary');
 
     assert.deepEqual(this.requests, [
@@ -88,6 +86,14 @@ module('Integration | Component | debit/collection-cap', function (hooks) {
     assert.dom('.alert-info').includesText('€ 150,00');
     assert.dom('.alert-info').includesText('1 bestand(en)');
     assert.dom('.alert-info').includesText('€ 300,00');
+  });
+
+  test('it offers no suggestion with one file', async function (assert) {
+    this.collection = collection({ sepaFileCount: 1 });
+    await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
+
+    assert.dom('.btn-secondary').doesNotExist();
+    assert.dom('.form-text').doesNotExist();
   });
 
   test('it shows why no cap can be suggested', async function (assert) {

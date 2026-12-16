@@ -47,27 +47,21 @@
           Opslaan
         </button>
       </div>
+      {{#if this.canSuggest}}
+        <div class='col-sm-auto'>
+          <button type='button' class='btn btn-secondary' disabled={{this.isBusy}} {{on 'click' this.suggest}}>
+            Automatisch aanpassen
+          </button>
+        </div>
+      {{/if}}
     </div>
-
-    <div class='row g-2 align-items-end'>
-      <div class='col-sm-4'>
-        <label for='collection-files' class='form-label'>Aantal SEPA-bestanden</label>
-        <input
-          id='collection-files'
-          type='number'
-          class='form-control'
-          min='1'
-          step='1'
-          value={{this.files}}
-          {{on 'input' this.setFiles}}
-        />
-      </div>
-      <div class='col-sm-auto'>
-        <button type='button' class='btn btn-secondary' disabled={{this.isBusy}} {{on 'click' this.suggest}}>
-          Automatisch aanpassen
-        </button>
-      </div>
-    </div>
+    {{#if this.canSuggest}}
+      <p class='form-text mb-0'>
+        Automatisch aanpassen zoekt het hoogste plafond waarmee de incasso in
+        {{this.files}}
+        bestand(en) past, één minder dan nu.
+      </p>
+    {{/if}}
 
     {{#if this.suggestion}}
       <div class='alert alert-info mt-3 mb-0'>

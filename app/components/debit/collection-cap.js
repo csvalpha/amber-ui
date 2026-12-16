@@ -4,14 +4,13 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 // Lets the treasurer set what a member pays at most on a collection, and suggests the highest cap
-// that fits in a number of SEPA files (Alpha may only upload a limited number per half year)
+// that saves one SEPA file (Alpha may only upload a limited number per half year)
 export default class CollectionCap extends Component {
   @service fetch;
   @service flashNotice;
 
-  // What the treasurer typed (or the suggestion), until then the values from the collection
+  // What the treasurer typed (or the suggestion), until then the value from the collection
   @tracked capInput = null;
-  @tracked filesInput = null;
   @tracked suggestion = null;
   @tracked errors = null;
   @tracked isBusy = false;
@@ -20,22 +19,18 @@ export default class CollectionCap extends Component {
     return this.capInput ?? this.args.collection.maxUserAmount;
   }
 
-  // One file fewer than now by default, that is what the suggestion is for
+  // The suggestion always aims for one file fewer than now, so with one file there is nothing to suggest
   get files() {
-    return (
-      this.filesInput ??
-      Math.max(1, (this.args.collection.sepaFileCount ?? 1) - 1)
-    );
+    return (this.args.collection.sepaFileCount ?? 0) - 1;
+  }
+
+  get canSuggest() {
+    return this.files >= 1;
   }
 
   @action
   setCap(event) {
     this.capInput = event.target.value;
-  }
-
-  @action
-  setFiles(event) {
-    this.filesInput = event.target.value;
   }
 
   @action

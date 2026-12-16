@@ -31,31 +31,11 @@ export default class OwnSummary extends Component {
     );
   }
 
-  get openCollection() {
-    return this.args.finances.openCollection;
-  }
-
-  // What is charged on the open collection, before declarations and the cap
-  get chargedAmount() {
-    const id = this.openCollection?.id;
-    return sum(
-      this.args.finances.transactions
-        .filter(
-          (transaction) => transaction.belongsTo('collection').id() === id
-        )
-        .map((transaction) => transaction.amount)
-    );
-  }
-
-  // Declarations that will be settled on the open collection. The treasurer gets everyone's credits
-  get creditedAmount() {
-    const credits = this.openCollection?.pendingDeclarationCredits ?? [];
-    return sum(
-      credits
-        .filter(
-          (credit) => String(credit.user_id) === this.args.finances.userId
-        )
-        .map((credit) => credit.amount)
-    );
+  // What was above the cap of a previous collection and is not collected yet. The carry-out lines
+  // are negative (they move the amount out of that collection), so the outstanding amount is the opposite.
+  get outstandingAmount() {
+    const lines = this.args.finances.outstandingTransactions ?? [];
+    // || 0 turns -0 into 0, which would otherwise show as € -0,00
+    return -sum(lines.map((transaction) => transaction.amount)) || 0;
   }
 }
