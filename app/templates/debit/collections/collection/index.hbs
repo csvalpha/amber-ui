@@ -47,14 +47,14 @@
             {{#each this.pendingCredits as |credit|}}
               <tr>
                 {{#if (can 'show debit/transactions')}}
-                  <td>{{credit.user.fullName}}</td>
+                  <td>{{credit.user_name}}</td>
                 {{/if}}
                 <td>
                   <LinkTo @route='declarations.declaration' @model={{credit.declaration_id}}>
                     {{credit.description}}
                   </LinkTo>
                 </td>
-                <td>&euro; -{{format-number credit.amount minimumFractionDigits=2 maximumFractionDigits=2}}</td>
+                <td>&euro; {{format-number credit.lineAmount minimumFractionDigits=2 maximumFractionDigits=2}}</td>
               </tr>
             {{/each}}
             <tr>
@@ -62,7 +62,7 @@
                 <td></td>
               {{/if}}
               <td><b>Totaal</b></td>
-              <td><b>&euro; -{{format-number this.pendingCreditsTotal minimumFractionDigits=2 maximumFractionDigits=2}}</b></td>
+              <td><b>&euro; {{format-number this.pendingCreditsTotal minimumFractionDigits=2 maximumFractionDigits=2}}</b></td>
             </tr>
           </tbody>
         </table>

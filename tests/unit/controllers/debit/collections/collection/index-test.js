@@ -84,32 +84,26 @@ module(
       assert.true(controller.showPendingCredits);
     });
 
-    test('pendingCredits adds the member from the transactions', function (assert) {
+    test('pendingCredits shows what each declaration does to the incasso', function (assert) {
       setupServices(this.owner, async () => ({ ok: true }));
-      const jan = { fullName: 'Jan' };
-      const transactions = [
-        { user: jan, belongsTo: () => ({ id: () => '7' }) },
-        { user: { fullName: 'Piet' }, belongsTo: () => ({ id: () => '8' }) },
-      ];
       const controller = setupController(this.owner, {
         pendingDeclarationCredits: [
-          { user_id: 7, amount: '5.0' },
-          { user_id: 9, amount: '1.0' },
+          { user_name: 'Jan', amount: '12.50' },
+          { user_name: 'Piet', amount: '-30.0' },
         ],
-        hasMany: () => ({ value: () => transactions }),
       });
 
-      assert.strictEqual(controller.pendingCredits[0].user, jan);
-      assert.strictEqual(controller.pendingCredits[0].amount, '5.0');
-      assert.strictEqual(controller.pendingCredits[1].user, undefined);
-    });
-
-    test('pendingCreditsTotal sums the credits', function (assert) {
-      setupServices(this.owner, async () => ({ ok: true }));
-      const controller = setupController(this.owner, {
-        pendingDeclarationCredits: [{ amount: '12.50' }, { amount: '7.25' }],
-      });
-      assert.strictEqual(controller.pendingCreditsTotal, 19.75);
+      assert.deepEqual(
+        controller.pendingCredits.map((credit) => [
+          credit.user_name,
+          credit.lineAmount,
+        ]),
+        [
+          ['Jan', -12.5],
+          ['Piet', 30],
+        ]
+      );
+      assert.strictEqual(controller.pendingCreditsTotal, 17.5);
 
       controller.model = { pendingDeclarationCredits: null };
       assert.strictEqual(controller.pendingCreditsTotal, 0);

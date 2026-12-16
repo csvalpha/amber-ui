@@ -22,22 +22,20 @@ export default class CollectionIndexController extends Controller {
 
   // The credits with the member they are for, taken from the transactions on this collection:
   // a member only gets a credit when they have something to pay on it
+  // What each declaration does to the incasso: a declaration is taken off (minus),
+  // a negative declaration is what the member owes Alpha and is added (plus)
   get pendingCredits() {
-    const transactions = [
-      ...(this.model.hasMany('transactions').value() ?? []),
-    ];
     return (this.model.pendingDeclarationCredits ?? []).map((credit) => ({
       ...credit,
-      user: transactions.find(
-        (transaction) =>
-          transaction.belongsTo('user').id() === String(credit.user_id)
-      )?.user,
+      lineAmount: -Number(credit.amount),
     }));
   }
 
   get pendingCreditsTotal() {
-    const credits = this.model.pendingDeclarationCredits || [];
-    return credits.reduce((total, credit) => total + Number(credit.amount), 0);
+    return this.pendingCredits.reduce(
+      (total, credit) => total + credit.lineAmount,
+      0
+    );
   }
 
   // Settles the pending declarations on this collection and locks it, then downloads the SEPA file
