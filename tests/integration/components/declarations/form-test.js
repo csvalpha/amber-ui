@@ -1,4 +1,5 @@
 import { Response } from 'miragejs';
+import Service from '@ember/service';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { setupMirage } from 'ember-cli-mirage/test-support';
@@ -56,6 +57,55 @@ module('Integration | Component | declarations/form', function (hooks) {
     );
 
     assert.dom('.ember-power-select-trigger').doesNotExist();
+  });
+
+  function setupTreasurer(owner) {
+    owner.register(
+      'service:session',
+      class extends Service {
+        isAuthenticated = true;
+        hasPermission(name) {
+          return name === 'declaration.update';
+        }
+      }
+    );
+  }
+
+  test('the treasurer can declare for another member', async function (assert) {
+    setupTreasurer(this.owner);
+    this.server.get('/users', () => ({
+      data: [{ id: '9', type: 'users', attributes: { first_name: 'Anna' } }],
+    }));
+    this.model = this.store.createRecord('declaration');
+    await render(
+      hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
+    );
+
+    await click('[data-test-declaration-user] .ember-power-select-trigger');
+    await click('.ember-power-select-option');
+
+    assert.strictEqual(this.model.belongsTo('user').id(), '9');
+  });
+
+  test('the member can not be changed on an existing declaration', async function (assert) {
+    setupTreasurer(this.owner);
+    this.model = this.store.push({
+      data: { id: '1', type: 'declaration', attributes: { status: 'pending' } },
+    });
+    await render(
+      hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
+    );
+
+    assert.dom('[data-test-declaration-user]').doesNotExist();
+  });
+
+  test('a member can only declare for themselves', async function (assert) {
+    this.model = this.store.createRecord('declaration');
+    await render(
+      hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
+    );
+
+    assert.dom('[data-test-declaration-user]').doesNotExist();
   });
 
   test('it always asks to cross off rows Alpha does not pay', async function (assert) {

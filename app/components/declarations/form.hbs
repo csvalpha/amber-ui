@@ -1,4 +1,23 @@
 <form {{on 'submit' (prevent-default @onSubmit)}}>
+  {{#if (and this.canChooseUser this.users.length)}}
+    <div class='mb-3' data-test-declaration-user>
+      <label class='form-label'>Voor wie is de declaratie?</label>
+      <PowerSelect
+        @options={{this.users}}
+        @onChange={{fn (mut @model.user)}}
+        @selected={{@model.user.content}}
+        @searchEnabled={{true}}
+        @searchField='fullName'
+        @allowClear={{true}}
+        @placeholder='Voor jezelf'
+        as |user|
+      >
+        {{user.fullName}}
+      </PowerSelect>
+      <FormControlFeedback @errors={{get @model.errors 'user'}} />
+    </div>
+  {{/if}}
+
   <ModelForm::TextInput
     @model={{@model}}
     @property='description'

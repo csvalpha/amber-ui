@@ -5,11 +5,14 @@ import { tracked } from '@glimmer/tracking';
 
 export default class DeclarationFormComponent extends Component {
   @service store;
+  @service session;
 
   @tracked receiptMissing;
   @tracked receiptFileName = null;
   // The committees a declaration can be for
   @tracked groups = [];
+  // The members the treasurer can declare for
+  @tracked users = [];
 
   validMimetypes = 'image/jpeg,image/png,application/pdf';
   validExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
@@ -20,6 +23,26 @@ export default class DeclarationFormComponent extends Component {
     this.receiptMissing =
       Boolean(model.missingReceiptReason) && !model.hasReceipt;
     this.loadGroups();
+    if (this.canChooseUser) {
+      this.loadUsers();
+    }
+  }
+
+  // The treasurer can declare for another member, the member of a declaration never changes
+  get canChooseUser() {
+    return (
+      this.args.model.isNew && this.session.hasPermission('declaration.update')
+    );
+  }
+
+  // Without users (or when they can not be loaded) the declaration is for yourself
+  async loadUsers() {
+    try {
+      const users = await this.store.query('user', { sort: 'first_name' });
+      this.users = [...users];
+    } catch {
+      this.users = [];
+    }
   }
 
   // Without committees (or when they can not be loaded) the select is hidden
