@@ -1,20 +1,22 @@
 <form {{on 'submit' (prevent-default @onSubmit)}}>
   {{#if (and this.canChooseUser this.users.length)}}
-    <div class='mb-3' data-test-declaration-user>
-      <label class='form-label'>Voor wie is de declaratie?</label>
-      <PowerSelect
-        @options={{this.users}}
-        @onChange={{fn (mut @model.user)}}
-        @selected={{@model.user.content}}
-        @searchEnabled={{true}}
-        @searchField='fullName'
-        @allowClear={{true}}
-        @placeholder='Voor jezelf'
-        as |user|
-      >
-        {{user.fullName}}
-      </PowerSelect>
-      <FormControlFeedback @errors={{get @model.errors 'user'}} />
+    <div class='row mb-3' data-test-declaration-user>
+      <label class='col-sm-2 col-form-label form-label'>Voor wie is de declaratie?</label>
+      <div class='col-sm-10'>
+        <PowerSelect
+          @options={{this.users}}
+          @onChange={{fn (mut @model.user)}}
+          @selected={{@model.user.content}}
+          @searchEnabled={{true}}
+          @searchField='fullName'
+          @allowClear={{true}}
+          @placeholder='Voor jezelf'
+          as |user|
+        >
+          {{user.fullName}}
+        </PowerSelect>
+        <FormControlFeedback @errors={{get @model.errors 'user'}} />
+      </div>
     </div>
   {{/if}}
 
@@ -41,21 +43,23 @@
   />
 
   {{#if this.groups.length}}
-    <div class='mb-3'>
-      <label class='form-label'>Voor welke commissie?</label>
-      <PowerSelect
-        @options={{this.groups}}
-        @onChange={{fn (mut @model.group)}}
-        @selected={{@model.group.content}}
-        @searchEnabled={{true}}
-        @searchField='name'
-        @allowClear={{true}}
-        @placeholder='Geen commissie'
-        as |group|
-      >
-        {{group.name}}
-      </PowerSelect>
-      <FormControlFeedback @errors={{get @model.errors 'group'}} />
+    <div class='row mb-3'>
+      <label class='col-sm-2 col-form-label form-label'>Voor welke commissie?</label>
+      <div class='col-sm-10'>
+        <PowerSelect
+          @options={{this.groups}}
+          @onChange={{fn (mut @model.group)}}
+          @selected={{@model.group.content}}
+          @searchEnabled={{true}}
+          @searchField='name'
+          @allowClear={{true}}
+          @placeholder='Geen commissie'
+          as |group|
+        >
+          {{group.name}}
+        </PowerSelect>
+        <FormControlFeedback @errors={{get @model.errors 'group'}} />
+      </div>
     </div>
   {{/if}}
 
@@ -73,17 +77,45 @@
     voor Alpha in.
   </div>
 
-  <div class='form-check my-3'>
-    <input
-      id='declaration-receipt-missing'
-      class='form-check-input'
-      type='checkbox'
-      checked={{this.receiptMissing}}
-      {{on 'change' this.toggleReceiptMissing}}
-    />
-    <label class='form-check-label' for='declaration-receipt-missing'>
-      Ik heb geen bon
-    </label>
+  <div class='row mb-3'>
+    <label class='col-sm-2 col-form-label form-label'>Bon (foto of PDF)</label>
+    <div class='col-sm-10'>
+      <div class='d-flex flex-wrap align-items-center gap-3'>
+        <div class='form-check text-nowrap mb-2'>
+          <input
+            id='declaration-receipt-missing'
+            class='form-check-input'
+            type='checkbox'
+            checked={{this.receiptMissing}}
+            {{on 'change' this.toggleReceiptMissing}}
+          />
+          <label class='form-check-label' for='declaration-receipt-missing'>
+            Ik heb geen bon
+          </label>
+        </div>
+        {{#unless this.receiptMissing}}
+          <ModelForm::FileInput
+            class='flex-grow-1 mb-0'
+            @model={{@model}}
+            @property='receiptPreview'
+            @label='Bon (foto of PDF)'
+            @labelClass='d-none'
+            @inputWrapperClass='col-12'
+            @loadedCallback={{this.receiptLoaded}}
+            @validExtensions={{this.validExtensions}}
+            @validMimetypes={{this.validMimetypes}}
+          />
+        {{/unless}}
+      </div>
+      {{#unless this.receiptMissing}}
+        {{#if this.receiptFileName}}
+          <p class='text-muted mb-0'><FaIcon @icon='file' /> {{this.receiptFileName}}</p>
+        {{else if @model.hasReceipt}}
+          <p class='text-muted mb-0'>Er is al een bon geüpload. Kies een nieuw bestand om het te vervangen.</p>
+        {{/if}}
+        <FormControlFeedback @errors={{@model.errors.receipt}} />
+      {{/unless}}
+    </div>
   </div>
 
   {{#if this.receiptMissing}}
@@ -98,21 +130,6 @@
       @required={{true}}
       @maxlength={{1000}}
     />
-  {{else}}
-    <ModelForm::FileInput
-      @model={{@model}}
-      @property='receiptPreview'
-      @label='Bon (foto of PDF)'
-      @loadedCallback={{this.receiptLoaded}}
-      @validExtensions={{this.validExtensions}}
-      @validMimetypes={{this.validMimetypes}}
-    />
-    {{#if this.receiptFileName}}
-      <p class='text-muted'><FaIcon @icon='file' /> {{this.receiptFileName}}</p>
-    {{else if @model.hasReceipt}}
-      <p class='text-muted'>Er is al een bon geüpload. Kies een nieuw bestand om het te vervangen.</p>
-    {{/if}}
-    <FormControlFeedback @errors={{@model.errors.receipt}} />
   {{/if}}
 
   <ModelForm::TextareaInput

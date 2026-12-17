@@ -19,6 +19,7 @@ function setupSession(owner, { id = '1', permissions = [] } = {}) {
 function declaration(status, ownerId = '1') {
   return {
     status,
+    approvedAt: ['pending'].includes(status) ? null : new Date(),
     isPending: status === 'pending',
     isApproved: status === 'approved',
     isSettleable: ['approved', 'partially_paid'].includes(status),
@@ -81,5 +82,27 @@ module('Unit | Ability | declaration', function (hooks) {
     ability.model = declaration('paid', '1');
     assert.false(ability.canEdit);
     assert.false(ability.canMarkManuallyPaid);
+  });
+
+  test('only the treasurer can book an approved declaration', function (assert) {
+    setupSession(this.owner, { id: '2', permissions: ['declaration.update'] });
+    const ability = this.owner.lookup('ability:declaration');
+
+    ability.model = declaration('pending', '1');
+    assert.false(ability.canBook);
+    ability.model = declaration('approved', '1');
+    assert.true(ability.canBook);
+    ability.model = declaration('paid', '1');
+    assert.true(ability.canBook, 'booking is independent of the payment');
+    ability.model = { ...declaration('rejected', '1'), approvedAt: new Date() };
+    assert.false(ability.canBook);
+  });
+
+  test('a member can not book their own declaration', function (assert) {
+    setupSession(this.owner, { id: '1' });
+    const ability = this.owner.lookup('ability:declaration');
+
+    ability.model = declaration('approved', '1');
+    assert.false(ability.canBook);
   });
 });

@@ -73,9 +73,13 @@ module('Integration | Component | declarations/form', function (hooks) {
 
   test('the treasurer can declare for another member', async function (assert) {
     setupTreasurer(this.owner);
-    this.server.get('/users', () => ({
-      data: [{ id: '9', type: 'users', attributes: { first_name: 'Anna' } }],
-    }));
+    let params = null;
+    this.server.get('/users', (schema, request) => {
+      params = request.queryParams;
+      return {
+        data: [{ id: '9', type: 'users', attributes: { first_name: 'Anna' } }],
+      };
+    });
     this.model = this.store.createRecord('declaration');
     await render(
       hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
@@ -85,6 +89,10 @@ module('Integration | Component | declarations/form', function (hooks) {
     await click('.ember-power-select-option');
 
     assert.strictEqual(this.model.belongsTo('user').id(), '9');
+    assert.strictEqual(
+      params['fields[users]'],
+      'first_name,last_name_prefix,last_name'
+    );
   });
 
   test('the member can not be changed on an existing declaration', async function (assert) {

@@ -11,20 +11,6 @@
       @setSortedAscending={{this.setSortedAscending}}
       @enter={{this.selectFirstItem}}
     />
-    <div class='col-12 col-md-auto ms-md-2 mt-2 mt-md-0'>
-      <select
-        class='form-select'
-        aria-label='Boekjaar'
-        {{on 'change' this.setFiscalYear}}
-      >
-        <option value='' selected={{eq this.fiscalYear null}}>Alle boekjaren</option>
-        {{#each this.fiscalYearOptions as |fiscalYearOption|}}
-          <option value={{fiscalYearOption.value}} selected={{eq this.fiscalYear fiscalYearOption.value}}>
-            {{fiscalYearOption.label}}
-          </option>
-        {{/each}}
-      </select>
-    </div>
     {{#if (can 'show all declarations')}}
       <div class='col-12 col-md-auto ms-md-2 mt-2 mt-md-0'>
         <select
@@ -40,6 +26,21 @@
           {{/each}}
         </select>
       </div>
+      <div class='col-12 col-md-auto ms-md-2 mt-2 mt-md-0'>
+        <select
+          class='form-select'
+          aria-label='Geboekt'
+          data-test-booked-filter
+          {{on 'change' this.setBooked}}
+        >
+          <option value='' selected={{eq this.booked null}}>Geboekt en niet geboekt</option>
+          {{#each this.bookedOptions as |bookedOption|}}
+            <option value={{bookedOption.value}} selected={{eq this.booked bookedOption.value}}>
+              {{bookedOption.label}}
+            </option>
+          {{/each}}
+        </select>
+      </div>
     {{/if}}
   </PageActionsButtons>
 {{/in-element}}
@@ -47,11 +48,14 @@
 <div class='card'>
   <div class='row rtable-row header d-none d-md-flex'>
     <span class='col-2'> Aankoopdatum </span>
-    <span class='col-3'> Omschrijving </span>
+    <span class='{{if (can "show all declarations") "col-2" "col-3"}}'> Omschrijving </span>
     <span class='col-2'> Lid </span>
     <span class='col-2'> Bedrag </span>
     <span class='col-1'> Open </span>
     <span class='col-2'> Status </span>
+    {{#if (can 'show all declarations')}}
+      <span class='col-1 text-nowrap'> Geboekt </span>
+    {{/if}}
   </div>
 
   {{#each this.model as |declaration|}}
@@ -61,7 +65,7 @@
           <span class='d-inline d-md-none text-muted'> Aankoopdatum: </span>
           {{moment-format declaration.purchaseDate 'DD-MM-YYYY'}}
         </span>
-        <span class='col-12 col-md-3 rtable-item'>
+        <span class='col-12 {{if (can "show all declarations") "col-md-2" "col-md-3"}} rtable-item'>
           <b>{{declaration.description}}</b>
         </span>
         <span class='col-12 col-md-2 rtable-item'>
@@ -84,6 +88,18 @@
             </span>
           {{/if}}
         </span>
+        {{#if (can 'show all declarations')}}
+          <span class='col-12 col-md-1 rtable-item' data-test-booked-column>
+            <span class='d-inline d-md-none text-muted'> Geboekt: </span>
+            {{#if declaration.bookedAt}}
+              <span title='Geboekt op {{moment-format declaration.bookedAt "DD-MM-YYYY"}}'>
+                {{declaration.bookingNumber}}
+              </span>
+            {{else}}
+              <span class='text-muted'>&ndash;</span>
+            {{/if}}
+          </span>
+        {{/if}}
       </div>
     </LinkTo>
   {{else}}

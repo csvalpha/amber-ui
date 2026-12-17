@@ -38,7 +38,12 @@ export default class DeclarationFormComponent extends Component {
   // Without users (or when they can not be loaded) the declaration is for yourself
   async loadUsers() {
     try {
-      const users = await this.store.query('user', { sort: 'first_name' });
+      // Only the name: the full users (with all their relationships) take seconds to load
+      const users = await this.store.query('user', {
+        sort: 'first_name',
+        // eslint-disable-next-line camelcase -- API attribute names
+        fields: { users: 'first_name,last_name_prefix,last_name' },
+      });
       this.users = [...users];
     } catch {
       this.users = [];

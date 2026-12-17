@@ -6,7 +6,7 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
     sort: { refreshModel: true },
     page: { refreshModel: true },
     status: { refreshModel: true },
-    fiscalYear: { refreshModel: true },
+    booked: { refreshModel: true },
   };
 
   get pageActions() {
@@ -26,14 +26,14 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
 
   // The API only returns the declarations of the current user, unless they have declaration.read
   model(params) {
-    const { status, fiscalYear, ...queryParams } = params;
+    const { status, booked, ...queryParams } = params;
     const filter = {};
     if (status) {
       filter.status = status;
     }
-    if (fiscalYear) {
-      // eslint-disable-next-line camelcase -- API filter name
-      filter.fiscal_year = fiscalYear;
+    // 'true' or 'false', the API ignores it for members
+    if (booked) {
+      filter.booked = booked;
     }
     if (Object.keys(filter).length) {
       queryParams.filter = filter;

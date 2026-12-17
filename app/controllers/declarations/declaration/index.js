@@ -11,6 +11,53 @@ export default class DeclarationIndexController extends Controller {
 
   @tracked errorMessage = null;
   @tracked missingMandate = false;
+  // What the treasurer typed, until then the stored booking number
+  @tracked bookingNumberInput = null;
+
+  get bookingNumberValue() {
+    return this.bookingNumberInput ?? this.model.bookingNumber ?? '';
+  }
+
+  @action
+  setBookingNumber(event) {
+    this.bookingNumberInput = event.target.value;
+  }
+
+  // Booking is independent of the payment, it does not change the status
+  @action
+  async book() {
+    const declaration = this.model;
+    const isActive = () => this.model === declaration;
+    // eslint-disable-next-line camelcase -- API parameter name
+    const body = { booking_number: this.bookingNumberValue };
+
+    this.errorMessage = null;
+    let response;
+    try {
+      response = await this.fetch.post(`/declarations/${declaration.id}/book`, {
+        body,
+      });
+    } catch {
+      if (isActive()) {
+        this.errorMessage = 'Boeken mislukt, probeer het opnieuw.';
+      }
+      return;
+    }
+
+    if (response.ok) {
+      this.bookingNumberInput = null;
+      this.flashNotice.sendSuccess('Declaratie geboekt!');
+      await this.reloadAfterSuccess(declaration);
+      return;
+    }
+
+    const errors = await this.errorsFromResponse(response);
+    if (isActive()) {
+      this.errorMessage = `Boeken mislukt: ${
+        errors.join(', ') || 'er ging iets mis.'
+      }`;
+    }
+  }
 
   get sortedTransactions() {
     return (
