@@ -47,6 +47,13 @@
     @disabled={{not this.canChangePaidByAlpha}}
   />
 
+  <div class='alert alert-info mt-3' data-test-cross-off-notice>
+    <FaIcon @icon='circle-info' />
+    Staan er op de bon ook dingen die Alpha niet hoeft te betalen? Streep die
+    regels door voordat je de bon uploadt, en vul hierboven alleen het bedrag
+    voor Alpha in.
+  </div>
+
   <div class='form-check my-3'>
     <input
       id='declaration-receipt-missing'

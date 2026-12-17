@@ -58,6 +58,19 @@ module('Integration | Component | declarations/form', function (hooks) {
     assert.dom('.ember-power-select-trigger').doesNotExist();
   });
 
+  test('it always asks to cross off rows Alpha does not pay', async function (assert) {
+    this.model = this.store.createRecord('declaration');
+    await render(
+      hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
+    );
+
+    assert.dom('[data-test-cross-off-notice]').includesText('Streep die');
+    await click('[data-test-input="paidByAlpha"]');
+    assert.dom('[data-test-cross-off-notice]').exists();
+    await click('#declaration-receipt-missing');
+    assert.dom('[data-test-cross-off-notice]').exists();
+  });
+
   test('it sets the remarks and paid by Alpha', async function (assert) {
     this.model = this.store.createRecord('declaration');
     await render(
