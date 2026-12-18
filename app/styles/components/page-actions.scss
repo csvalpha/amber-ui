@@ -100,6 +100,11 @@
 
   .input-group {
     width: calc(100vw - 15px);
+
+    // The white focus ring of the navbar is invisible on this white panel
+    &:focus-within {
+      box-shadow: 0 0 0 0.2rem rgba($brand-primary, 0.5);
+    }
   }
 }
 

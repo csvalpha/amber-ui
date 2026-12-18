@@ -78,6 +78,39 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
     assert.false(controller.isDownloading);
   });
 
+  test('it names the zip after the year the download started with', async function (assert) {
+    let resolve;
+    const saved = [];
+    this.owner.register(
+      'service:fetch',
+      class extends Service {
+        fetch() {
+          return new Promise((done) => (resolve = done));
+        }
+      }
+    );
+    this.owner.register(
+      'service:file-saver',
+      class extends Service {
+        saveFileAs(filename) {
+          saved.push(filename);
+        }
+      }
+    );
+    const controller = this.owner.lookup(
+      'controller:groups/group/declarations'
+    );
+    controller.model = { id: '7', name: 'Barcie' };
+    controller.setFiscalYear({ target: { value: '2024' } });
+
+    const download = controller.download();
+    controller.setFiscalYear({ target: { value: '2025' } });
+    resolve({ ok: true, blob: () => Promise.resolve('zip') });
+    await download;
+
+    assert.deepEqual(saved, ['2024-2025_Barcie_declaraties.zip']);
+  });
+
   test('it shows an error when the download fails', async function (assert) {
     this.owner.register(
       'service:fetch',

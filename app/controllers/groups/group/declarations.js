@@ -49,17 +49,20 @@ export default class GroupDeclarationsController extends Controller {
 
   @action
   async download() {
+    // The year can be changed while the download is pending
+    const year = this.selectedFiscalYear;
+    const { name } = this.model;
+    const url = this.downloadUrl;
     this.isDownloading = true;
     this.downloadFailed = false;
     try {
-      const response = await this.fetch.fetch(this.downloadUrl);
+      const response = await this.fetch.fetch(url);
       if (!response.ok) {
         throw new Error(`Download failed with ${response.status}`);
       }
       const blob = await response.blob();
-      const year = this.selectedFiscalYear;
       this.fileSaver.saveFileAs(
-        `${year}-${year + 1}_${this.model.name}_declaraties.zip`,
+        `${year}-${year + 1}_${name}_declaraties.zip`,
         blob,
         'application/zip'
       );
