@@ -3839,7 +3839,7 @@ __metadata:
     ember-qunit: "npm:^9.3.0"
     ember-resolver: "npm:^13.3.0"
     ember-simple-auth: "npm:^8.5.0"
-    ember-source: "npm:~7.4.0"
+    ember-source: "npm:~7.5.0"
     ember-template-lint: "npm:^7.9.4"
     ember-test-selectors: "npm:^7.1.0"
     ember-truth-helpers: "npm:^5.0.0"
@@ -7476,9 +7476,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-source@npm:~7.4.0":
-  version: 7.4.2
-  resolution: "ember-source@npm:7.4.2"
+"ember-source@npm:~7.5.0":
+  version: 7.5.0
+  resolution: "ember-source@npm:7.5.0"
   dependencies:
     "@babel/core": "npm:^7.24.4"
     "@embroider/addon-shim": "npm:^1.10.2"
@@ -7496,10 +7496,10 @@ __metadata:
     route-recognizer: "npm:^0.3.4"
     semver: "npm:^7.5.2"
     silent-error: "npm:^1.1.1"
-    simple-html-tokenizer: "npm:^0.5.11"
+    simple-html-tokenizer: "npm:^1.0.0"
   peerDependencies:
     "@glimmer/component": ">= 1.1.2"
-  checksum: 10c0/d70c91a6775fdabbaf1bae883db639ebe08ca35e38f24e27b747c26417262229694758fd68cf942b149461a8bc141c8a2c934dc5ba604ec8ae1c2b67956ba2d3
+  checksum: 10c0/73405c2d9b791deb732cc9d5d634e78fc31d7269fb03c27f9864d7b1baf58c38fea9173c7d82fd9a0d4dab1978f566bafc6d07ab5244e99c6cde4492f7c0c1d6
   languageName: node
   linkType: hard
 
