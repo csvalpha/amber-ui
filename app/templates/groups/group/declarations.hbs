@@ -31,12 +31,12 @@
               data-test-fiscal-year
               {{on 'change' this.setFiscalYear}}
             >
-              {{#each this.fiscalYearOptions as |option|}}
+              {{#each this.fiscalYearOptions as |fiscalYear|}}
                 <option
-                  value={{option.value}}
-                  selected={{eq option.value this.selectedFiscalYear}}
+                  value={{fiscalYear.value}}
+                  selected={{eq fiscalYear.value this.selectedFiscalYear}}
                 >
-                  {{option.label}}
+                  {{fiscalYear.label}}
                 </option>
               {{/each}}
             </select>

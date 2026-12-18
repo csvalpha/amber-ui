@@ -41,7 +41,6 @@ export default class DeclarationFormComponent extends Component {
       // Only the name: the full users (with all their relationships) take seconds to load
       const users = await this.store.query('user', {
         sort: 'first_name',
-        // eslint-disable-next-line camelcase -- API attribute names
         fields: { users: 'first_name,last_name_prefix,last_name' },
       });
       this.users = [...users];
@@ -62,6 +61,11 @@ export default class DeclarationFormComponent extends Component {
     } catch {
       this.groups = [];
     }
+  }
+
+  // A committee that no longer allows declarations stays visible, so it can still be removed
+  get showGroups() {
+    return this.groups.length > 0 || Boolean(this.args.model.group.content);
   }
 
   // Approving depends on it, so the API only allows changing it while the declaration is pending

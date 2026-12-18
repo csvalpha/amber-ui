@@ -88,6 +88,32 @@ module('Integration | Component | debit/collection-cap', function (hooks) {
     assert.dom('.alert-info').includesText('€ 300,00');
   });
 
+  test('typing another cap hides the suggestion', async function (assert) {
+    this.collection = collection({ sepaFileCount: 2 });
+    await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
+
+    await click('.btn-secondary');
+    assert.dom('.alert-info').exists();
+    await fillIn('#collection-cap', '120');
+
+    assert.dom('.alert-info').doesNotExist();
+  });
+
+  test('the cap can not be changed while a request is pending', async function (assert) {
+    let resolve;
+    this.response = new Promise((done) => (resolve = done));
+    this.collection = collection({ sepaFileCount: 2 });
+    await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
+
+    const suggesting = click('.btn-secondary');
+    await new Promise((done) => setTimeout(done));
+    assert.dom('#collection-cap').isDisabled();
+    resolve({ ok: false, json: async () => ({ errors: [] }) });
+    await suggesting;
+
+    assert.dom('#collection-cap').isNotDisabled();
+  });
+
   test('it offers no suggestion with one file', async function (assert) {
     this.collection = collection({ sepaFileCount: 1 });
     await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);

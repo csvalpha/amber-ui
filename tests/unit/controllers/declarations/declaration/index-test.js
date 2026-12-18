@@ -203,6 +203,39 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
     assert.deepEqual(flashes[0], ['success', 'Declaratie geboekt!']);
   });
 
+  test('book keeps a number typed while the request was pending', async function (assert) {
+    let resolve;
+    setupServices(this.owner, {
+      post: () => new Promise((done) => (resolve = done)),
+    });
+    const controller = setupController(this.owner, declaration('3'));
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    const booking = controller.book();
+    controller.setBookingNumber({ target: { value: '2026-0143' } });
+    resolve({ ok: true });
+    await booking;
+
+    assert.strictEqual(controller.bookingNumberInput, '2026-0143');
+  });
+
+  test('book keeps the number typed on another declaration', async function (assert) {
+    let resolve;
+    setupServices(this.owner, {
+      post: () => new Promise((done) => (resolve = done)),
+    });
+    const controller = setupController(this.owner, declaration('3'));
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    const booking = controller.book();
+    controller.model = declaration('4');
+    controller.bookingNumberInput = '2026-0142';
+    resolve({ ok: true });
+    await booking;
+
+    assert.strictEqual(controller.bookingNumberInput, '2026-0142');
+  });
+
   test('book shows the API errors', async function (assert) {
     setupServices(this.owner, {
       post: async () => errorResponse('moet ingevuld zijn'),

@@ -39,6 +39,7 @@
           max='200'
           step='0.01'
           value={{this.cap}}
+          disabled={{this.isBusy}}
           {{on 'input' this.setCap}}
         />
       </div>

@@ -37,6 +37,9 @@ module('Integration | Component | declarations/form', function (hooks) {
 
     assert.strictEqual(this.model.belongsTo('group').id(), '4');
     assert.dom('.ember-power-select-selected-item').hasText('Barcie');
+    assert
+      .dom('[data-test-declaration-group] .ember-power-select-trigger')
+      .hasAttribute('aria-labelledby', 'declaration-group-label');
   });
 
   test('it hides the committee without groups that allow declarations', async function (assert) {
@@ -47,6 +50,29 @@ module('Integration | Component | declarations/form', function (hooks) {
     );
 
     assert.dom('.ember-power-select-trigger').doesNotExist();
+  });
+
+  test('a committee that no longer allows declarations can still be removed', async function (assert) {
+    this.server.get('/groups', () => ({ data: [] }));
+    this.model = this.store.push({
+      data: {
+        id: '1',
+        type: 'declaration',
+        attributes: { status: 'pending' },
+        relationships: { group: { data: { id: '7', type: 'group' } } },
+      },
+      included: [
+        { id: '7', type: 'group', attributes: { name: 'Oude commissie' } },
+      ],
+    });
+    await render(
+      hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
+    );
+
+    assert.dom('.ember-power-select-selected-item').hasText('Oude commissie');
+    await click('.ember-power-select-clear-btn');
+
+    assert.strictEqual(this.model.belongsTo('group').id(), null);
   });
 
   test('it hides the committee when the groups can not be loaded', async function (assert) {
@@ -64,6 +90,8 @@ module('Integration | Component | declarations/form', function (hooks) {
       'service:session',
       class extends Service {
         isAuthenticated = true;
+        // The adapter reads the token from it
+        data = { authenticated: {} };
         hasPermission(name) {
           return name === 'declaration.update';
         }
@@ -77,7 +105,7 @@ module('Integration | Component | declarations/form', function (hooks) {
     this.server.get('/users', (schema, request) => {
       params = request.queryParams;
       return {
-        data: [{ id: '9', type: 'users', attributes: { first_name: 'Anna' } }],
+        data: [{ id: '9', type: 'users', attributes: { first_name: 'Anna' } }], // eslint-disable-line camelcase
       };
     });
     this.model = this.store.createRecord('declaration');
@@ -85,6 +113,9 @@ module('Integration | Component | declarations/form', function (hooks) {
       hbs`<Declarations::Form @model={{this.model}} @onSubmit={{this.noop}} />`
     );
 
+    assert
+      .dom('[data-test-declaration-user] .ember-power-select-trigger')
+      .hasAttribute('aria-labelledby', 'declaration-user-label');
     await click('[data-test-declaration-user] .ember-power-select-trigger');
     await click('.ember-power-select-option');
 

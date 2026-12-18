@@ -12,7 +12,9 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
   });
 
   test('it offers the current and five previous fiscal years', function (assert) {
-    const controller = this.owner.lookup('controller:groups/group/declarations');
+    const controller = this.owner.lookup(
+      'controller:groups/group/declarations'
+    );
     controller.today = new Date(2026, 11, 17);
 
     assert.deepEqual(
@@ -30,7 +32,9 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
   });
 
   test('until November it defaults to the previous fiscal year', function (assert) {
-    const controller = this.owner.lookup('controller:groups/group/declarations');
+    const controller = this.owner.lookup(
+      'controller:groups/group/declarations'
+    );
     controller.today = new Date(2026, 8, 15);
 
     assert.strictEqual(controller.defaultFiscalYear, 2025);
@@ -43,7 +47,10 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
       class extends Service {
         fetch(url) {
           saved.push(url);
-          return Promise.resolve({ ok: true, blob: () => Promise.resolve('zip') });
+          return Promise.resolve({
+            ok: true,
+            blob: () => Promise.resolve('zip'),
+          });
         }
       }
     );
@@ -55,7 +62,9 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
         }
       }
     );
-    const controller = this.owner.lookup('controller:groups/group/declarations');
+    const controller = this.owner.lookup(
+      'controller:groups/group/declarations'
+    );
     controller.model = { id: '7', name: 'Barcie' };
     controller.setFiscalYear({ target: { value: '2024' } });
 
@@ -78,7 +87,9 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
         }
       }
     );
-    const controller = this.owner.lookup('controller:groups/group/declarations');
+    const controller = this.owner.lookup(
+      'controller:groups/group/declarations'
+    );
     controller.model = { id: '7', name: 'Barcie' };
 
     await controller.download();

@@ -28,8 +28,9 @@ export default class DeclarationIndexController extends Controller {
   async book() {
     const declaration = this.model;
     const isActive = () => this.model === declaration;
+    const bookingNumber = this.bookingNumberValue;
     // eslint-disable-next-line camelcase -- API parameter name
-    const body = { booking_number: this.bookingNumberValue };
+    const body = { booking_number: bookingNumber };
 
     this.errorMessage = null;
     let response;
@@ -45,7 +46,10 @@ export default class DeclarationIndexController extends Controller {
     }
 
     if (response.ok) {
-      this.bookingNumberInput = null;
+      // Keep what the treasurer typed while the request was pending, or on another declaration
+      if (isActive() && this.bookingNumberValue === bookingNumber) {
+        this.bookingNumberInput = null;
+      }
       this.flashNotice.sendSuccess('Declaratie geboekt!');
       await this.reloadAfterSuccess(declaration);
       return;

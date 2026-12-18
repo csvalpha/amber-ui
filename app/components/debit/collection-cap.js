@@ -31,6 +31,8 @@ export default class CollectionCap extends Component {
   @action
   setCap(event) {
     this.capInput = event.target.value;
+    // The suggestion is about its own cap, not the one typed now
+    this.suggestion = null;
   }
 
   @action
