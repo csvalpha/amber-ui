@@ -9,7 +9,15 @@ module('Unit | Route | declarations/index', function (hooks) {
     assert.ok(route);
   });
 
-  test('model maps status and booked to API filters', function (assert) {
+  test('it links to the declarations download', function (assert) {
+    const route = this.owner.lookup('route:declarations/index');
+    assert.deepEqual(
+      route.pageActions.map((pageAction) => pageAction.link),
+      ['declarations.new', 'declarations.download']
+    );
+  });
+
+  test('model maps status and notBooked to API filters', function (assert) {
     const route = this.owner.lookup('route:declarations/index');
     const queries = [];
     route.store = {
@@ -18,12 +26,14 @@ module('Unit | Route | declarations/index', function (hooks) {
 
     route.model({ page: 1, status: 'approved' });
     route.model({ page: 1, status: null });
-    route.model({ page: 1, booked: 'false' });
+    route.model({ page: 1, notBooked: true });
+    route.model({ page: 1, notBooked: false });
 
     assert.deepEqual(queries, [
       ['declaration', { page: 1, filter: { status: 'approved' } }],
       ['declaration', { page: 1 }],
-      ['declaration', { page: 1, filter: { booked: 'false' } }],
+      ['declaration', { page: 1, filter: { booked: false } }],
+      ['declaration', { page: 1 }],
     ]);
   });
 });

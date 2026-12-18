@@ -10,7 +10,7 @@ export function fiscalYearOf(date) {
   return date.getMonth() >= 7 ? date.getFullYear() : date.getFullYear() - 1;
 }
 
-export default class GroupDeclarationsController extends Controller {
+export default class DeclarationsDownloadController extends Controller {
   @service fetch;
   @service fileSaver;
 
@@ -18,6 +18,8 @@ export default class GroupDeclarationsController extends Controller {
   today = new Date();
 
   @tracked selectedFiscalYear = this.defaultFiscalYear;
+  // Until the user picks one, the first committee
+  @tracked selectedGroupId = null;
   @tracked isDownloading = false;
   @tracked downloadFailed = false;
 
@@ -38,8 +40,20 @@ export default class GroupDeclarationsController extends Controller {
     });
   }
 
+  get selectedGroup() {
+    return (
+      this.model.find((group) => group.id === this.selectedGroupId) ??
+      this.model[0]
+    );
+  }
+
   get downloadUrl() {
-    return `/groups/${this.model.id}/declarations?fiscal_year=${this.selectedFiscalYear}`;
+    return `/groups/${this.selectedGroup.id}/declarations?fiscal_year=${this.selectedFiscalYear}`;
+  }
+
+  @action
+  setGroup(event) {
+    this.selectedGroupId = event.target.value;
   }
 
   @action
@@ -51,7 +65,7 @@ export default class GroupDeclarationsController extends Controller {
   async download() {
     // The year can be changed while the download is pending
     const year = this.selectedFiscalYear;
-    const { name } = this.model;
+    const { name } = this.selectedGroup;
     const url = this.downloadUrl;
     this.isDownloading = true;
     this.downloadFailed = false;

@@ -6,7 +6,7 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
     sort: { refreshModel: true },
     page: { refreshModel: true },
     status: { refreshModel: true },
-    booked: { refreshModel: true },
+    notBooked: { refreshModel: true },
   };
 
   get pageActions() {
@@ -17,6 +17,12 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
         icon: 'plus',
         canAccess: this.abilities.can('create declarations'),
       },
+      {
+        link: 'declarations.download',
+        title: 'Declaraties downloaden',
+        icon: 'file-invoice-dollar',
+        canAccess: this.abilities.can('show declarations'),
+      },
     ];
   }
 
@@ -26,14 +32,14 @@ export default class DeclarationsIndexRoute extends AuthenticatedRoute {
 
   // The API only returns the declarations of the current user, unless they have declaration.read
   model(params) {
-    const { status, booked, ...queryParams } = params;
+    const { status, notBooked, ...queryParams } = params;
     const filter = {};
     if (status) {
       filter.status = status;
     }
-    // 'true' or 'false', the API ignores it for members
-    if (booked) {
-      filter.booked = booked;
+    // The API ignores it for members
+    if (notBooked) {
+      filter.booked = false;
     }
     if (Object.keys(filter).length) {
       queryParams.filter = filter;

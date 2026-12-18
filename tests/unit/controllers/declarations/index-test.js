@@ -28,15 +28,15 @@ module('Unit | Controller | declarations/index', function (hooks) {
     assert.strictEqual(controller.status, null);
   });
 
-  test('setBooked filters and goes back to the first page', function (assert) {
+  test('setNotBooked filters and goes back to the first page', function (assert) {
     const controller = this.owner.lookup('controller:declarations/index');
     controller.page = 3;
 
-    controller.setBooked({ target: { value: 'false' } });
-    assert.strictEqual(controller.booked, 'false');
+    controller.setNotBooked({ target: { checked: true } });
+    assert.true(controller.notBooked);
     assert.strictEqual(controller.page, 1);
 
-    controller.setBooked({ target: { value: '' } });
-    assert.strictEqual(controller.booked, null);
+    controller.setNotBooked({ target: { checked: false } });
+    assert.false(controller.notBooked);
   });
 });

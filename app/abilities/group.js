@@ -17,15 +17,6 @@ export default class Group extends Ability {
     return this.canEdit;
   }
 
-  // The members of a committee download its declarations for the final calculation
-  get canDownloadDeclarations() {
-    const group = this.model;
-    return (
-      this.session.hasPermission('declaration.read') ||
-      (group.get('declarationsAllowed') && this.isGroupMember(group))
-    );
-  }
-
   get canCreate() {
     return this.session.hasPermission('group.create');
   }

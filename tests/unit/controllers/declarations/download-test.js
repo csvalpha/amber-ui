@@ -1,9 +1,9 @@
 import Service from '@ember/service';
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import { fiscalYearOf } from 'amber-ui/controllers/groups/group/declarations';
+import { fiscalYearOf } from 'amber-ui/controllers/declarations/download';
 
-module('Unit | Controller | groups/group/declarations', function (hooks) {
+module('Unit | Controller | declarations/download', function (hooks) {
   setupTest(hooks);
 
   test('the fiscal year starts on 1 August', function (assert) {
@@ -12,9 +12,7 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
   });
 
   test('it offers the current and five previous fiscal years', function (assert) {
-    const controller = this.owner.lookup(
-      'controller:groups/group/declarations'
-    );
+    const controller = this.owner.lookup('controller:declarations/download');
     controller.today = new Date(2026, 11, 17);
 
     assert.deepEqual(
@@ -32,9 +30,7 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
   });
 
   test('until November it defaults to the previous fiscal year', function (assert) {
-    const controller = this.owner.lookup(
-      'controller:groups/group/declarations'
-    );
+    const controller = this.owner.lookup('controller:declarations/download');
     controller.today = new Date(2026, 8, 15);
 
     assert.strictEqual(controller.defaultFiscalYear, 2025);
@@ -62,10 +58,8 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
         }
       }
     );
-    const controller = this.owner.lookup(
-      'controller:groups/group/declarations'
-    );
-    controller.model = { id: '7', name: 'Barcie' };
+    const controller = this.owner.lookup('controller:declarations/download');
+    controller.model = [{ id: '7', name: 'Barcie' }];
     controller.setFiscalYear({ target: { value: '2024' } });
 
     await controller.download();
@@ -97,10 +91,8 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
         }
       }
     );
-    const controller = this.owner.lookup(
-      'controller:groups/group/declarations'
-    );
-    controller.model = { id: '7', name: 'Barcie' };
+    const controller = this.owner.lookup('controller:declarations/download');
+    controller.model = [{ id: '7', name: 'Barcie' }];
     controller.setFiscalYear({ target: { value: '2024' } });
 
     const download = controller.download();
@@ -109,6 +101,45 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
     await download;
 
     assert.deepEqual(saved, ['2024-2025_Barcie_declaraties.zip']);
+  });
+
+  test('it downloads the zip of the selected committee', async function (assert) {
+    const saved = [];
+    this.owner.register(
+      'service:fetch',
+      class extends Service {
+        fetch(url) {
+          saved.push(url);
+          return Promise.resolve({
+            ok: true,
+            blob: () => Promise.resolve('zip'),
+          });
+        }
+      }
+    );
+    this.owner.register(
+      'service:file-saver',
+      class extends Service {
+        saveFileAs(filename) {
+          saved.push(filename);
+        }
+      }
+    );
+    const controller = this.owner.lookup('controller:declarations/download');
+    controller.model = [
+      { id: '7', name: 'Barcie' },
+      { id: '8', name: 'Kascie' },
+    ];
+    controller.setFiscalYear({ target: { value: '2024' } });
+    assert.strictEqual(controller.selectedGroup.name, 'Barcie');
+
+    controller.setGroup({ target: { value: '8' } });
+    await controller.download();
+
+    assert.deepEqual(saved, [
+      '/groups/8/declarations?fiscal_year=2024',
+      '2024-2025_Kascie_declaraties.zip',
+    ]);
   });
 
   test('it shows an error when the download fails', async function (assert) {
@@ -120,10 +151,8 @@ module('Unit | Controller | groups/group/declarations', function (hooks) {
         }
       }
     );
-    const controller = this.owner.lookup(
-      'controller:groups/group/declarations'
-    );
-    controller.model = { id: '7', name: 'Barcie' };
+    const controller = this.owner.lookup('controller:declarations/download');
+    controller.model = [{ id: '7', name: 'Barcie' }];
 
     await controller.download();
 

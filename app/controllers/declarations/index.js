@@ -7,17 +7,12 @@ export default class DeclarationsIndexController extends FilterableAndSortableCo
   @tracked sortedAttribute = 'created_at';
   @tracked sortedAscending = false;
   @tracked status = null;
-  // 'true' (geboekt) or 'false' (nog te boeken), only for the treasurer
-  @tracked booked = null;
+  // Only the declarations the treasurer still has to book
+  @tracked notBooked = false;
   // Tracked so resetting it in setStatus updates the query param
   @tracked page = 1;
 
-  queryParams = ['search', 'sort', 'page', 'status', 'booked'];
-
-  bookedOptions = [
-    { value: 'false', label: 'Nog te boeken' },
-    { value: 'true', label: 'Geboekt' },
-  ];
+  queryParams = ['search', 'sort', 'page', 'status', 'notBooked'];
 
   routeOnEnter = 'declarations.declaration';
   sortableAttributes = [
@@ -32,8 +27,8 @@ export default class DeclarationsIndexController extends FilterableAndSortableCo
   }));
 
   @action
-  setBooked(event) {
-    this.booked = event.target.value || null;
+  setNotBooked(event) {
+    this.notBooked = event.target.checked;
     this.page = 1;
   }
 

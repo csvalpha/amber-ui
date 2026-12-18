@@ -26,20 +26,20 @@
           {{/each}}
         </select>
       </div>
-      <div class='col-12 col-md-auto ms-md-2 mt-2 mt-md-0'>
-        <select
-          class='form-select'
-          aria-label='Geboekt'
-          data-test-booked-filter
-          {{on 'change' this.setBooked}}
-        >
-          <option value='' selected={{eq this.booked null}}>Geboekt en niet geboekt</option>
-          {{#each this.bookedOptions as |bookedOption|}}
-            <option value={{bookedOption.value}} selected={{eq this.booked bookedOption.value}}>
-              {{bookedOption.label}}
-            </option>
-          {{/each}}
-        </select>
+      <div class='col-12 col-md-auto ms-md-2 mt-2 mt-md-0 d-flex align-items-center'>
+        <div class='form-check mb-0'>
+          <input
+            id='declarations-not-booked-check'
+            class='form-check-input'
+            type='checkbox'
+            checked={{this.notBooked}}
+            data-test-not-booked-filter
+            {{on 'change' this.setNotBooked}}
+          />
+          <label class='form-check-label' for='declarations-not-booked-check'>
+            Niet geboekt
+          </label>
+        </div>
       </div>
     {{/if}}
   </PageActionsButtons>
@@ -47,10 +47,11 @@
 
 <div class='card'>
   <div class='row rtable-row header d-none d-md-flex'>
-    <span class='col-2'> Aankoopdatum </span>
+    <span class='col-1'> Datum </span>
     <span class='{{if (can "show all declarations") "col-2" "col-3"}}'> Omschrijving </span>
     <span class='col-2'> Lid </span>
-    <span class='col-2'> Bedrag </span>
+    <span class='col-2'> Commissie </span>
+    <span class='col-1'> Bedrag </span>
     <span class='col-1'> Open </span>
     <span class='col-2'> Status </span>
     {{#if (can 'show all declarations')}}
@@ -61,7 +62,7 @@
   {{#each this.model as |declaration|}}
     <LinkTo @route='declarations.declaration' @model={{declaration.id}}>
       <div class='row rtable-row'>
-        <span class='col-12 col-md-2 rtable-item'>
+        <span class='col-12 col-md-1 rtable-item'>
           <span class='d-inline d-md-none text-muted'> Aankoopdatum: </span>
           {{moment-format declaration.purchaseDate 'DD-MM-YYYY'}}
         </span>
@@ -72,7 +73,11 @@
           <span class='d-inline d-md-none text-muted'> Lid: </span>
           {{declaration.user.fullName}}
         </span>
-        <span class='col-6 col-md-2 rtable-item'>
+        <span class='col-12 col-md-2 rtable-item' data-test-group-column>
+          <span class='d-inline d-md-none text-muted'> Commissie: </span>
+          {{or declaration.group.name '–'}}
+        </span>
+        <span class='col-6 col-md-1 rtable-item'>
           <span class='d-inline d-md-none text-muted'> Bedrag: </span>
           &euro; {{format-number declaration.amount minimumFractionDigits=2 maximumFractionDigits=2}}
         </span>

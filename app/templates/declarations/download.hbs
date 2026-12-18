@@ -1,0 +1,95 @@
+<div class='row'>
+  <div class='col'>
+    <div class='card'>
+      <div class='card-header'>
+        <h5>Declaraties downloaden</h5>
+      </div>
+      <div class='card-body'>
+        <p>
+          Download de declaraties van een commissie in een boekjaar,
+          bijvoorbeeld voor de eindafrekening. Je krijgt een zip met per
+          declaratie een PDF met de gegevens en de bon. De bestanden zijn
+          genummerd op aankoopdatum en hebben de datum, voornaam en het bedrag in
+          de naam. In
+          <code>overzicht.csv</code>
+          staan alle declaraties met het totaal.
+        </p>
+        <p class='text-muted'>
+          Alleen goedgekeurde en (deels) betaalde declaraties zitten erin, geen
+          declaraties die nog beoordeeld moeten worden of zijn afgewezen.
+        </p>
+
+        {{#if @model.length}}
+          <div class='row mb-3'>
+            <label class='col-sm-2 col-form-label form-label' for='declarations-download-group'>
+              Commissie
+            </label>
+            <div class='col-sm-4'>
+              <select
+                id='declarations-download-group'
+                class='form-select'
+                data-test-group
+                {{on 'change' this.setGroup}}
+              >
+                {{#each @model as |group|}}
+                  <option value={{group.id}} selected={{eq group this.selectedGroup}}>
+                    {{group.name}}
+                  </option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class='row mb-3'>
+            <label class='col-sm-2 col-form-label form-label' for='declarations-download-fiscal-year'>
+              Boekjaar
+            </label>
+            <div class='col-sm-4'>
+              <select
+                id='declarations-download-fiscal-year'
+                class='form-select'
+                data-test-fiscal-year
+                {{on 'change' this.setFiscalYear}}
+              >
+                {{#each this.fiscalYearOptions as |fiscalYear|}}
+                  <option
+                    value={{fiscalYear.value}}
+                    selected={{eq fiscalYear.value this.selectedFiscalYear}}
+                  >
+                    {{fiscalYear.label}}
+                  </option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          {{#if this.downloadFailed}}
+            <div class='alert alert-danger' data-test-download-failed>
+              Het downloaden is mislukt, probeer het later opnieuw.
+            </div>
+          {{/if}}
+
+          <button
+            type='button'
+            class='btn btn-primary mb-3'
+            disabled={{this.isDownloading}}
+            data-test-download
+            {{on 'click' this.download}}
+          >
+            {{#if this.isDownloading}}
+              Bezig met downloaden...
+            {{else}}
+              Download
+            {{/if}}
+          </button>
+        {{else}}
+          <div class='alert alert-info' data-test-no-groups>
+            Je zit niet in een commissie waarvoor declaraties gedaan kunnen
+            worden.
+          </div>
+        {{/if}}
+        <LinkTo @route='declarations' class='btn btn-default mb-3'>Terug</LinkTo>
+      </div>
+    </div>
+  </div>
+</div>
