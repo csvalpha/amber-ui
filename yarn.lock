@@ -1766,9 +1766,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ember-tooling/classic-build-addon-blueprint@npm:7.4.0":
-  version: 7.4.0
-  resolution: "@ember-tooling/classic-build-addon-blueprint@npm:7.4.0"
+"@ember-tooling/classic-build-addon-blueprint@npm:7.5.0":
+  version: 7.5.0
+  resolution: "@ember-tooling/classic-build-addon-blueprint@npm:7.5.0"
   dependencies:
     "@ember-tooling/blueprint-model": "npm:^0.7.1"
     chalk: "npm:^5.6.2"
@@ -1779,30 +1779,30 @@ __metadata:
     silent-error: "npm:^1.1.1"
     sort-package-json: "npm:^2.15.1"
     walk-sync: "npm:^3.0.0"
-  checksum: 10c0/a0b4bf0d0e231920dc341bd84c35fdd6ed42bc844c6aafaefd0a250dd5044f1eb3417d77e27ff310c8f9c4a2c30449a4d11088a56fa411e706cf737489749fdb
+  checksum: 10c0/1a382e3e5e1a83afd655b0ce8167f3092b8d8e212510893b02ffe20b3dd2490aeeef8cd9e4ac85e3ff451f8652cc000be808f6f8ee25dee7a1c57bfe172e2987
   languageName: node
   linkType: hard
 
-"@ember-tooling/classic-build-app-blueprint@npm:7.4.0":
-  version: 7.4.0
-  resolution: "@ember-tooling/classic-build-app-blueprint@npm:7.4.0"
+"@ember-tooling/classic-build-app-blueprint@npm:7.5.0":
+  version: 7.5.0
+  resolution: "@ember-tooling/classic-build-app-blueprint@npm:7.5.0"
   dependencies:
     "@ember-tooling/blueprint-model": "npm:^0.7.1"
     chalk: "npm:^5.6.2"
     ember-cli-string-utils: "npm:^1.1.0"
-  checksum: 10c0/69090006bebe72b7dc23e6c8b2aefba3bf7d085a3359b60001036f7369bc0ed693236ee466923c75bf959972a6712f9072a76b7be9d12ca7dab3082859ceae8e
+  checksum: 10c0/2b394f9cc97a6927689c502b79fbdc5d173c77318253dfd6ef71dfe55049c39b35c7d50c9a135201359e72fc1db1b5b7c30df80ce2647856692544e6a36e32fe
   languageName: node
   linkType: hard
 
-"@ember/app-blueprint@npm:~7.4.0":
-  version: 7.4.1
-  resolution: "@ember/app-blueprint@npm:7.4.1"
+"@ember/app-blueprint@npm:~7.5.0":
+  version: 7.5.1
+  resolution: "@ember/app-blueprint@npm:7.5.1"
   dependencies:
     ejs: "npm:^3.1.10"
     ember-cli-string-utils: "npm:^1.1.0"
     lodash: "npm:^4.18.1"
     walk-sync: "npm:^4.0.2"
-  checksum: 10c0/1d08c1f6a6435c56c2bf05d3af63395570b2956d093aea86a89ebaefe620bb1607996dad83cacde0d99b2189dbdcac2b1f6b0c51c7e7edd8694d6a857fb96eb5
+  checksum: 10c0/4beac196f8ab8c786ef805bf9852556465f6a818656182096e2235dcd9ecfe332ed4f52457f96923213e611889a9b3f998f9f4605a146ede7f3b1c63f5c61377
   languageName: node
   linkType: hard
 
@@ -3810,7 +3810,7 @@ __metadata:
     ember-basic-dropdown: "npm:^9.1.0"
     ember-bootstrap: "npm:^6.7.0"
     ember-can: "npm:^8.0.0"
-    ember-cli: "npm:~7.4.0"
+    ember-cli: "npm:~7.5.0"
     ember-cli-babel: "npm:^8.3.2"
     ember-cli-clean-css: "npm:^3.0.0"
     ember-cli-code-coverage: "npm:^3.1.0"
@@ -5410,7 +5410,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ci-info@npm:^4.4.0":
+"ci-info@npm:^4.5.0":
   version: 4.5.0
   resolution: "ci-info@npm:4.5.0"
   checksum: 10c0/8ad193f49fe61248764a346cf35627e9dd85b192492a3001fb93622e30696eafd5d9d6091f10fc49dbabf963d9fd48261f9895fcaec054d5a57b5e9e56e94371
@@ -5866,7 +5866,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"content-tag@npm:^4.0.0, content-tag@npm:^4.1.0, content-tag@npm:^4.1.1, content-tag@npm:^4.2.0, content-tag@npm:^4.2.1, content-tag@npm:^4.3.0":
+"content-tag@npm:^4.0.0, content-tag@npm:^4.1.0, content-tag@npm:^4.1.1, content-tag@npm:^4.2.0, content-tag@npm:^4.3.0":
   version: 4.3.0
   resolution: "content-tag@npm:4.3.0"
   checksum: 10c0/af34bf74c59c7b679eb7d4872f1c1cd86e9050f67159a2db2d00359fb2b0b3988e37dc50a60c7528ffb932b5916840ae63e1bf57be2956d7cdbd91caee1e100e
@@ -6899,15 +6899,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli@npm:~7.4.0":
-  version: 7.4.0
-  resolution: "ember-cli@npm:7.4.0"
+"ember-cli@npm:~7.5.0":
+  version: 7.5.0
+  resolution: "ember-cli@npm:7.5.0"
   dependencies:
     "@ember-tooling/blueprint-blueprint": "npm:^0.3.0"
     "@ember-tooling/blueprint-model": "npm:^0.7.1"
-    "@ember-tooling/classic-build-addon-blueprint": "npm:7.4.0"
-    "@ember-tooling/classic-build-app-blueprint": "npm:7.4.0"
-    "@ember/app-blueprint": "npm:~7.4.0"
+    "@ember-tooling/classic-build-addon-blueprint": "npm:7.5.0"
+    "@ember-tooling/classic-build-app-blueprint": "npm:7.5.0"
+    "@ember/app-blueprint": "npm:~7.5.0"
     "@pnpm/find-workspace-dir": "npm:^1000.1.5"
     babel-remove-types: "npm:^2.0.0"
     broccoli: "npm:^4.0.0"
@@ -6925,12 +6925,12 @@ __metadata:
     calculate-cache-key-for-tree: "npm:^2.0.0"
     capture-exit: "npm:^2.0.0"
     chalk: "npm:^5.6.2"
-    ci-info: "npm:^4.4.0"
+    ci-info: "npm:^4.5.0"
     clean-base-url: "npm:^1.0.0"
     compression: "npm:^1.8.2"
     configstore: "npm:^8.0.0"
     console-ui: "npm:^3.1.2"
-    content-tag: "npm:^4.2.1"
+    content-tag: "npm:^4.3.0"
     core-object: "npm:^3.1.5"
     dag-map: "npm:^2.0.2"
     diff: "npm:^8.0.4"
@@ -6942,7 +6942,7 @@ __metadata:
     execa: "npm:^9.6.1"
     exit: "npm:^0.1.2"
     express: "npm:^5.3.0"
-    filesize: "npm:^11.0.30"
+    filesize: "npm:^11.0.35"
     find-up: "npm:^8.0.0"
     find-yarn-workspace-root: "npm:^2.0.0"
     fs-extra: "npm:^11.4.1"
@@ -6990,7 +6990,7 @@ __metadata:
     yam: "npm:^1.0.0"
   bin:
     ember: bin/ember
-  checksum: 10c0/3e537fd095008a7599207257dd6a25b1345faec85ee8a3b00e385ae5e63b7578a9e33e5c0ff1d19e948ca19176b41e750609daaf7f99d7285ae0c7dd87df24f2
+  checksum: 10c0/de7da6c23a7d0138e48359191cc57640b5a53d1a12336760b2034050b158169820c6ccc6c3edf04d4110b1e9e01f6a6d2683c16c54b9bc2a03f12cfa270235a0
   languageName: node
   linkType: hard
 
@@ -8505,7 +8505,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"filesize@npm:^11.0.30":
+"filesize@npm:^11.0.35":
   version: 11.0.36
   resolution: "filesize@npm:11.0.36"
   checksum: 10c0/f259bf70e1ce8a0fc8786117e65689644ea38dfde0360246464857a9705e985c90eb011712efd65c8fa1558b49928fa9b752b8e196ddeaa13fc97753a58b9b1f
