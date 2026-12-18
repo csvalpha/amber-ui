@@ -57,4 +57,21 @@ module('Unit | Service | session', function (hooks) {
     assert.deepEqual(loaded, ['permissions', 'memberships']);
     assert.strictEqual(session.currentUser, user);
   });
+
+  test('loadUser still sets the user when the memberships are refused', async function (assert) {
+    await authenticateSession();
+    const session = this.owner.lookup('service:session');
+    const user = {
+      id: '1',
+      permissions: Promise.resolve([]),
+      get memberships() {
+        return Promise.reject(new Error('403 Forbidden'));
+      },
+    };
+    this.owner.lookup('service:store').query = async () => [user];
+
+    await session.loadUser();
+
+    assert.strictEqual(session.currentUser, user);
+  });
 });
