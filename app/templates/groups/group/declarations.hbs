@@ -1,0 +1,71 @@
+<div class='row'>
+  <div class='col'>
+    <div class='card'>
+      <div class='card-header'>
+        <h5>{{@model.name}} - Declaraties downloaden</h5>
+      </div>
+      <div class='card-body'>
+        <p>
+          Download de declaraties van
+          {{@model.name}}
+          in een boekjaar, bijvoorbeeld voor de eindafrekening. Je krijgt een
+          zip met per declaratie een PDF met de gegevens en de bon. De bestanden
+          zijn genummerd op aankoopdatum en hebben de datum, voornaam en het
+          bedrag in de naam. In
+          <code>overzicht.csv</code>
+          staan alle declaraties met het totaal.
+        </p>
+        <p class='text-muted'>
+          Alleen goedgekeurde en (deels) betaalde declaraties zitten erin, geen
+          declaraties die nog beoordeeld moeten worden of zijn afgewezen.
+        </p>
+
+        <div class='row mb-3'>
+          <label class='col-sm-2 col-form-label form-label' for='group-declarations-fiscal-year'>
+            Boekjaar
+          </label>
+          <div class='col-sm-4'>
+            <select
+              id='group-declarations-fiscal-year'
+              class='form-select'
+              data-test-fiscal-year
+              {{on 'change' this.setFiscalYear}}
+            >
+              {{#each this.fiscalYearOptions as |option|}}
+                <option
+                  value={{option.value}}
+                  selected={{eq option.value this.selectedFiscalYear}}
+                >
+                  {{option.label}}
+                </option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+
+        {{#if this.downloadFailed}}
+          <div class='alert alert-danger' data-test-download-failed>
+            Het downloaden is mislukt, probeer het later opnieuw.
+          </div>
+        {{/if}}
+
+        <button
+          type='button'
+          class='btn btn-primary mb-3'
+          disabled={{this.isDownloading}}
+          data-test-download
+          {{on 'click' this.download}}
+        >
+          {{#if this.isDownloading}}
+            Bezig met downloaden...
+          {{else}}
+            Download
+          {{/if}}
+        </button>
+        <LinkTo @route='groups.group' @model={{this.model.id}}>
+          <button type='button' class='btn btn-default mb-3'>Terug</button>
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+</div>

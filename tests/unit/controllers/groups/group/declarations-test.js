@@ -1,0 +1,88 @@
+import Service from '@ember/service';
+import { module, test } from 'qunit';
+import { setupTest } from 'ember-qunit';
+import { fiscalYearOf } from 'amber-ui/controllers/groups/group/declarations';
+
+module('Unit | Controller | groups/group/declarations', function (hooks) {
+  setupTest(hooks);
+
+  test('the fiscal year starts on 1 August', function (assert) {
+    assert.strictEqual(fiscalYearOf(new Date(2026, 6, 31)), 2025);
+    assert.strictEqual(fiscalYearOf(new Date(2026, 7, 1)), 2026);
+  });
+
+  test('it offers the current and five previous fiscal years', function (assert) {
+    const controller = this.owner.lookup('controller:groups/group/declarations');
+    controller.today = new Date(2026, 11, 17);
+
+    assert.deepEqual(
+      controller.fiscalYearOptions.map((option) => option.label),
+      [
+        '2026-2027',
+        '2025-2026',
+        '2024-2025',
+        '2023-2024',
+        '2022-2023',
+        '2021-2022',
+      ]
+    );
+    assert.strictEqual(controller.defaultFiscalYear, 2026);
+  });
+
+  test('until November it defaults to the previous fiscal year', function (assert) {
+    const controller = this.owner.lookup('controller:groups/group/declarations');
+    controller.today = new Date(2026, 8, 15);
+
+    assert.strictEqual(controller.defaultFiscalYear, 2025);
+  });
+
+  test('it downloads the zip of the selected fiscal year', async function (assert) {
+    const saved = [];
+    this.owner.register(
+      'service:fetch',
+      class extends Service {
+        fetch(url) {
+          saved.push(url);
+          return Promise.resolve({ ok: true, blob: () => Promise.resolve('zip') });
+        }
+      }
+    );
+    this.owner.register(
+      'service:file-saver',
+      class extends Service {
+        saveFileAs(filename) {
+          saved.push(filename);
+        }
+      }
+    );
+    const controller = this.owner.lookup('controller:groups/group/declarations');
+    controller.model = { id: '7', name: 'Barcie' };
+    controller.setFiscalYear({ target: { value: '2024' } });
+
+    await controller.download();
+
+    assert.deepEqual(saved, [
+      '/groups/7/declarations?fiscal_year=2024',
+      '2024-2025_Barcie_declaraties.zip',
+    ]);
+    assert.false(controller.downloadFailed);
+    assert.false(controller.isDownloading);
+  });
+
+  test('it shows an error when the download fails', async function (assert) {
+    this.owner.register(
+      'service:fetch',
+      class extends Service {
+        fetch() {
+          return Promise.resolve({ ok: false, status: 403 });
+        }
+      }
+    );
+    const controller = this.owner.lookup('controller:groups/group/declarations');
+    controller.model = { id: '7', name: 'Barcie' };
+
+    await controller.download();
+
+    assert.true(controller.downloadFailed);
+  });
+});

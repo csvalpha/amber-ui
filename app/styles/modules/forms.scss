@@ -75,6 +75,20 @@ legend {
     background-color: tint-color($brand-primary, 50%); /* stylelint-disable-line function-no-unknown */
     padding: 0;
     padding-left: 12px;
+
+    // The whole search group shows the focus, not only the text field
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .filter-bar .input-group {
+    transition: box-shadow 0.15s ease-in-out;
+    border-radius: $border-radius;
+
+    &:focus-within {
+      box-shadow: 0 0 0 0.2rem rgba($white, 0.6);
+    }
   }
 
   .input-group button {

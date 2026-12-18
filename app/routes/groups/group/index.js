@@ -19,6 +19,13 @@ export default class GroupIndexRoute extends AuthenticatedRoute {
         linkArgument: group,
         canAccess: this.abilities.can('export group', group),
       },
+      {
+        link: 'groups.group.declarations',
+        title: 'Declaraties downloaden',
+        icon: 'file-invoice-dollar',
+        linkArgument: group,
+        canAccess: this.abilities.can('download declarations of group', group),
+      },
     ];
   }
 

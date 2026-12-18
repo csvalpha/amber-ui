@@ -142,6 +142,7 @@ Router.map(function () {
       this.route('edit');
 
       this.route('export');
+      this.route('declarations');
     });
   });
 

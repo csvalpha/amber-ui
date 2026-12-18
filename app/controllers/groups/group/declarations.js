@@ -1,0 +1,72 @@
+import Controller from '@ember/controller';
+import { action } from '@ember/object';
+import { service } from '@ember/service';
+import { tracked } from '@glimmer/tracking';
+
+const YEARS_BACK = 5;
+
+// The fiscal year runs from 1 August to 31 July, 2025 is 2025-2026
+export function fiscalYearOf(date) {
+  return date.getMonth() >= 7 ? date.getFullYear() : date.getFullYear() - 1;
+}
+
+export default class GroupDeclarationsController extends Controller {
+  @service fetch;
+  @service fileSaver;
+
+  // Before selectedFiscalYear, which is based on it
+  today = new Date();
+
+  @tracked selectedFiscalYear = this.defaultFiscalYear;
+  @tracked isDownloading = false;
+  @tracked downloadFailed = false;
+
+  get currentFiscalYear() {
+    return fiscalYearOf(this.today);
+  }
+
+  // Until November the final calculation is usually still about the previous year
+  get defaultFiscalYear() {
+    const lateInYear = this.today.getMonth() >= 7 && this.today.getMonth() < 10;
+    return lateInYear ? this.currentFiscalYear - 1 : this.currentFiscalYear;
+  }
+
+  get fiscalYearOptions() {
+    return Array.from({ length: YEARS_BACK + 1 }, (_, index) => {
+      const year = this.currentFiscalYear - index;
+      return { value: year, label: `${year}-${year + 1}` };
+    });
+  }
+
+  get downloadUrl() {
+    return `/groups/${this.model.id}/declarations?fiscal_year=${this.selectedFiscalYear}`;
+  }
+
+  @action
+  setFiscalYear(event) {
+    this.selectedFiscalYear = Number(event.target.value);
+  }
+
+  @action
+  async download() {
+    this.isDownloading = true;
+    this.downloadFailed = false;
+    try {
+      const response = await this.fetch.fetch(this.downloadUrl);
+      if (!response.ok) {
+        throw new Error(`Download failed with ${response.status}`);
+      }
+      const blob = await response.blob();
+      const year = this.selectedFiscalYear;
+      this.fileSaver.saveFileAs(
+        `${year}-${year + 1}_${this.model.name}_declaraties.zip`,
+        blob,
+        'application/zip'
+      );
+    } catch {
+      this.downloadFailed = true;
+    } finally {
+      this.isDownloading = false;
+    }
+  }
+}
