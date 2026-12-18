@@ -66,8 +66,14 @@ export default class SessionService extends BaseSessionService {
       await user[0].permissions; // Load the permissions
       // Abilities based on group membership (like editing an activity or
       // article of your group) read the current memberships synchronously,
-      // so load them before any route checks access
-      await user[0].memberships;
+      // so load them before any route checks access. The API refuses them
+      // (403) for users who are not in Leden or Oud-leden, such as admin
+      // accounts; those users must still be able to log in.
+      try {
+        await user[0].memberships;
+      } catch (err) {
+        debug(`Could not load the current user's memberships: ${err}`);
+      }
       this.currentUser = user[0];
       Sentry.setUser({ id: this.currentUser?.id });
     }
