@@ -4,6 +4,8 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 const YEARS_BACK = 5;
+// A committee closes its previous year after it ended, like FiscalYear::RECENT_MONTHS in amber-api
+const RECENT_MONTHS = 10;
 
 // The fiscal year runs from 1 August to 31 July, 2025 is 2025-2026
 export function fiscalYearOf(date) {
@@ -11,6 +13,7 @@ export function fiscalYearOf(date) {
 }
 
 export default class DeclarationsDownloadController extends Controller {
+  @service abilities;
   @service fetch;
   @service fileSaver;
 
@@ -33,8 +36,24 @@ export default class DeclarationsDownloadController extends Controller {
     return lateInYear ? this.currentFiscalYear - 1 : this.currentFiscalYear;
   }
 
+  // The treasurer can download older years, a committee only the years that ran in the last 10 months
+  get oldestFiscalYear() {
+    if (this.abilities.can('show all declarations')) {
+      return this.currentFiscalYear - YEARS_BACK;
+    }
+    const { today } = this;
+    return fiscalYearOf(
+      new Date(
+        today.getFullYear(),
+        today.getMonth() - RECENT_MONTHS,
+        today.getDate()
+      )
+    );
+  }
+
   get fiscalYearOptions() {
-    return Array.from({ length: YEARS_BACK + 1 }, (_, index) => {
+    const length = this.currentFiscalYear - this.oldestFiscalYear + 1;
+    return Array.from({ length }, (_, index) => {
       const year = this.currentFiscalYear - index;
       return { value: year, label: `${year}-${year + 1}` };
     });

@@ -3,6 +3,18 @@ import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
 import { fiscalYearOf } from 'amber-ui/controllers/declarations/download';
 
+function setupSession(owner, permissions = []) {
+  owner.register(
+    'service:session',
+    class extends Service {
+      isAuthenticated = true;
+      hasPermission(name) {
+        return permissions.includes(name);
+      }
+    }
+  );
+}
+
 module('Unit | Controller | declarations/download', function (hooks) {
   setupTest(hooks);
 
@@ -11,7 +23,8 @@ module('Unit | Controller | declarations/download', function (hooks) {
     assert.strictEqual(fiscalYearOf(new Date(2026, 7, 1)), 2026);
   });
 
-  test('it offers the current and five previous fiscal years', function (assert) {
+  test('the treasurer can pick the current and five previous fiscal years', function (assert) {
+    setupSession(this.owner, ['declaration.read']);
     const controller = this.owner.lookup('controller:declarations/download');
     controller.today = new Date(2026, 11, 17);
 
@@ -27,6 +40,23 @@ module('Unit | Controller | declarations/download', function (hooks) {
       ]
     );
     assert.strictEqual(controller.defaultFiscalYear, 2026);
+  });
+
+  test('a committee can pick the fiscal years of the last 10 months', function (assert) {
+    setupSession(this.owner);
+    const controller = this.owner.lookup('controller:declarations/download');
+
+    controller.today = new Date(2026, 11, 19);
+    assert.deepEqual(
+      controller.fiscalYearOptions.map((option) => option.value),
+      [2026, 2025]
+    );
+
+    controller.today = new Date(2027, 5, 1);
+    assert.deepEqual(
+      controller.fiscalYearOptions.map((option) => option.value),
+      [2026]
+    );
   });
 
   test('until November it defaults to the previous fiscal year', function (assert) {
