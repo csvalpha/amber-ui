@@ -180,6 +180,101 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
     assert.strictEqual(model.reloads, 0);
   });
 
+  test('book sends the booking number and reloads the declaration', async function (assert) {
+    const requests = [];
+    const { flashes } = setupServices(this.owner, {
+      post: async (url, args) => {
+        requests.push([url, args.body]);
+        return { ok: true };
+      },
+    });
+    const model = declaration('3');
+    const controller = setupController(this.owner, model);
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    await controller.book();
+
+    assert.deepEqual(requests, [
+      // eslint-disable-next-line camelcase -- API parameter name
+      ['/declarations/3/book', { booking_number: '2026-0142' }],
+    ]);
+    assert.strictEqual(model.reloads, 1);
+    assert.strictEqual(controller.bookingNumberInput, null);
+    assert.deepEqual(flashes[0], ['success', 'Declaratie geboekt!']);
+  });
+
+  test('book keeps a number typed while the request was pending', async function (assert) {
+    let resolve;
+    setupServices(this.owner, {
+      post: () => new Promise((done) => (resolve = done)),
+    });
+    const controller = setupController(this.owner, declaration('3'));
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    const booking = controller.book();
+    controller.setBookingNumber({ target: { value: '2026-0143' } });
+    resolve({ ok: true });
+    await booking;
+
+    assert.strictEqual(controller.bookingNumberInput, '2026-0143');
+  });
+
+  test('book keeps the number typed on another declaration', async function (assert) {
+    let resolve;
+    setupServices(this.owner, {
+      post: () => new Promise((done) => (resolve = done)),
+    });
+    const controller = setupController(this.owner, declaration('3'));
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    const booking = controller.book();
+    controller.model = declaration('4');
+    controller.bookingNumberInput = '2026-0142';
+    resolve({ ok: true });
+    await booking;
+
+    assert.strictEqual(controller.bookingNumberInput, '2026-0142');
+  });
+
+  test('book keeps the number when the reload fails', async function (assert) {
+    setupServices(this.owner, { post: async () => ({ ok: true }) });
+    const controller = setupController(
+      this.owner,
+      declaration('3', {
+        reload: async () => {
+          throw new Error('offline');
+        },
+      })
+    );
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    await controller.book();
+
+    assert.strictEqual(controller.bookingNumberValue, '2026-0142');
+  });
+
+  test('book shows the API errors', async function (assert) {
+    setupServices(this.owner, {
+      post: async () => errorResponse('moet ingevuld zijn'),
+    });
+    const controller = setupController(this.owner, declaration('3'));
+
+    await controller.book();
+
+    assert.strictEqual(
+      controller.errorMessage,
+      'Boeken mislukt: moet ingevuld zijn'
+    );
+  });
+
+  test('bookingNumberValue starts with the stored booking number', function (assert) {
+    setupServices(this.owner);
+    const model = { ...declaration('3'), bookingNumber: '2026-0001' };
+    const controller = setupController(this.owner, model);
+
+    assert.strictEqual(controller.bookingNumberValue, '2026-0001');
+  });
+
   test('markManuallyPaid shows the API errors', async function (assert) {
     setupServices(this.owner, {
       post: async () => errorResponse('Al uitbetaald'),

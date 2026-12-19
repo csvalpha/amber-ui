@@ -11,6 +11,57 @@ export default class DeclarationIndexController extends Controller {
 
   @tracked errorMessage = null;
   @tracked missingMandate = false;
+  // What the treasurer typed, until then the stored booking number
+  @tracked bookingNumberInput = null;
+
+  get bookingNumberValue() {
+    return this.bookingNumberInput ?? this.model.bookingNumber ?? '';
+  }
+
+  @action
+  setBookingNumber(event) {
+    this.bookingNumberInput = event.target.value;
+  }
+
+  // Booking is independent of the payment, it does not change the status
+  @action
+  async book() {
+    const declaration = this.model;
+    const isActive = () => this.model === declaration;
+    const bookingNumber = this.bookingNumberValue;
+    // eslint-disable-next-line camelcase -- API parameter name
+    const body = { booking_number: bookingNumber };
+
+    this.errorMessage = null;
+    let response;
+    try {
+      response = await this.fetch.post(`/declarations/${declaration.id}/book`, {
+        body,
+      });
+    } catch {
+      if (isActive()) {
+        this.errorMessage = 'Boeken mislukt, probeer het opnieuw.';
+      }
+      return;
+    }
+
+    if (response.ok) {
+      this.flashNotice.sendSuccess('Declaratie geboekt!');
+      const reloaded = await this.reloadAfterSuccess(declaration);
+      // Until the reload shows the new number, and keep what was typed meanwhile or on another declaration
+      if (reloaded && isActive() && this.bookingNumberValue === bookingNumber) {
+        this.bookingNumberInput = null;
+      }
+      return;
+    }
+
+    const errors = await this.errorsFromResponse(response);
+    if (isActive()) {
+      this.errorMessage = `Boeken mislukt: ${
+        errors.join(', ') || 'er ging iets mis.'
+      }`;
+    }
+  }
 
   get sortedTransactions() {
     return (
@@ -106,10 +157,12 @@ export default class DeclarationIndexController extends Controller {
   async reloadAfterSuccess(declaration) {
     try {
       await declaration.reload();
+      return true;
     } catch {
       this.flashNotice.sendWarning(
         'De declaratie kon niet ververst worden, herlaad de pagina.'
       );
+      return false;
     }
   }
 

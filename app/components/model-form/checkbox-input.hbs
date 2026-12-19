@@ -11,7 +11,7 @@
         required={{@required}}
         disabled={{@disabled}}
       />
-      <label class='form-check-label'>
+      <label class='form-check-label' for={{this.inputIdentifier}}>
         {{@label}}{{if @required ' *'}}
         <FormControlFeedback @errors={{get @model.errors @property}} />
       </label>

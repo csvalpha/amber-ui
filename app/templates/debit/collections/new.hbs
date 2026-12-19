@@ -63,3 +63,36 @@
     </form>
   </div>
 </div>
+{{#if this.outstandingRows.length}}
+  <div class='card mt-3'>
+    <div class='card-header'>
+      <h5 class='mb-0'>Openstaand van vorige incasso</h5>
+    </div>
+    <div class='card-body'>
+      <p class='text-muted'>
+        Deze bedragen vielen bij een vorige incasso boven het plafond. Ze komen
+        automatisch in de nieuwe incasso, bovenop het bestand.
+      </p>
+      <table class='table table-sm mb-0'>
+        <thead>
+          <tr>
+            <th>Lid</th>
+            <th>Openstaand bedrag</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each this.outstandingRows as |row|}}
+            <tr>
+              <td>{{row.user.fullName}}</td>
+              <td>&euro; {{format-number row.amount minimumFractionDigits=2 maximumFractionDigits=2}}</td>
+            </tr>
+          {{/each}}
+          <tr>
+            <td><b>Totaal</b></td>
+            <td><b>&euro; {{format-number this.outstandingTotal minimumFractionDigits=2 maximumFractionDigits=2}}</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+{{/if}}

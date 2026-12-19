@@ -56,6 +56,15 @@ export default class Declaration extends Ability {
     return this.canToggleNextCollection;
   }
 
+  // Like DeclarationPolicy#book?: once approved, also when (partially) paid
+  get canBook() {
+    return (
+      this.isTreasurer('update') &&
+      Boolean(this.model.approvedAt) &&
+      this.model.status !== 'rejected'
+    );
+  }
+
   isTreasurer(action) {
     return this.session.hasPermission(`declaration.${action}`);
   }
