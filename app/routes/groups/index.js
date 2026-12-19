@@ -1,4 +1,5 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
+import { compareByRomanOrdinal } from 'amber-ui/utils/roman-numerals';
 
 export default class GroupsIndexRoute extends AuthenticatedRoute {
   queryParams = {
@@ -37,7 +38,12 @@ export default class GroupsIndexRoute extends AuthenticatedRoute {
     return this.abilities.can('show groups');
   }
 
-  model(params) {
+  async model(params) {
+    const sortBoardsByNumber =
+      !params.search &&
+      params.selectedGroupKind === 'bestuur' &&
+      ['name', '-name'].includes(params.sort);
+
     if (!params.filter) {
       params.filter = {};
     }
@@ -60,6 +66,16 @@ export default class GroupsIndexRoute extends AuthenticatedRoute {
     delete params.showAdministrative;
     delete params.showInactive;
     delete params.search;
-    return this.store.query('group', params);
+    const groups = await this.store.query('group', params);
+    if (!sortBoardsByNumber) {
+      return groups;
+    }
+
+    // Board names hold a roman numeral ('XLe bestuur' is older than
+    // 'XLIIIe bestuur'), which the API sorts alphabetically
+    const sorted = groups
+      .slice()
+      .sort((a, b) => compareByRomanOrdinal(a.name, b.name));
+    return params.sort === '-name' ? sorted.reverse() : sorted;
   }
 }
