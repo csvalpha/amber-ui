@@ -5,7 +5,7 @@ export default class ThreadsIndexController extends FilterableAndSortableControl
   @tracked sortedAttribute = 'updated_at';
   @tracked sortedAscending = false;
 
-  queryParams = ['search', 'sort'];
+  queryParams = ['search', 'sort', 'page'];
 
   routeOnEnter = 'forum.categories.category.threads.thread';
   sortableAttributes = [
