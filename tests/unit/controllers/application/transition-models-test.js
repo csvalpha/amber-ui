@@ -86,11 +86,13 @@ module('Unit | Controller | transition models of subclasses', function (hooks) {
   });
 
   test('destroy controllers without a model getter redirect without a model', function (assert) {
-    const controller = this.owner.lookup('controller:users/user/destroy');
+    const controller = this.owner.lookup(
+      'controller:vacancies/vacancy/destroy'
+    );
     controller.destroyed = true;
 
     controller.modelSaveUtil.onSuccess();
 
-    assert.deepEqual(this.router.calls, [['replaceWith', 'users']]);
+    assert.deepEqual(this.router.calls, [['replaceWith', 'vacancies']]);
   });
 });
