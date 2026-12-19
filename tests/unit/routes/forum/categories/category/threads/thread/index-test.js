@@ -13,17 +13,21 @@ module(
       assert.ok(route);
     });
 
-    test('it redirects with the router service', function (assert) {
+    test('it redirects to the last page with the router service', function (assert) {
       const route = this.owner.lookup(
         'route:forum/categories/category/threads/thread/index'
       );
       const calls = [];
       route.router = { transitionTo: (...args) => calls.push(args) };
+      route.modelFor = () => ({ amountOfPosts: 21 });
 
       route.beforeModel();
 
       assert.deepEqual(calls, [
-        ['forum.categories.category.threads.thread.posts'],
+        [
+          'forum.categories.category.threads.thread.posts',
+          { queryParams: { page: 3 } },
+        ],
       ]);
     });
   }
