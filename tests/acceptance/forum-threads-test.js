@@ -46,6 +46,15 @@ module('Acceptance | forum threads', function (hooks) {
     assert.deepEqual(this.requestedPages, [1, 2]);
   });
 
+  test('the category appears once in the breadcrumbs', async function (assert) {
+    await visit('/forum/categories/1/threads');
+
+    const items = [...document.querySelectorAll('.breadcrumb-item')].filter(
+      (item) => item.textContent.trim() === 'Algemeen'
+    );
+    assert.strictEqual(items.length, 1);
+  });
+
   test('the page actions link to the selected category', async function (assert) {
     await visit('/forum/categories/1/threads');
 

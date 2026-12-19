@@ -1,10 +1,6 @@
 import { AuthenticatedRoute } from 'amber-ui/routes/application/application';
 
 export default class ThreadsIndexRoute extends AuthenticatedRoute {
-  get breadcrumb() {
-    return { title: this.controller.model.category.name };
-  }
-
   get pageActions() {
     return [
       {
