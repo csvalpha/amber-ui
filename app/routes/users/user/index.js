@@ -18,6 +18,13 @@ export default class UserIndexRoute extends AuthenticatedRoute {
         linkArgument: user,
         canAccess: this.abilities.can('resend activation code of user', user),
       },
+      {
+        link: 'users.user.archive',
+        title: 'Archiveren',
+        icon: 'box-archive',
+        linkArgument: user,
+        canAccess: this.abilities.can('archive user', user),
+      },
     ];
   }
 
