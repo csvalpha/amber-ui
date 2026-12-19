@@ -236,6 +236,23 @@ module('Unit | Controller | declarations/declaration/index', function (hooks) {
     assert.strictEqual(controller.bookingNumberInput, '2026-0142');
   });
 
+  test('book keeps the number when the reload fails', async function (assert) {
+    setupServices(this.owner, { post: async () => ({ ok: true }) });
+    const controller = setupController(
+      this.owner,
+      declaration('3', {
+        reload: async () => {
+          throw new Error('offline');
+        },
+      })
+    );
+
+    controller.setBookingNumber({ target: { value: '2026-0142' } });
+    await controller.book();
+
+    assert.strictEqual(controller.bookingNumberValue, '2026-0142');
+  });
+
   test('book shows the API errors', async function (assert) {
     setupServices(this.owner, {
       post: async () => errorResponse('moet ingevuld zijn'),

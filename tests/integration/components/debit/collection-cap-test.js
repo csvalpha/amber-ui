@@ -88,6 +88,18 @@ module('Integration | Component | debit/collection-cap', function (hooks) {
     assert.dom('.alert-info').includesText('€ 300,00');
   });
 
+  test('it does not save an empty cap', async function (assert) {
+    this.collection = collection();
+    await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
+
+    await fillIn('#collection-cap', '');
+    await click('.btn-primary');
+
+    assert.deepEqual(this.collection.saved, []);
+    assert.strictEqual(this.collection.maxUserAmount, 200);
+    assert.dom('.alert-danger').includesText('tussen € 0,01 en € 200');
+  });
+
   test('typing another cap hides the suggestion', async function (assert) {
     this.collection = collection({ sepaFileCount: 2 });
     await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
@@ -161,7 +173,7 @@ module('Integration | Component | debit/collection-cap', function (hooks) {
     });
     await render(hbs`<Debit::CollectionCap @collection={{this.collection}} />`);
 
-    await fillIn('#collection-cap', '250');
+    await fillIn('#collection-cap', '150');
     await click('.btn-primary');
 
     assert

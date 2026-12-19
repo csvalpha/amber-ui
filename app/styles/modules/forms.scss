@@ -91,6 +91,11 @@ legend {
     }
   }
 
+  // The white ring is invisible on the white mobile search panel
+  .mobile-filter-expanded .filter-bar .input-group:focus-within {
+    box-shadow: 0 0 0 0.2rem rgba($brand-primary, 0.5);
+  }
+
   .input-group button {
     border: 0;
     background-color: tint-color($brand-primary, 50%); /* stylelint-disable-line function-no-unknown */

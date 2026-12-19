@@ -46,12 +46,12 @@ export default class DeclarationIndexController extends Controller {
     }
 
     if (response.ok) {
-      // Keep what the treasurer typed while the request was pending, or on another declaration
-      if (isActive() && this.bookingNumberValue === bookingNumber) {
+      this.flashNotice.sendSuccess('Declaratie geboekt!');
+      const reloaded = await this.reloadAfterSuccess(declaration);
+      // Until the reload shows the new number, and keep what was typed meanwhile or on another declaration
+      if (reloaded && isActive() && this.bookingNumberValue === bookingNumber) {
         this.bookingNumberInput = null;
       }
-      this.flashNotice.sendSuccess('Declaratie geboekt!');
-      await this.reloadAfterSuccess(declaration);
       return;
     }
 
@@ -157,10 +157,12 @@ export default class DeclarationIndexController extends Controller {
   async reloadAfterSuccess(declaration) {
     try {
       await declaration.reload();
+      return true;
     } catch {
       this.flashNotice.sendWarning(
         'De declaratie kon niet ververst worden, herlaad de pagina.'
       );
+      return false;
     }
   }
 

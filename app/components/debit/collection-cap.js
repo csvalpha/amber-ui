@@ -65,9 +65,15 @@ export default class CollectionCap extends Component {
   @action
   async save() {
     const { collection } = this.args;
+    const cap = Number(this.cap);
+    // An empty input would be 0, which the API rejects after the model already changed
+    if (this.cap === '' || !Number.isFinite(cap) || cap <= 0 || cap > 200) {
+      this.errors = ['Het plafond moet tussen € 0,01 en € 200 liggen'];
+      return;
+    }
     this.isBusy = true;
     this.errors = null;
-    collection.maxUserAmount = Number(this.cap);
+    collection.maxUserAmount = cap;
     try {
       // The response has the totals for the new cap
       await collection.save();
