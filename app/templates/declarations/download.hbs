@@ -6,8 +6,8 @@
       </div>
       <div class='card-body'>
         <p>
-          Download de declaraties van een commissie in een boekjaar,
-          bijvoorbeeld voor de eindafrekening. Je krijgt een zip met per
+          Download de declaraties van een commissie, bijvoorbeeld voor de
+          eindafrekening. Je krijgt een zip met per
           declaratie een PDF met de gegevens en de bon. De bestanden zijn
           genummerd op aankoopdatum en hebben de datum, voornaam en het bedrag in
           de naam. In
@@ -40,28 +40,36 @@
             </div>
           </div>
 
-          <div class='row mb-3'>
-            <label class='col-sm-2 col-form-label form-label' for='declarations-download-fiscal-year'>
-              Boekjaar
-            </label>
-            <div class='col-sm-4'>
-              <select
-                id='declarations-download-fiscal-year'
-                class='form-select'
-                data-test-fiscal-year
-                {{on 'change' this.setFiscalYear}}
-              >
-                {{#each this.fiscalYearOptions as |fiscalYear|}}
-                  <option
-                    value={{fiscalYear.value}}
-                    selected={{eq fiscalYear.value this.selectedFiscalYear}}
-                  >
-                    {{fiscalYear.label}}
-                  </option>
-                {{/each}}
-              </select>
+          {{#if this.canPickFiscalYear}}
+            <div class='row mb-3'>
+              <label class='col-sm-2 col-form-label form-label' for='declarations-download-fiscal-year'>
+                Boekjaar
+              </label>
+              <div class='col-sm-4'>
+                <select
+                  id='declarations-download-fiscal-year'
+                  class='form-select'
+                  data-test-fiscal-year
+                  {{on 'change' this.setFiscalYear}}
+                >
+                  {{#each this.fiscalYearOptions as |fiscalYear|}}
+                    <option
+                      value={{fiscalYear.value}}
+                      selected={{eq fiscalYear.value this.selectedFiscalYear}}
+                    >
+                      {{fiscalYear.label}}
+                    </option>
+                  {{/each}}
+                </select>
+              </div>
             </div>
-          </div>
+          {{else}}
+            <p data-test-recent-months>
+              Je krijgt de declaraties met een aankoopdatum in de afgelopen
+              {{this.recentMonths}}
+              maanden.
+            </p>
+          {{/if}}
 
           {{#if this.downloadFailed}}
             <div class='alert alert-danger' data-test-download-failed>

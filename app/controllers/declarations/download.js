@@ -4,8 +4,8 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 const YEARS_BACK = 5;
-// A committee closes its previous year after it ended, like FiscalYear::RECENT_MONTHS in amber-api
-const RECENT_MONTHS = 10;
+// Committee members get the declarations of the last months, like GroupDeclarationsZip::RECENT_MONTHS in amber-api
+export const RECENT_MONTHS = 10;
 
 // The fiscal year runs from 1 August to 31 July, 2025 is 2025-2026
 export function fiscalYearOf(date) {
@@ -36,24 +36,15 @@ export default class DeclarationsDownloadController extends Controller {
     return lateInYear ? this.currentFiscalYear - 1 : this.currentFiscalYear;
   }
 
-  // The treasurer can download older years, a committee only the years that ran in the last 10 months
-  get oldestFiscalYear() {
-    if (this.abilities.can('show all declarations')) {
-      return this.currentFiscalYear - YEARS_BACK;
-    }
-    const { today } = this;
-    return fiscalYearOf(
-      new Date(
-        today.getFullYear(),
-        today.getMonth() - RECENT_MONTHS,
-        today.getDate()
-      )
-    );
+  // Only the treasurer picks a fiscal year, committee members always get the last RECENT_MONTHS months
+  recentMonths = RECENT_MONTHS;
+
+  get canPickFiscalYear() {
+    return this.abilities.can('show all declarations');
   }
 
   get fiscalYearOptions() {
-    const length = this.currentFiscalYear - this.oldestFiscalYear + 1;
-    return Array.from({ length }, (_, index) => {
+    return Array.from({ length: YEARS_BACK + 1 }, (_, index) => {
       const year = this.currentFiscalYear - index;
       return { value: year, label: `${year}-${year + 1}` };
     });
@@ -67,7 +58,25 @@ export default class DeclarationsDownloadController extends Controller {
   }
 
   get downloadUrl() {
-    return `/groups/${this.selectedGroup.id}/declarations?fiscal_year=${this.selectedFiscalYear}`;
+    const url = `/groups/${this.selectedGroup.id}/declarations`;
+    return this.canPickFiscalYear
+      ? `${url}?fiscal_year=${this.selectedFiscalYear}`
+      : url;
+  }
+
+  // Like the name amber-api gives it (the UI can not read Content-Disposition)
+  get filenamePrefix() {
+    if (this.canPickFiscalYear) {
+      const year = this.selectedFiscalYear;
+      return `${year}-${year + 1}`;
+    }
+    const { today } = this;
+    const date = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0'),
+    ].join('-');
+    return `laatste-${RECENT_MONTHS}-maanden_${date}`;
   }
 
   @action
@@ -83,7 +92,7 @@ export default class DeclarationsDownloadController extends Controller {
   @action
   async download() {
     // The year can be changed while the download is pending
-    const year = this.selectedFiscalYear;
+    const prefix = this.filenamePrefix;
     const { name } = this.selectedGroup;
     const url = this.downloadUrl;
     this.isDownloading = true;
@@ -95,7 +104,7 @@ export default class DeclarationsDownloadController extends Controller {
       }
       const blob = await response.blob();
       this.fileSaver.saveFileAs(
-        `${year}-${year + 1}_${name}_declaraties.zip`,
+        `${prefix}_${name}_declaraties.zip`,
         blob,
         'application/zip'
       );

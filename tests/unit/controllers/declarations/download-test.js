@@ -42,21 +42,40 @@ module('Unit | Controller | declarations/download', function (hooks) {
     assert.strictEqual(controller.defaultFiscalYear, 2026);
   });
 
-  test('a committee can pick the fiscal years of the last 10 months', function (assert) {
+  test('a committee member gets the last 10 months without picking a year', async function (assert) {
     setupSession(this.owner);
+    const saved = [];
+    this.owner.register(
+      'service:fetch',
+      class extends Service {
+        fetch(url) {
+          saved.push(url);
+          return Promise.resolve({
+            ok: true,
+            blob: () => Promise.resolve('zip'),
+          });
+        }
+      }
+    );
+    this.owner.register(
+      'service:file-saver',
+      class extends Service {
+        saveFileAs(filename) {
+          saved.push(filename);
+        }
+      }
+    );
     const controller = this.owner.lookup('controller:declarations/download');
+    controller.today = new Date(2026, 11, 9);
+    controller.model = [{ id: '7', name: 'Barcie' }];
 
-    controller.today = new Date(2026, 11, 19);
-    assert.deepEqual(
-      controller.fiscalYearOptions.map((option) => option.value),
-      [2026, 2025]
-    );
+    assert.false(controller.canPickFiscalYear);
+    await controller.download();
 
-    controller.today = new Date(2027, 5, 1);
-    assert.deepEqual(
-      controller.fiscalYearOptions.map((option) => option.value),
-      [2026]
-    );
+    assert.deepEqual(saved, [
+      '/groups/7/declarations',
+      'laatste-10-maanden_2026-12-09_Barcie_declaraties.zip',
+    ]);
   });
 
   test('until November it defaults to the previous fiscal year', function (assert) {
@@ -67,6 +86,7 @@ module('Unit | Controller | declarations/download', function (hooks) {
   });
 
   test('it downloads the zip of the selected fiscal year', async function (assert) {
+    setupSession(this.owner, ['declaration.read']);
     const saved = [];
     this.owner.register(
       'service:fetch',
@@ -103,6 +123,7 @@ module('Unit | Controller | declarations/download', function (hooks) {
   });
 
   test('it names the zip after the year the download started with', async function (assert) {
+    setupSession(this.owner, ['declaration.read']);
     let resolve;
     const saved = [];
     this.owner.register(
@@ -134,6 +155,7 @@ module('Unit | Controller | declarations/download', function (hooks) {
   });
 
   test('it downloads the zip of the selected committee', async function (assert) {
+    setupSession(this.owner, ['declaration.read']);
     const saved = [];
     this.owner.register(
       'service:fetch',
