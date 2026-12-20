@@ -18,6 +18,29 @@ module('Unit | Model | declaration', function (hooks) {
     assert.strictEqual(declaration.statusLabel, 'Gedeeltelijk uitbetaald');
   });
 
+  test('statusLabel for a declaration paid by Alpha', function (assert) {
+    run(() => declaration.setProperties({ status: 'paid', paidByAlpha: true }));
+    assert.strictEqual(declaration.statusLabel, 'Betaald door Alpha');
+
+    run(() => declaration.setProperties({ status: 'pending' }));
+    assert.strictEqual(declaration.statusLabel, 'In behandeling');
+
+    run(() =>
+      declaration.setProperties({ status: 'paid', paidByAlpha: false })
+    );
+    assert.strictEqual(declaration.statusLabel, 'Uitbetaald');
+  });
+
+  test('hasPayout only for an approved declaration not paid by Alpha', function (assert) {
+    assert.false(declaration.hasPayout);
+
+    run(() => declaration.setProperties({ approvedAt: new Date() }));
+    assert.true(declaration.hasPayout);
+
+    run(() => declaration.setProperties({ paidByAlpha: true }));
+    assert.false(declaration.hasPayout);
+  });
+
   test('isSettleable', function (assert) {
     run(() => declaration.setProperties({ status: 'approved' }));
     assert.true(declaration.isSettleable);

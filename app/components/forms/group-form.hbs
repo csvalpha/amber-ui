@@ -48,6 +48,12 @@
         @label='Administratieve groep'
         @disabled={{not (can 'edit protected fields of groups')}}
       />
+      <ModelForm::CheckboxInput
+        @model={{@model}}
+        @property='declarationsAllowed'
+        @label='Kan gekozen worden bij declaraties'
+        @disabled={{not (can 'edit protected fields of groups')}}
+      />
     </div>
 
     <div class='card-footer'>

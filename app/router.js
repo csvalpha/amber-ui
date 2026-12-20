@@ -64,6 +64,7 @@ Router.map(function () {
 
   this.route('declarations', function () {
     this.route('new');
+    this.route('download');
 
     this.route('declaration', { path: ':id' }, function () {
       this.route('edit');

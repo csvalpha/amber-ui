@@ -4,6 +4,7 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
 export default class CollectionIndexController extends Controller {
+  @service abilities;
   @service router;
   @service fetch;
   @service flashNotice;
@@ -11,9 +12,30 @@ export default class CollectionIndexController extends Controller {
   @tracked finalizeErrors = null;
   @tracked isFinalizing = false;
 
+  // The treasurer gets everyone's credits, a member only their own (amber-api#668)
+  get showPendingCredits() {
+    return (
+      this.abilities.can('finalize debit/collection', this.model) ||
+      Boolean(this.model.pendingDeclarationCredits?.length)
+    );
+  }
+
+  // The credits with the member they are for, taken from the transactions on this collection:
+  // a member only gets a credit when they have something to pay on it
+  // What each declaration does to the incasso: a declaration is taken off (minus),
+  // a negative declaration is what the member owes Alpha and is added (plus)
+  get pendingCredits() {
+    return (this.model.pendingDeclarationCredits ?? []).map((credit) => ({
+      ...credit,
+      lineAmount: -Number(credit.amount),
+    }));
+  }
+
   get pendingCreditsTotal() {
-    const credits = this.model.pendingDeclarationCredits || [];
-    return credits.reduce((total, credit) => total + Number(credit.amount), 0);
+    return this.pendingCredits.reduce(
+      (total, credit) => total + credit.lineAmount,
+      0
+    );
   }
 
   // Settles the pending declarations on this collection and locks it, then downloads the SEPA file
@@ -104,7 +126,10 @@ export default class CollectionIndexController extends Controller {
         transactions.push(transactionGroup);
       }
       transactionGroup.transactions.push(transaction);
-      transactionGroup.totalTransactionAmount += transaction.get('amount');
+      // An amount typed in the edit form is a string until the transaction is saved
+      transactionGroup.totalTransactionAmount += Number(
+        transaction.get('amount')
+      );
     });
     transactions.forEach((transactionGroup) => {
       transactionGroup.totalTransactionAmount =
