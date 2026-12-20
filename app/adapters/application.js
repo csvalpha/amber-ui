@@ -46,10 +46,14 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
       if (this.session.accessToken === accessToken) {
         try {
           await this.session.refreshAccessToken();
-        } catch {
-          // The login can not be renewed (e.g. the refresh token was revoked),
-          // so log out and let the user log in again.
-          await this.session.invalidate();
+        } catch (refreshError) {
+          // When the API refuses the refresh token (e.g. it was revoked), the
+          // login can not be renewed, so log out to let the user log in
+          // again. After a network or server error the next request tries
+          // again.
+          if (refreshError.isTerminal) {
+            await this.session.invalidate();
+          }
           throw error;
         }
       }

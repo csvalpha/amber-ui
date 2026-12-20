@@ -42,7 +42,7 @@ module('Unit | Adapter | application', function (hooks) {
     const requests = [];
     refuseExpiredToken(this.server, requests);
     this.session.refreshAccessToken = async () => {
-      throw new Error('invalid_grant');
+      throw Object.assign(new Error('invalid_grant'), { isTerminal: true });
     };
     this.session.invalidate = async () => assert.step('invalidate');
 
@@ -51,6 +51,22 @@ module('Unit | Adapter | application', function (hooks) {
     );
 
     assert.verifySteps(['invalidate']);
+    assert.deepEqual(requests, ['Bearer expired']);
+  });
+
+  test('a 401 keeps the session when refreshing fails for another reason', async function (assert) {
+    const requests = [];
+    refuseExpiredToken(this.server, requests);
+    this.session.refreshAccessToken = async () => {
+      throw Object.assign(new Error('offline'), { isTerminal: false });
+    };
+    this.session.invalidate = async () => assert.step('invalidate');
+
+    await assert.rejects(
+      this.owner.lookup('service:store').findRecord('user', 1)
+    );
+
+    assert.verifySteps([]);
     assert.deepEqual(requests, ['Bearer expired']);
   });
 });
