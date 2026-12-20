@@ -18,7 +18,8 @@ const LegacyStore = useLegacyStore({
 });
 
 export default class StoreService extends LegacyStore {
-  perPage = 10;
+  // Lists without their own perPage; the API allows at most 50
+  perPage = 25;
 
   async queryPaged(modelName, params) {
     let result = await this.query(modelName, this.processParams(params));
