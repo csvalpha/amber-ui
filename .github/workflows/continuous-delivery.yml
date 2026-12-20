@@ -85,11 +85,11 @@ jobs:
           fi
 
       - name: Checkout code
-        if: fromJSON(needs.metadata.outputs.has_diff)
+        if: fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run merge
-        if: fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff
+        if: fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff
         uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # v1.4.0
         with:
           type: now
@@ -99,7 +99,7 @@ jobs:
 
       - name: Get merge commit SHA
         id: get_sha
-        if: fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff
+        if: fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff
         run: |
           git fetch origin master
           echo 'sha='"$(git rev-parse origin/master)" >> "$GITHUB_OUTPUT"
@@ -107,7 +107,7 @@ jobs:
   continuous_integration:
     name: Continuous Integration
     needs: [metadata, merge]
-    if: fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff
+    if: fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff
     uses: ./.github/workflows/continuous-integration.yml
     with:
       sha: ${{ needs.merge.outputs.sha }}
@@ -117,7 +117,7 @@ jobs:
   publish_image:
     name: Publish Image
     needs: [metadata, merge]
-    if: fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff
+    if: fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff
     uses: ./.github/workflows/publish-image.yml
     with:
       sha: ${{ needs.merge.outputs.sha }}
@@ -130,8 +130,8 @@ jobs:
     needs: [metadata, merge, continuous_integration, publish_image]
     if: |
       (github.ref_name == 'staging' || github.ref_name == 'master') && ((github.ref_name == 'master' &&
-      inputs.merge && (fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff) && success()) ||
-      ((!inputs.merge || !(fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff)) && !cancelled()))
+      inputs.merge && (fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff) && success()) ||
+      ((!inputs.merge || !(fromJSON(needs.metadata.outputs.has_diff) || inputs.ignore_metadata_diff)) && !cancelled()))
     steps:
       - name: Get environment URL
         id: get_url
