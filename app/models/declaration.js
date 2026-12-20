@@ -38,6 +38,13 @@ export default class Declaration extends Model {
   // Paid outside of a collection by the treasurer, e.g. by bank transfer
   @attr('number') manuallyPaidAmount;
   @attr('date') manuallyPaidAt;
+  // The member's own explanation
+  @attr remarks;
+  // Paid with Alpha's money or card: nothing to pay back, approving it settles it right away
+  @attr('boolean', { defaultValue: false }) paidByAlpha;
+  // Booked in the accounts by the treasurer, independent of the payment (only sent to the treasurer)
+  @attr bookingNumber;
+  @attr('date') bookedAt;
   @attr('date') createdAt;
   @attr('date') updatedAt;
 
@@ -45,10 +52,16 @@ export default class Declaration extends Model {
   @belongsTo('user', { async: true, inverse: null }) user;
   @belongsTo('user', { async: true, inverse: null }) approvedBy;
   @belongsTo('user', { async: true, inverse: null }) manuallyPaidBy;
+  @belongsTo('user', { async: true, inverse: null }) bookedBy;
+  // The committee the costs are for, only groups that allow declarations
+  @belongsTo('group', { async: true, inverse: null }) group;
   @hasMany('debit/transaction', { async: true, inverse: 'declaration' })
   transactions;
 
   get statusLabel() {
+    if (this.paidByAlpha && this.status === 'paid') {
+      return 'Betaald door Alpha';
+    }
     return STATUS_LABELS[this.status];
   }
 
@@ -70,6 +83,11 @@ export default class Declaration extends Model {
 
   get isSettleable() {
     return this.isApproved || this.isPartiallyPaid;
+  }
+
+  // Paid by Alpha means nothing is paid back to the member, so there is no payout to show
+  get hasPayout() {
+    return Boolean(this.approvedAt) && !this.paidByAlpha;
   }
 
   get hasPdf() {

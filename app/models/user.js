@@ -70,6 +70,8 @@ export default class User extends Model {
   @attr('date') updatedAt;
   @attr sidekiqAccess;
   @attr setupComplete;
+  // What was above the cap of a previous collection and is not collected yet (only for yourself and the treasurer)
+  @attr('number') outstandingAmount;
 
   // Avatar
   @attr avatar;

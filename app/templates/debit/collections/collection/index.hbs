@@ -9,7 +9,14 @@
     {{moment-format @model.finalizedAt 'DD-MM-YYYY HH:mm'}}. Verrekende
     declaraties staan als negatieve regels bij de leden.
   </div>
-{{else if (can 'finalize debit/collection' @model)}}
+{{else}}
+  {{! maxUserAmount is only there once amber-api#672 is live }}
+  {{#if (and (can 'edit debit/collection' @model) @model.maxUserAmount)}}
+    <Debit::CollectionCap @collection={{@model}} />
+  {{/if}}
+{{/if}}
+
+{{#if (and (not @model.isFinalized) this.showPendingCredits)}}
   <div class='card mb-3'>
     <div class='card-header'>
       <h5 class='mb-0'>Te verrekenen declaraties (voorlopig)</h5>
@@ -17,31 +24,45 @@
     <div class='card-body'>
       {{#if @model.pendingDeclarationCredits.length}}
         <p class='text-muted'>
-          Deze goedgekeurde declaraties worden verrekend zodra je de incasso
-          definitief maakt. Per lid wordt maximaal het incassobedrag verrekend,
-          de rest schuift door naar de volgende incasso.
+          {{#if (can 'finalize debit/collection' @model)}}
+            Deze goedgekeurde declaraties worden verrekend zodra je de incasso
+            definitief maakt. Per lid wordt maximaal het incassobedrag verrekend,
+            de rest schuift door naar de volgende incasso.
+          {{else}}
+            Deze goedgekeurde declaraties van jou worden met deze incasso
+            verrekend zodra de penningmeester hem definitief maakt.
+          {{/if}}
         </p>
         <table class='table table-sm'>
           <thead>
             <tr>
+              {{#if (can 'show debit/transactions')}}
+                <th>Lid</th>
+              {{/if}}
               <th>Declaratie</th>
               <th>Te verrekenen</th>
             </tr>
           </thead>
           <tbody>
-            {{#each @model.pendingDeclarationCredits as |credit|}}
+            {{#each this.pendingCredits as |credit|}}
               <tr>
+                {{#if (can 'show debit/transactions')}}
+                  <td>{{credit.user_name}}</td>
+                {{/if}}
                 <td>
                   <LinkTo @route='declarations.declaration' @model={{credit.declaration_id}}>
                     {{credit.description}}
                   </LinkTo>
                 </td>
-                <td>&euro; -{{format-number credit.amount minimumFractionDigits=2 maximumFractionDigits=2}}</td>
+                <td>&euro; {{format-number credit.lineAmount minimumFractionDigits=2 maximumFractionDigits=2}}</td>
               </tr>
             {{/each}}
             <tr>
+              {{#if (can 'show debit/transactions')}}
+                <td></td>
+              {{/if}}
               <td><b>Totaal</b></td>
-              <td><b>&euro; -{{format-number this.pendingCreditsTotal minimumFractionDigits=2 maximumFractionDigits=2}}</b></td>
+              <td><b>&euro; {{format-number this.pendingCreditsTotal minimumFractionDigits=2 maximumFractionDigits=2}}</b></td>
             </tr>
           </tbody>
         </table>
@@ -53,26 +74,28 @@
         </p>
       {{/if}}
 
-      {{#if this.finalizeErrors}}
-        <div class='alert alert-danger'>
-          Definitief maken is mislukt:
-          <ul class='mb-0'>
-            {{#each this.finalizeErrors as |error|}}
-              <li>{{error.title}}</li>
-            {{/each}}
-          </ul>
-        </div>
-      {{/if}}
+      {{#if (can 'finalize debit/collection' @model)}}
+        {{#if this.finalizeErrors}}
+          <div class='alert alert-danger'>
+            Definitief maken is mislukt:
+            <ul class='mb-0'>
+              {{#each this.finalizeErrors as |error|}}
+                <li>{{error.title}}</li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
 
-      <button
-        type='button'
-        class='btn btn-primary'
-        disabled={{this.isFinalizing}}
-        {{on 'click' this.finalize}}
-      >
-        <FaIcon @icon='lock' />
-        Definitief maken &amp; SEPA downloaden
-      </button>
+        <button
+          type='button'
+          class='btn btn-primary'
+          disabled={{this.isFinalizing}}
+          {{on 'click' this.finalize}}
+        >
+          <FaIcon @icon='lock' />
+          Definitief maken &amp; SEPA downloaden
+        </button>
+      {{/if}}
     </div>
   </div>
 {{/if}}

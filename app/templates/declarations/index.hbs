@@ -10,34 +10,69 @@
       @sortedAscending={{this.sortedAscending}}
       @setSortedAscending={{this.setSortedAscending}}
       @enter={{this.selectFirstItem}}
-    />
-    {{#if (can 'show all declarations')}}
-      <div class='col-12 col-md-auto'>
-        <select
-          class='form-select'
-          aria-label='Status'
-          {{on 'change' this.setStatus}}
-        >
-          <option value='' selected={{eq this.status null}}>Alle statussen</option>
-          {{#each this.statusOptions as |statusOption|}}
-            <option value={{statusOption.value}} selected={{eq this.status statusOption.value}}>
+    >
+      {{#if (can 'show all declarations')}}
+        <hr class='my-2' />
+        <div class='text-muted text-bold'>Status</div>
+        <div class='form-check'>
+          <input
+            id='declaration-status-all'
+            class='form-check-input'
+            type='radio'
+            name='declaration-status'
+            value=''
+            checked={{eq this.status null}}
+            {{on 'change' this.setStatus}}
+          />
+          <label class='form-check-label' for='declaration-status-all'>Alle statussen</label>
+        </div>
+        {{#each this.statusOptions as |statusOption|}}
+          <div class='form-check'>
+            <input
+              id='declaration-status-{{statusOption.value}}'
+              class='form-check-input'
+              type='radio'
+              name='declaration-status'
+              value={{statusOption.value}}
+              checked={{eq this.status statusOption.value}}
+              {{on 'change' this.setStatus}}
+            />
+            <label class='form-check-label' for='declaration-status-{{statusOption.value}}'>
               {{statusOption.label}}
-            </option>
-          {{/each}}
-        </select>
-      </div>
-    {{/if}}
+            </label>
+          </div>
+        {{/each}}
+
+        <hr class='my-2' />
+        <div class='form-check'>
+          <input
+            id='declarations-not-booked-check'
+            class='form-check-input'
+            type='checkbox'
+            checked={{this.notBooked}}
+            data-test-not-booked-filter
+            {{on 'change' this.setNotBooked}}
+          />
+          <label class='form-check-label' for='declarations-not-booked-check'>
+            Niet geboekt
+          </label>
+        </div>
+      {{/if}}
+    </FilterBar>
   </PageActionsButtons>
 {{/in-element}}
 
 <div class='card'>
   <div class='row rtable-row header d-none d-md-flex'>
     <span class='col-2'> Aankoopdatum </span>
-    <span class='col-3'> Omschrijving </span>
+    <span class='{{if (can "show all declarations") "col-2" "col-3"}}'> Omschrijving </span>
     <span class='col-2'> Lid </span>
-    <span class='col-2'> Bedrag </span>
-    <span class='col-1'> Open </span>
+    <span class='col-2'> Commissie </span>
+    <span class='col-1'> Bedrag </span>
     <span class='col-2'> Status </span>
+    {{#if (can 'show all declarations')}}
+      <span class='col-1 text-nowrap'> Geboekt </span>
+    {{/if}}
   </div>
 
   {{#each this.model as |declaration|}}
@@ -47,20 +82,20 @@
           <span class='d-inline d-md-none text-muted'> Aankoopdatum: </span>
           {{moment-format declaration.purchaseDate 'DD-MM-YYYY'}}
         </span>
-        <span class='col-12 col-md-3 rtable-item'>
+        <span class='col-12 {{if (can "show all declarations") "col-md-2" "col-md-3"}} rtable-item'>
           <b>{{declaration.description}}</b>
         </span>
         <span class='col-12 col-md-2 rtable-item'>
           <span class='d-inline d-md-none text-muted'> Lid: </span>
           {{declaration.user.fullName}}
         </span>
-        <span class='col-6 col-md-2 rtable-item'>
+        <span class='col-12 col-md-2 rtable-item' data-test-group-column>
+          <span class='d-inline d-md-none text-muted'> Commissie: </span>
+          {{or declaration.group.name '–'}}
+        </span>
+        <span class='col-12 col-md-1 rtable-item'>
           <span class='d-inline d-md-none text-muted'> Bedrag: </span>
           &euro; {{format-number declaration.amount minimumFractionDigits=2 maximumFractionDigits=2}}
-        </span>
-        <span class='col-6 col-md-1 rtable-item'>
-          <span class='d-inline d-md-none text-muted'> Open: </span>
-          &euro; {{format-number declaration.openAmount minimumFractionDigits=2 maximumFractionDigits=2}}
         </span>
         <span class='col-12 col-md-2 rtable-item'>
           <span class='badge {{declaration.statusClass}}'>{{declaration.statusLabel}}</span>
@@ -70,6 +105,18 @@
             </span>
           {{/if}}
         </span>
+        {{#if (can 'show all declarations')}}
+          <span class='col-12 col-md-1 rtable-item' data-test-booked-column>
+            <span class='d-inline d-md-none text-muted'> Geboekt: </span>
+            {{#if declaration.bookedAt}}
+              <span title='Geboekt op {{moment-format declaration.bookedAt "DD-MM-YYYY"}}'>
+                {{declaration.bookingNumber}}
+              </span>
+            {{else}}
+              <span class='text-muted'>&ndash;</span>
+            {{/if}}
+          </span>
+        {{/if}}
       </div>
     </LinkTo>
   {{else}}
