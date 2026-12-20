@@ -74,4 +74,47 @@ module('Unit | Service | session', function (hooks) {
 
     assert.strictEqual(session.currentUser, user);
   });
+
+  test('ensureValidAccessToken refreshes an (almost) expired token once', async function (assert) {
+    /* eslint-disable camelcase */
+    await authenticateSession({
+      access_token: 'old',
+      refresh_token: 'refresh',
+      expires_in: 7200,
+      expires_at: Date.now() + 1000,
+    });
+    /* eslint-enable camelcase */
+    const session = this.owner.lookup('service:session');
+    const refreshes = [];
+    session.oauth2Authenticator.refreshAccessToken = async (
+      expiresIn,
+      refreshToken
+    ) => {
+      refreshes.push([expiresIn, refreshToken]);
+    };
+
+    await Promise.all([
+      session.ensureValidAccessToken(),
+      session.ensureValidAccessToken(),
+    ]);
+
+    assert.deepEqual(refreshes, [[7200, 'refresh']]);
+  });
+
+  test('ensureValidAccessToken leaves a valid token alone', async function (assert) {
+    /* eslint-disable camelcase */
+    await authenticateSession({
+      access_token: 'valid',
+      refresh_token: 'refresh',
+      expires_at: Date.now() + 60 * 60 * 1000,
+    });
+    /* eslint-enable camelcase */
+    const session = this.owner.lookup('service:session');
+    session.oauth2Authenticator.refreshAccessToken = async () =>
+      assert.step('refresh');
+
+    await session.ensureValidAccessToken();
+
+    assert.verifySteps([]);
+  });
 });

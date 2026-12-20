@@ -6,7 +6,18 @@ export default class FetchService extends Service {
   @service session;
 
   fetch(url, args = {}) {
+    // The waiter makes tests wait for the request, like settled() does for
+    // ember-data requests.
+    return waitForPromise(this._fetch(url, args));
+  }
+
+  async _fetch(url, args) {
     url = ENV.api.hostname + url;
+    try {
+      await this.session.ensureValidAccessToken();
+    } catch {
+      // The request below gets a 401, which the caller handles
+    }
 
     if (!args.headers) {
       args.headers = {};
@@ -17,9 +28,7 @@ export default class FetchService extends Service {
       args.headers.Authorization = authorization;
     }
 
-    // The waiter makes tests wait for the request, like settled() does for
-    // ember-data requests.
-    return waitForPromise(fetch(url, args));
+    return fetch(url, args);
   }
 
   post(url, args = {}) {
