@@ -19,7 +19,7 @@ module(
       );
       const calls = [];
       route.router = { transitionTo: (...args) => calls.push(args) };
-      route.modelFor = () => ({ amountOfPosts: 21 });
+      route.modelFor = () => ({ amountOfPosts: 2 * route.store.perPage + 1 });
 
       route.beforeModel();
 

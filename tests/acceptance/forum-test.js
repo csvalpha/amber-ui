@@ -25,7 +25,12 @@ module('Acceptance | forum', function (hooks) {
 
   test('opening a thread shows its last page', async function (assert) {
     const category = this.server.create('forum-category', { id: 1 });
-    this.server.create('forum-thread', { id: 2, category, amountOfPosts: 25 });
+    const { perPage } = this.owner.lookup('service:store');
+    this.server.create('forum-thread', {
+      id: 2,
+      category,
+      amountOfPosts: 2 * perPage + 1,
+    });
 
     await visit('/forum/categories/1/threads/2');
 
