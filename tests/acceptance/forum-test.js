@@ -52,4 +52,17 @@ module('Acceptance | forum', function (hooks) {
       '/forum/categories/1/threads/2/posts?page=1'
     );
   });
+
+  test('a page after the last one goes to the last page', async function (assert) {
+    const category = this.server.create('forum-category', { id: 1 });
+    this.server.create('forum-thread', { id: 2, category });
+
+    await visit('/forum/categories/1/threads/2/posts?page=5');
+
+    assert.strictEqual(
+      currentURL(),
+      '/forum/categories/1/threads/2/posts?page=3'
+    );
+    assert.strictEqual(this.postsPage, '3');
+  });
 });

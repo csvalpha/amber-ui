@@ -62,6 +62,15 @@ export default class PostsIndexRoute extends AuthenticatedRoute {
     return model;
   }
 
+  afterModel(model) {
+    // The post count we computed the page from can be outdated (for example
+    // after deleting a post), so go to the real last page when we overshoot
+    const { page, totalPages } = model.postsPaged.meta;
+    if (totalPages > 0 && page > totalPages) {
+      this.router.replaceWith({ queryParams: { page: totalPages } });
+    }
+  }
+
   resetController(controller, isExiting, transition) {
     super.resetController(controller, isExiting, transition);
     if (isExiting) {
