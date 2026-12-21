@@ -1,3 +1,4 @@
+/* eslint-disable camelcase -- the API payloads use snake_case keys */
 import Service from '@ember/service';
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
@@ -59,12 +60,50 @@ module(
       window.confirm = originalConfirm;
     });
 
-    test('pendingCreditsTotal sums the credits', function (assert) {
+    test('showPendingCredits for the treasurer or a member with credits', function (assert) {
+      setupServices(this.owner, async () => ({ ok: true }));
+      let canFinalize = true;
+      this.owner.register(
+        'service:abilities',
+        class extends Service {
+          can() {
+            return canFinalize;
+          }
+        }
+      );
+      const controller = setupController(this.owner, {
+        pendingDeclarationCredits: [],
+      });
+      assert.true(controller.showPendingCredits);
+
+      canFinalize = false;
+      controller.model = { pendingDeclarationCredits: [] };
+      assert.false(controller.showPendingCredits);
+
+      controller.model = { pendingDeclarationCredits: [{ amount: '5.0' }] };
+      assert.true(controller.showPendingCredits);
+    });
+
+    test('pendingCredits shows what each declaration does to the incasso', function (assert) {
       setupServices(this.owner, async () => ({ ok: true }));
       const controller = setupController(this.owner, {
-        pendingDeclarationCredits: [{ amount: '12.50' }, { amount: '7.25' }],
+        pendingDeclarationCredits: [
+          { user_name: 'Jan', amount: '12.50' },
+          { user_name: 'Piet', amount: '-30.0' },
+        ],
       });
-      assert.strictEqual(controller.pendingCreditsTotal, 19.75);
+
+      assert.deepEqual(
+        controller.pendingCredits.map((credit) => [
+          credit.user_name,
+          credit.lineAmount,
+        ]),
+        [
+          ['Jan', -12.5],
+          ['Piet', 30],
+        ]
+      );
+      assert.strictEqual(controller.pendingCreditsTotal, 17.5);
 
       controller.model = { pendingDeclarationCredits: null };
       assert.strictEqual(controller.pendingCreditsTotal, 0);
@@ -173,6 +212,20 @@ module(
       await controller.finalize();
 
       assert.strictEqual(calls, 0);
+    });
+    test('groupedTransactions adds up amounts that are still strings', function (assert) {
+      const user = { get: () => '1' };
+      const transaction = (amount) => ({
+        get: (key) => (key === 'user' ? user : amount),
+      });
+      const controller = setupController(this.owner, {
+        transactions: [transaction(10), transaction('2.5')],
+      });
+
+      const [group] = controller.groupedTransactions;
+
+      assert.strictEqual(group.totalTransactionAmount, '12.50');
+      assert.strictEqual(group.transactions.length, 2);
     });
   }
 );

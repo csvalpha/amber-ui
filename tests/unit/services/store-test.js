@@ -35,6 +35,18 @@ module('Unit | Service | store', function (hooks) {
     assert.strictEqual(result.meta.page, 2);
   });
 
+  test('queryPaged asks for 25 per page by default', async function (assert) {
+    assert.expect(1);
+    this.server.get('/articles', function (schema, request) {
+      assert.strictEqual(request.queryParams['page[size]'], '25');
+      const json = this.serialize(schema.articles.all());
+      json.meta = { page_count: 1 };
+      return json;
+    });
+
+    await this.store.queryPaged('article', { page: 1 });
+  });
+
   test('findRecord goes through the adapter and serializer', async function (assert) {
     this.server.get('/static_pages/:id', (schema, request) => ({
       data: {

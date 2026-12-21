@@ -5,7 +5,12 @@
 <div class='card mb-3'>
   <div class='card-header d-flex justify-content-between align-items-center'>
     <h5 class='mb-0'>{{@model.description}}</h5>
-    <span class='badge {{@model.statusClass}}'>{{@model.statusLabel}}</span>
+    <span>
+      {{#if @model.bookedAt}}
+        <span class='badge bg-dark' data-test-booked-badge>Geboekt</span>
+      {{/if}}
+      <span class='badge {{@model.statusClass}}'>{{@model.statusLabel}}</span>
+    </span>
   </div>
 
   <div class='card-body'>
@@ -29,6 +34,18 @@
       <dt class='col-sm-4'>Bedrag</dt>
       <dd class='col-sm-8'>&euro; {{format-number @model.amount minimumFractionDigits=2 maximumFractionDigits=2}}</dd>
 
+      {{#if @model.group.id}}
+        <dt class='col-sm-4'>Commissie</dt>
+        <dd class='col-sm-8'>
+          <LinkTo @route='groups.group' @model={{@model.group.id}}>{{@model.group.name}}</LinkTo>
+        </dd>
+      {{/if}}
+
+      {{#if @model.paidByAlpha}}
+        <dt class='col-sm-4'>Betaald door</dt>
+        <dd class='col-sm-8'>Alpha, er hoeft niets terugbetaald te worden</dd>
+      {{/if}}
+
       <dt class='col-sm-4'>Aankoopdatum</dt>
       <dd class='col-sm-8'>{{moment-format @model.purchaseDate 'DD-MM-YYYY'}}</dd>
 
@@ -46,10 +63,24 @@
         {{/if}}
       </dd>
 
+      {{#if @model.remarks}}
+        <dt class='col-sm-4'>Opmerkingen</dt>
+        <dd class='col-sm-8'>{{@model.remarks}}</dd>
+      {{/if}}
+
       {{#if @model.approvedAt}}
         <dt class='col-sm-4'>Goedgekeurd</dt>
         <dd class='col-sm-8'>
           {{moment-format @model.approvedAt 'DD-MM-YYYY'}} door {{@model.approvedBy.fullName}}
+        </dd>
+      {{/if}}
+
+      {{#if @model.bookedAt}}
+        <dt class='col-sm-4'>Geboekt</dt>
+        <dd class='col-sm-8'>
+          Boeknummer {{@model.bookingNumber}}, op
+          {{moment-format @model.bookedAt 'DD-MM-YYYY'}}
+          {{#if @model.bookedBy.fullName}}door {{@model.bookedBy.fullName}}{{/if}}
         </dd>
       {{/if}}
 
@@ -58,6 +89,28 @@
         <dd class='col-sm-8'>{{@model.rejectionReason}}</dd>
       {{/if}}
     </dl>
+
+    {{#if (can 'book declaration' @model)}}
+      <form class='row g-2 align-items-end mt-3' data-test-book-form {{on 'submit' (prevent-default this.book)}}>
+        <div class='col-sm-6'>
+          <label for='declaration-booking-number' class='form-label'>Boeknummer</label>
+          <input
+            id='declaration-booking-number'
+            type='text'
+            class='form-control'
+            maxlength='50'
+            value={{this.bookingNumberValue}}
+            {{on 'input' this.setBookingNumber}}
+          />
+        </div>
+        <div class='col-sm-auto'>
+          <button type='submit' class='btn btn-default'>
+            <FaIcon @icon='check' />
+            {{if @model.bookedAt 'Boeknummer wijzigen' 'Boeken'}}
+          </button>
+        </div>
+      </form>
+    {{/if}}
   </div>
 
   {{#if (or (can 'approve declaration' @model) (can 'reject declaration' @model) @model.hasPdf)}}
@@ -94,7 +147,7 @@
   {{/if}}
 </div>
 
-{{#if @model.approvedAt}}
+{{#if @model.hasPayout}}
   <div class='card'>
     <div class='card-header'>
       <h5 class='mb-0'>Uitbetaling</h5>

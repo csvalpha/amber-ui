@@ -27,4 +27,16 @@ module('Unit | Controller | declarations/index', function (hooks) {
     controller.setStatus({ target: { value: '' } });
     assert.strictEqual(controller.status, null);
   });
+
+  test('setNotBooked filters and goes back to the first page', function (assert) {
+    const controller = this.owner.lookup('controller:declarations/index');
+    controller.page = 3;
+
+    controller.setNotBooked({ target: { checked: true } });
+    assert.true(controller.notBooked);
+    assert.strictEqual(controller.page, 1);
+
+    controller.setNotBooked({ target: { checked: false } });
+    assert.false(controller.notBooked);
+  });
 });

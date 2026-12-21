@@ -1,0 +1,44 @@
+<div class='row mb-3'>
+  <div class='col-12 col-md-6 col-xl-4 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>Alpha is je verschuldigd</div>
+        <h4 class='my-1'>
+          &euro;
+          {{format-number this.openAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+        </h4>
+        <LinkTo @route='declarations' class='small'>
+          {{this.openDeclarationsLabel}}
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+  <div class='col-12 col-md-6 col-xl-4 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>In behandeling</div>
+        <h4 class='my-1'>
+          &euro;
+          {{format-number this.pendingAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+        </h4>
+        <LinkTo @route='declarations' class='small'>
+          {{this.pendingDeclarationsLabel}}
+        </LinkTo>
+      </div>
+    </div>
+  </div>
+  <div class='col-12 col-md-6 col-xl-4 mb-2'>
+    <div class='card h-100 mb-0'>
+      <div class='card-body'>
+        <div class='text-muted'>Openstaand bedrag</div>
+        <h4 class='my-1'>
+          &euro;
+          {{format-number this.outstandingAmount minimumFractionDigits=2 maximumFractionDigits=2}}
+        </h4>
+        <span class='small text-muted'>
+          Niet ge&iuml;ncasseerd bij de vorige incasso, gaat mee met de volgende
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

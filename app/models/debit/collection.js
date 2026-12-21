@@ -7,6 +7,13 @@ export default class Collection extends Model {
   @attr('date') finalizedAt;
   // Read only preview: [{ declaration_id, user_id, description, amount }]
   @attr pendingDeclarationCredits;
+  // What a member pays at most on this collection (at most 200), the rest carries over to the next one
+  @attr('number') maxUserAmount;
+  // Read only and only for the treasurer, computed by the API like the SEPA files
+  @attr('number') importTotal;
+  @attr('number') cappedTotal;
+  @attr('number') carryOverTotal;
+  @attr('number') sepaFileCount;
   @attr('date') createdAt;
   @attr('date') updatedAt;
 
@@ -20,19 +27,18 @@ export default class Collection extends Model {
     return Boolean(this.finalizedAt);
   }
 
+  // Waits for every changed transaction, so the page shown next has the saved (numeric) amounts
   async saveWithTransactions() {
     const response = await this.save();
     const transactions = await response.transactions;
-    let failedTransactions = 0;
-    transactions.forEach((transaction) => {
-      if (transaction.hasDirtyAttributes) {
-        try {
-          transaction.save();
-        } catch {
-          failedTransactions++;
-        }
-      }
-    });
+    const results = await Promise.allSettled(
+      [...transactions]
+        .filter((transaction) => transaction.hasDirtyAttributes)
+        .map((transaction) => transaction.save())
+    );
+    const failedTransactions = results.filter(
+      (result) => result.status === 'rejected'
+    ).length;
     if (failedTransactions) {
       const prefix = failedTransactions > 1 ? 'zijn' : 'is';
       throw new Error(

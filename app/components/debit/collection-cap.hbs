@@ -1,0 +1,91 @@
+<div class='card mb-3'>
+  <div class='card-header'>
+    <h5 class='mb-0'>Plafond per lid</h5>
+  </div>
+  <div class='card-body'>
+    <p class='text-muted'>
+      Wat een lid na verrekening van declaraties boven het plafond moet betalen,
+      schuift door naar de volgende incasso. Het plafond is maximaal &euro; 200.
+    </p>
+
+    <dl class='row'>
+      <dt class='col-sm-6'>Totaal uit het bestand</dt>
+      <dd class='col-sm-6'>
+        &euro;
+        {{format-number @collection.importTotal minimumFractionDigits=2 maximumFractionDigits=2}}
+      </dd>
+      <dt class='col-sm-6'>Te incasseren met dit plafond</dt>
+      <dd class='col-sm-6'>
+        &euro;
+        {{format-number @collection.cappedTotal minimumFractionDigits=2 maximumFractionDigits=2}}
+      </dd>
+      <dt class='col-sm-6'>Schuift door naar de volgende incasso</dt>
+      <dd class='col-sm-6'>
+        &euro;
+        {{format-number @collection.carryOverTotal minimumFractionDigits=2 maximumFractionDigits=2}}
+      </dd>
+      <dt class='col-sm-6'>Aantal SEPA-bestanden</dt>
+      <dd class='col-sm-6'>{{@collection.sepaFileCount}}</dd>
+    </dl>
+
+    <div class='row g-2 align-items-end mb-3'>
+      <div class='col-sm-4'>
+        <label for='collection-cap' class='form-label'>Plafond (&euro;)</label>
+        <input
+          id='collection-cap'
+          type='number'
+          class='form-control'
+          min='0.01'
+          max='200'
+          step='0.01'
+          value={{this.cap}}
+          disabled={{this.isBusy}}
+          {{on 'input' this.setCap}}
+        />
+      </div>
+      <div class='col-sm-auto'>
+        <button type='button' class='btn btn-primary' disabled={{this.isBusy}} {{on 'click' this.save}}>
+          Opslaan
+        </button>
+      </div>
+      {{#if this.canSuggest}}
+        <div class='col-sm-auto'>
+          <button type='button' class='btn btn-secondary' disabled={{this.isBusy}} {{on 'click' this.suggest}}>
+            Automatisch aanpassen
+          </button>
+        </div>
+      {{/if}}
+    </div>
+    {{#if this.canSuggest}}
+      <p class='form-text mb-0'>
+        Automatisch aanpassen zoekt het hoogste plafond waarmee de incasso in
+        {{this.files}}
+        bestand(en) past, één minder dan nu.
+      </p>
+    {{/if}}
+
+    {{#if this.suggestion}}
+      <div class='alert alert-info mt-3 mb-0'>
+        Met een plafond van &euro;
+        {{format-number this.suggestion.cap minimumFractionDigits=2 maximumFractionDigits=2}}
+        past de incasso in
+        {{this.suggestion.sepaFileCount}}
+        bestand(en): &euro;
+        {{format-number this.suggestion.cappedTotal minimumFractionDigits=2 maximumFractionDigits=2}}
+        wordt ge&iuml;ncasseerd en &euro;
+        {{format-number this.suggestion.carryOverTotal minimumFractionDigits=2 maximumFractionDigits=2}}
+        schuift door. Klik op Opslaan om dit plafond te gebruiken.
+      </div>
+    {{/if}}
+
+    {{#if this.errors}}
+      <div class='alert alert-danger mt-3 mb-0'>
+        <ul class='mb-0'>
+          {{#each this.errors as |error|}}
+            <li>{{error}}</li>
+          {{/each}}
+        </ul>
+      </div>
+    {{/if}}
+  </div>
+</div>
