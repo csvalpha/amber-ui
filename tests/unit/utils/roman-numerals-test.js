@@ -23,13 +23,17 @@ module('Unit | Utility | roman-numerals', function () {
     const names = [
       'XLIIIe bestuur',
       'XLe bestuur',
+      'Oud-besturen',
       'IXe bestuur',
       'SB',
+      'Senaat',
       'XLIe bestuur',
     ];
 
     assert.deepEqual(names.toSorted(compareByRomanOrdinal), [
+      'Senaat',
       'SB',
+      'Oud-besturen',
       'IXe bestuur',
       'XLe bestuur',
       'XLIe bestuur',

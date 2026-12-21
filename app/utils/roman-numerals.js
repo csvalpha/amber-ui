@@ -22,14 +22,30 @@ export function leadingRomanOrdinal(name) {
   return match ? parseRomanNumeral(match[1]) : null;
 }
 
+// Names without a number that go first, in this order
+const LEADING_NAMES = ['senaat', 'sb'];
+
+function leadingNameRank(name) {
+  const lowerName = (name ?? '').toLowerCase();
+  const index = LEADING_NAMES.findIndex(
+    (leadingName) =>
+      lowerName === leadingName || lowerName.startsWith(`${leadingName} `)
+  );
+  return index === -1 ? LEADING_NAMES.length : index;
+}
+
 // Sorts names like 'XLe bestuur' by their number instead of alphabetically.
-// Names without a number (like 'SB') come first, in alphabetical order.
+// Names without a number come first: Senaat, then SB, then the rest in
+// alphabetical order.
 export function compareByRomanOrdinal(nameA, nameB) {
   const numberA = leadingRomanOrdinal(nameA);
   const numberB = leadingRomanOrdinal(nameB);
 
   if (numberA === null && numberB === null) {
-    return (nameA ?? '').localeCompare(nameB ?? '');
+    return (
+      leadingNameRank(nameA) - leadingNameRank(nameB) ||
+      (nameA ?? '').localeCompare(nameB ?? '')
+    );
   }
   if (numberA === null) {
     return -1;

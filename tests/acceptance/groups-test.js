@@ -67,21 +67,21 @@ module('Acceptance | groups', function (hooks) {
   });
 
   test('boards are sorted by their roman numeral', async function (assert) {
-    ['XLIIIe bestuur', 'XLe bestuur', 'SB', 'IXe bestuur'].forEach((name) =>
-      this.server.create('group', { name, kind: 'bestuur' })
+    ['XLIIIe bestuur', 'XLe bestuur', 'SB', 'Senaat', 'IXe bestuur'].forEach(
+      (name) => this.server.create('group', { name, kind: 'bestuur' })
     );
 
     await visit('/groups?kind=bestuur');
     const controller = this.owner.lookup('controller:groups/index');
     assert.deepEqual(
       controller.model.map((group) => group.name),
-      ['SB', 'IXe bestuur', 'XLe bestuur', 'XLIIIe bestuur']
+      ['Senaat', 'SB', 'IXe bestuur', 'XLe bestuur', 'XLIIIe bestuur']
     );
 
     await visit('/groups?kind=bestuur&sort=-name');
     assert.deepEqual(
       controller.model.map((group) => group.name),
-      ['XLIIIe bestuur', 'XLe bestuur', 'IXe bestuur', 'SB']
+      ['XLIIIe bestuur', 'XLe bestuur', 'IXe bestuur', 'SB', 'Senaat']
     );
   });
 });
