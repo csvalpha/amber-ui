@@ -1,0 +1,24 @@
+Production builds of @warp-drive/legacy (5.8.2 and 5.9.1) set `reload` on the
+options object that all records of a hasMany share. As soon as one record still
+has to be loaded, every record after it is fetched too, including a new record
+that has no id yet. That request has no id or filter, so the API returns the
+whole table (`GET /form/responses`). Debug builds already copy the options; this
+patch does the same in production. Remove it once upstream copies them too.
+
+diff --git a/dist/-private-DccRZQsm.js b/dist/-private-DccRZQsm.js
+index 273ee94dc03bcaf3c12c716c864b5b4707c360d8..3327e32817e27c09116fa9871881c37b5bdd6824 100644
+--- a/dist/-private-DccRZQsm.js
++++ b/dist/-private-DccRZQsm.js
+@@ -676,11 +676,7 @@ var FetchManager = class {
+ 		let promise;
+ 		if (isEmpty) {
+ 			assertIdentifierHasId(identifier);
+-			if (macroCondition(getGlobalConfig().WarpDrive.env.DEBUG)) promise = this.scheduleFetch(identifier, Object.assign({}, options, { reload: true }), request);
+-			else {
+-				options.reload = true;
+-				promise = this.scheduleFetch(identifier, options, request);
+-			}
++			promise = this.scheduleFetch(identifier, Object.assign({}, options, { reload: true }), request);
+ 		} else if (isLoading) {
+ 			promise = this.getPendingFetch(identifier, options);
+ 			macroCondition(getGlobalConfig().WarpDrive.env.DEBUG) && ((test) => {
