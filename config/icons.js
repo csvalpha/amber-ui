@@ -14,6 +14,7 @@ module.exports = function () {
       'bell',
       'bell-slash',
       'book',
+      'box-archive',
       'bold',
       'building',
       'calendar-days',

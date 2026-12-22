@@ -239,7 +239,7 @@ Router.map(function () {
         this.route('privacy');
         this.route('security');
       });
-      this.route('destroy');
+      this.route('archive');
 
       this.route('groups');
       this.route('mail');
