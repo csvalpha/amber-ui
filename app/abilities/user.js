@@ -39,7 +39,12 @@ export default class User extends Ability {
     return this.session.hasPermission('user.update');
   }
 
-  get canDestroy() {
+  /**
+   * The API has no DELETE for users. Archiving removes the user for good: the
+   * API moves the content they made to a global "Gearchiveerde Gebruiker" and
+   * deletes everything else that belongs to them. It needs user.destroy.
+   */
+  get canArchive() {
     return !this.isCurrentUser && this.session.hasPermission('user.destroy');
   }
 

@@ -31,6 +31,19 @@ export default class StoreService extends LegacyStore {
   // Lists without their own perPage
   perPage = 25;
 
+  // A new record has no id yet, so there is nothing to load for it. WarpDrive
+  // tries to anyway when another record of the same hasMany still has to be
+  // loaded. In production that becomes a request without an id or filter, and
+  // the API returns every record (GET /form/responses).
+  request(request) {
+    if (request.op === 'findHasMany') {
+      const records = request.records.filter(({ id }) => id !== null);
+      return super.request({ ...request, records });
+    }
+
+    return super.request(request);
+  }
+
   async queryPaged(modelName, params) {
     let result = await this.query(modelName, this.processParams(params));
     const total = result.meta.stats?.total?.count ?? 0;

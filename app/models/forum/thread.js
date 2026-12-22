@@ -1,6 +1,5 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { service } from '@ember/service';
-import { isNone } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
 
 export default class Thread extends Model {
@@ -56,7 +55,7 @@ export default class Thread extends Model {
 
   async saveWithFirstPost() {
     const post = await this.firstPost;
-    if (isNone(post.message)) {
+    if (post.message == null) {
       throw new Error('Je moet eerst een bericht invullen.');
     } else {
       const response = await this.save();

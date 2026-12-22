@@ -2,7 +2,6 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { typeOf } from '@ember/utils';
 
 export default class LoginController extends Controller {
   @service session;
@@ -29,7 +28,7 @@ export default class LoginController extends Controller {
         headers
       );
     } catch (error) {
-      if (typeOf(error) === 'string') {
+      if (typeof error === 'string') {
         this.errorMessage = error;
         return;
       }

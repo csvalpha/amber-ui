@@ -2,7 +2,7 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 export default class DeclarationIndexController extends Controller {
   @service fetch;

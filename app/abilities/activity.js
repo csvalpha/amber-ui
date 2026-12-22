@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -34,6 +33,6 @@ export default class Activity extends Ability {
 
   isActivityOwner(activity) {
     const { currentUser } = this.session;
-    return !isNone(currentUser) && activity.isOwner(currentUser);
+    return currentUser != null && activity.isOwner(currentUser);
   }
 }

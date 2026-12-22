@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -71,6 +70,6 @@ export default class Declaration extends Ability {
 
   isOwner() {
     const { currentUser } = this.session;
-    return !isNone(currentUser) && this.model.isOwner(currentUser);
+    return currentUser != null && this.model.isOwner(currentUser);
   }
 }

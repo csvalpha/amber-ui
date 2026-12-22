@@ -5,7 +5,6 @@ import {
 import Component from '@glimmer/component';
 import ModelSaveUtil from 'amber-ui/utils/model-save';
 import { service } from '@ember/service';
-import { isPresent } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
 
 export default class PrivacySettingsComponent extends Component {
@@ -47,7 +46,7 @@ export default class PrivacySettingsComponent extends Component {
 
   get canChangeSofiaSettings() {
     return (
-      !isPresent(this.args.model.changedAttributes().allowSofiaSharing) &&
+      !this.args.model.changedAttributes().allowSofiaSharing &&
       this.args.model.allowSofiaSharing
     );
   }

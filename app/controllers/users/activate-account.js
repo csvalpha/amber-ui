@@ -1,6 +1,5 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isNone } from '@ember/utils';
 import { later } from '@ember/runloop';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
@@ -18,19 +17,19 @@ export default class ActivateAccountController extends Controller {
 
   get isSaveButtonDisabled() {
     return (
-      isNone(this.password) ||
+      this.password == null ||
       this.password.length < 12 ||
       this.password !== this.passwordConfirmation
     );
   }
 
   get infoMessage() {
-    if (isNone(this.password)) {
+    if (this.password == null) {
       return 'Voer een wachtwoord in van minimaal 12 tekens.';
     } else if (this.password.length < 12) {
       return `Uw wachtwoord bestaat uit ${this.password.length} tekens. Uw wachtwoord moet minimaal 12 tekens bevatten.`;
     } else if (
-      isNone(this.passwordConfirmation) ||
+      this.passwordConfirmation == null ||
       this.password !== this.passwordConfirmation
     ) {
       return 'De 2 wachtwoorden komen niet overeen.';

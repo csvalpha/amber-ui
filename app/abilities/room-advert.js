@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -29,6 +28,6 @@ export default class RoomAdvert extends Ability {
 
   isRoomAdvertOwner(roomAdvert) {
     const { currentUser } = this.session;
-    return !isNone(currentUser) && roomAdvert.isOwner(currentUser);
+    return currentUser != null && roomAdvert.isOwner(currentUser);
   }
 }

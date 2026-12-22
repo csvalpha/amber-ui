@@ -1,5 +1,4 @@
 import { Ability } from 'ember-can';
-import { isNone } from '@ember/utils';
 import moment from 'moment';
 import { service } from '@ember/service';
 
@@ -37,7 +36,7 @@ export default class Post extends Ability {
   isPostOwner(post) {
     const { currentUser } = this.session;
     return (
-      !isNone(currentUser) && post.get('author.id') === currentUser.get('id')
+      currentUser != null && post.get('author.id') === currentUser.get('id')
     );
   }
 }

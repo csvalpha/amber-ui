@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -30,6 +29,6 @@ export default class Vacancy extends Ability {
 
   isVacancyOwner(vacancy) {
     const { currentUser } = this.session;
-    return !isNone(currentUser) && vacancy.isOwner(currentUser);
+    return currentUser != null && vacancy.isOwner(currentUser);
   }
 }
