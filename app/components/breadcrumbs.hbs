@@ -3,7 +3,7 @@
 
   {{#each @routeInfos as |routeInfo|}}
     <li class='breadcrumb-item'>
-      {{#if (has-next routeInfo @routeInfos)}}
+      {{#if (not-eq routeInfo this.currentRouteInfo)}}
         <LinkTo @route={{routeInfo.name}}>
           {{routeInfo.metadata.breadcrumb.title}}
         </LinkTo>

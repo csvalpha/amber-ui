@@ -1,5 +1,4 @@
 import FilterableAndSortableController from 'amber-ui/controllers/application/filterable-and-sortable';
-import { isPresent } from '@ember/utils';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 
@@ -29,7 +28,7 @@ export default class StaticPagesIndexController extends FilterableAndSortableCon
         let value = item.category;
         let group = groups.find((candidate) => candidate.value === value);
 
-        if (isPresent(group)) {
+        if (group) {
           group.items.push(item);
         } else {
           group = { property: 'category', value, items: [item] };

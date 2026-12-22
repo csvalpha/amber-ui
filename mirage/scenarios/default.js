@@ -1,8 +1,6 @@
-import { A } from '@ember/array';
-
 export default function (server) {
   // Permissions and user
-  const resourceNames = new A([
+  const resourceNames = [
     'user',
     'activity',
     'article',
@@ -26,8 +24,8 @@ export default function (server) {
     'permissions_users',
     'groups_permissions',
     'static_page',
-  ]);
-  const actions = new A(['create', 'read', 'update', 'destroy']);
+  ];
+  const actions = ['create', 'read', 'update', 'destroy'];
 
   const permissions = [];
   resourceNames.forEach((resource) => {

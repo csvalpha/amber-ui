@@ -4,7 +4,6 @@ import Configuration from 'ember-simple-auth/configuration';
 import ApplicationSessionStore from 'amber-ui/session-stores/application';
 import OAuth2Authenticator from 'amber-ui/authenticators/oauth2';
 import { tracked } from '@glimmer/tracking';
-import { isNone } from '@ember/utils';
 import { debug } from '@ember/debug';
 import ENV from 'amber-ui/config/environment';
 import * as Sentry from '@sentry/ember';
@@ -81,7 +80,7 @@ export default class SessionService extends BaseSessionService {
 
   hasPermission(permissionName) {
     const hasPermission =
-      !isNone(this.currentUser) &&
+      this.currentUser != null &&
       this.currentUser.hasPermission(permissionName);
     if (!hasPermission) {
       debug(

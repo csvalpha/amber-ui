@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -33,7 +32,7 @@ export default class Group extends Ability {
   isGroupMember(group) {
     const { currentUser } = this.session;
     return (
-      !isNone(currentUser) &&
+      currentUser != null &&
       (group.get('memberships').content ?? [])
         .filter((membership) => membership.userIsCurrentlyMember)
         .map((membership) => membership.get('user.id'))

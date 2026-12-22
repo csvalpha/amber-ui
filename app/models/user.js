@@ -1,10 +1,9 @@
 import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import Model, { hasMany, attr } from '@ember-data/model';
-import { isEmpty } from '@ember/utils';
 import moment from 'moment';
 import { AvatarThumbFallback, AvatarFallback } from 'amber-ui/constants';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 const htmlEscapes = {
   '&': '&amp;',
@@ -195,7 +194,7 @@ export default class User extends Model {
   // Methods
   setNullIfEmptyString(property) {
     const value = this[property];
-    if (value !== undefined && value !== null && isEmpty(value.trim())) {
+    if (value?.trim() === '') {
       this[property] = null;
     }
   }

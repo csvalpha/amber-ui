@@ -1,5 +1,4 @@
 import { Ability } from 'ember-can';
-import { isNone } from '@ember/utils';
 import { service } from '@ember/service';
 
 export default class PhotoTag extends Ability {
@@ -24,15 +23,14 @@ export default class PhotoTag extends Ability {
   isTagOwner(photoTag) {
     const { currentUser } = this.session;
     return (
-      !isNone(currentUser) &&
-      photoTag.get('author.id') === currentUser.get('id')
+      currentUser != null && photoTag.get('author.id') === currentUser.get('id')
     );
   }
 
   isTagged(photoTag) {
     const { currentUser } = this.session;
     return (
-      !isNone(currentUser) &&
+      currentUser != null &&
       photoTag.get('taggedUser.id') === currentUser.get('id')
     );
   }

@@ -43,7 +43,7 @@ Routes: `app/routes/**` extend `AuthenticatedRoute` / `ApplicationRoute` from `a
 Controllers: `app/controllers/**`, index pages extend `FilterableAndSortableController`
 Templates: `app/templates/**/*.hbs`
 Components: `app/components/**` Glimmer (`.js` + `.hbs`), forms use `ModelForm::*` inputs
-Utils: `app/utils/*.js` (plain functions)
+Utils: `app/utils/*.js` (plain functions). Don't use `@ember/utils` (deprecated in Ember 7.5): write `value == null`, and sort with `compare` from `utils/compare`
 Translations: `translations/nl.yaml` + `translations/en.yaml` (ember-intl, keep both in sync)
 Styles: `app/styles/**/*.scss` (Bootstrap 5 via ember-bootstrap)
 Mock API: `mirage/` (models, factories, serializers, scenarios) with Faker
@@ -88,7 +88,6 @@ export default class ModelName extends Model {
 ## Ability Template
 ```js
 // app/abilities/model-name.js
-import { isNone } from '@ember/utils';
 import { service } from '@ember/service';
 import { Ability } from 'ember-can';
 
@@ -116,7 +115,7 @@ export default class ModelName extends Ability {
 
   isOwner(record) {
     const { currentUser } = this.session;
-    return !isNone(currentUser) && record.isOwner(currentUser);
+    return currentUser != null && record.isOwner(currentUser);
   }
 }
 ```

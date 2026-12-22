@@ -1,5 +1,4 @@
 import Model, { belongsTo, attr } from '@ember-data/model';
-import { isNone } from '@ember/utils';
 import moment from 'moment';
 
 export default class Poll extends Model {
@@ -53,7 +52,7 @@ export default class Poll extends Model {
 
   saveWithForm() {
     return this.form.then((form) => {
-      if (!isNone(form)) {
+      if (form != null) {
         return form.saveWithQuestions().then(() => {
           return this.save();
         });

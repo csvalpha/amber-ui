@@ -51,10 +51,6 @@ module.exports = function (defaults) {
       insertEmberWormholeElementToDom: false,
     },
 
-    'ember-composable-helpers': {
-      only: ['has-next', 'next'],
-    },
-
     'ember-simple-auth': {
       useSessionSetupMethod: true,
     },

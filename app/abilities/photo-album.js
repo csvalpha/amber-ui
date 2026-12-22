@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -28,6 +27,6 @@ export default class PhotoAlbum extends Ability {
 
   isPhotoAlbumOwner(photoAlbum) {
     const { currentUser } = this.session;
-    return !isNone(currentUser) && photoAlbum.isOwner(currentUser);
+    return currentUser != null && photoAlbum.isOwner(currentUser);
   }
 }

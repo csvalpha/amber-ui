@@ -1,10 +1,9 @@
 import Component from '@glimmer/component';
-import { isNone } from '@ember/utils';
 
 export default class FormStatusDotComponent extends Component {
   get colorIndicatorClass() {
     const { form } = this.args;
-    if (isNone(form) || form.get('currentUserResponseCompleted')) {
+    if (form == null || form.get('currentUserResponseCompleted')) {
       return 'bg-success';
     }
 

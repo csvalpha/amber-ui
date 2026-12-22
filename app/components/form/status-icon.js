@@ -1,5 +1,4 @@
 import Component from '@glimmer/component';
-import { isNone } from '@ember/utils';
 
 // Activities:
 // status - color - icon
@@ -23,7 +22,7 @@ import { isNone } from '@ember/utils';
 export default class FormStatusIconComponent extends Component {
   get color() {
     const { form } = this.args;
-    if (isNone(form)) {
+    if (form == null) {
       return 'success';
     }
 
@@ -38,7 +37,7 @@ export default class FormStatusIconComponent extends Component {
 
   get icon() {
     const { form } = this.args;
-    if (isNone(form)) {
+    if (form == null) {
       return 'circle';
     }
 

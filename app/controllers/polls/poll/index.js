@@ -2,10 +2,9 @@ import EmberObject, { action, computed } from '@ember/object';
 import Controller from '@ember/controller';
 import FormLoadOrCreateUtil from 'amber-ui/utils/form-load-or-create';
 import { htmlSafe } from '@ember/template';
-import { isNone } from '@ember/utils';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 export default class PollIndexController extends Controller {
   @service flashNotice;
@@ -22,7 +21,7 @@ export default class PollIndexController extends Controller {
   @computed('model.form.currentUserCanRespond')
   get canSubmitResponse() {
     const { form } = this.model;
-    return !isNone(form) && form.get('currentUserCanRespond');
+    return form != null && form.get('currentUserCanRespond');
   }
 
   get optionsWithResults() {

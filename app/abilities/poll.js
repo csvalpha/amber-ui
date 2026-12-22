@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -26,7 +25,7 @@ export default class Poll extends Ability {
   isPollOwner(poll) {
     const { currentUser } = this.session;
     return (
-      !isNone(currentUser) && poll.get('author.id') === currentUser.get('id')
+      currentUser != null && poll.get('author.id') === currentUser.get('id')
     );
   }
 }
