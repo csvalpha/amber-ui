@@ -171,6 +171,38 @@ module('Unit | Service | store', function (hooks) {
 
     assert.strictEqual(reloaded.length, 2);
   });
+
+  test('loading a hasMany skips new records without an id', async function (assert) {
+    const requests = [];
+    this.server.get('/form/responses/:id', (schema, request) => {
+      requests.push(request.url);
+      return { data: { id: request.params.id, type: 'responses' } };
+    });
+    this.server.get('/form/responses', (schema, request) => {
+      requests.push(request.url);
+      return { data: [] };
+    });
+    this.store.push({
+      data: {
+        id: '1',
+        type: 'form/form',
+        relationships: {
+          responses: { data: [{ id: '2', type: 'form/response' }] },
+        },
+      },
+    });
+    const form = this.store.peekRecord('form/form', '1');
+    const newResponse = this.store.createRecord('form/response', { form });
+
+    const responses = await form.responses;
+
+    assert.deepEqual(requests, ['/api/v1/form/responses/2']);
+    assert.deepEqual(
+      responses.map((response) => response.id),
+      ['2', null]
+    );
+    assert.true(responses.includes(newResponse));
+  });
 });
 
 module('Integration | Service | store reactivity', function (hooks) {
