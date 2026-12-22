@@ -19,7 +19,7 @@ export default class CategoriesIndexRoute extends AuthenticatedRoute {
   async model() {
     // store.query returns a plain promise, which the template can't iterate
     const [categories, recentThreads] = await Promise.all([
-      this.store.query('forum/category', { sort: '-updated_at' }),
+      this.store.queryAll('forum/category', { sort: '-updated_at' }),
       this.store.query('forum/thread', {
         sort: '-updated_at',
         page: { number: '1', size: 7 },

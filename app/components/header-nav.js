@@ -58,7 +58,7 @@ export default class HeaderNav extends Component {
   setStaticPages() {
     if (!this.session.isAuthenticated && !this.media.isMobile) {
       this.store
-        .findAll('static-page')
+        .queryAll('static-page')
         .then((pages) => {
           // make key-value pairs for all found static pages that do not appear by itself
           let staticPages = {};

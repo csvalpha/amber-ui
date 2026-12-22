@@ -30,7 +30,7 @@ export default class BatchNewController extends NewController {
   validExtensions = ['csv', 'ods', 'xlsx', 'xlsm'];
 
   get groups() {
-    return this.store.findAll('group');
+    return this.store.queryAll('group');
   }
 
   @action

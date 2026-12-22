@@ -8,6 +8,6 @@ export default class SogIndexRoute extends ApplicationRoute {
   }
 
   model() {
-    return this.store.findAll('group');
+    return this.store.queryAll('group');
   }
 }

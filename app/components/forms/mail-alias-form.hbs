@@ -79,19 +79,14 @@
         <label class='col-md-3 form-label'>Gebruiker</label>
 
         <div class='col-sm-9'>
-          <PowerSelect
-            @options={{@users}}
+          <Users::UserSelect
             @onChange={{fn (mut @model.user)}}
             @selected={{@model.user.content}}
             @disabled={{@anyGroup}}
             @placeholder='Gebruiker'
-            @searchEnabled={{true}}
-            @searchField='fullNameWithNickname'
             @allowClear={{true}}
-            as |user|
-          >
-            {{user.fullNameWithNickname}}
-          </PowerSelect>
+            @labelField='fullNameWithNickname'
+          />
 
           <FormControlFeedback @errors={{get @model.errors 'user'}} />
         </div>

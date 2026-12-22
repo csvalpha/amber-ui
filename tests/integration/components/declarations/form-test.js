@@ -116,14 +116,14 @@ module('Integration | Component | declarations/form', function (hooks) {
     assert
       .dom('[data-test-declaration-user] .ember-power-select-trigger')
       .hasAttribute('aria-labelledby', 'declaration-user-label');
+    assert.strictEqual(params, null, 'no users are loaded up front');
     await click('[data-test-declaration-user] .ember-power-select-trigger');
+    await fillIn('.ember-power-select-search-input', 'Ann');
     await click('.ember-power-select-option');
 
     assert.strictEqual(this.model.belongsTo('user').id(), '9');
-    assert.strictEqual(
-      params['fields[users]'],
-      'first_name,last_name_prefix,last_name'
-    );
+    assert.strictEqual(params['filter[search]'], 'Ann');
+    assert.strictEqual(params['page[size]'], '20');
   });
 
   test('the member can not be changed on an existing declaration', async function (assert) {

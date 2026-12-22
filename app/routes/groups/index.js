@@ -60,6 +60,6 @@ export default class GroupsIndexRoute extends AuthenticatedRoute {
     delete params.showAdministrative;
     delete params.showInactive;
     delete params.search;
-    return this.store.query('group', params);
+    return this.store.queryAll('group', params);
   }
 }

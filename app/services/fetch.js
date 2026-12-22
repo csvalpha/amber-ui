@@ -5,8 +5,13 @@ import { waitForPromise } from '@ember/test-waiters';
 export default class FetchService extends Service {
   @service session;
 
-  fetch(url, args = {}) {
-    url = ENV.api.hostname + url;
+  // `url` is relative to the API version (/declarations/1/book); pass `unversioned: true` for
+  // endpoints without a version, such as OAuth (/oauth/authorize)
+  fetch(url, { unversioned = false, ...args } = {}) {
+    const prefix = unversioned
+      ? ENV.api.host
+      : `${ENV.api.host}/${ENV.api.version}`;
+    url = prefix + url;
 
     if (!args.headers) {
       args.headers = {};

@@ -13,6 +13,6 @@ export default class StaticPagesIndexRoute extends ApplicationRoute {
   }
 
   model(params) {
-    return this.store.query('static-page', params);
+    return this.store.queryAll('static-page', params);
   }
 }

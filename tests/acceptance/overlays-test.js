@@ -40,7 +40,7 @@ module('Acceptance | overlays', function (hooks) {
   test('the room advert modal renders in the overlay destination', async function (assert) {
     this.server.get('/room_adverts', () => ({
       data: [],
-      meta: { total_pages: 0 }, // eslint-disable-line camelcase
+      meta: { stats: { total: { count: 0 } } },
     }));
 
     await visit('/public/room-forum');

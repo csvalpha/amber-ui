@@ -2,13 +2,16 @@ import JSONAPIAdapter from '@ember-data/adapter/json-api';
 import { underscore } from '@ember/string';
 import { service } from '@ember/service';
 import ENV from 'amber-ui/config/environment';
+import { MAX_PAGE_SIZE, isLastPage } from 'amber-ui/services/store';
 
 import { pluralize } from '@warp-drive/utilities/string';
 
 export default class ApplicationAdapter extends JSONAPIAdapter {
   @service session;
 
-  host = ENV.api.hostname;
+  // Host and namespace apart: the API's relationship links ('/v2/memberships?...') start at the host
+  host = ENV.api.host;
+  namespace = ENV.api.version;
   coalesceFindRequests = true;
 
   get headers() {
@@ -25,6 +28,28 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
   pathForType(type) {
     const underscored = underscore(type);
     return pluralize(underscored);
+  }
+
+  // The API pages every list, a relationship's link (/v2/memberships?filter[group_id]=1) too,
+  // so a has-many relationship is loaded page after page until it is complete
+  async findHasMany(store, snapshot, url, relationship) {
+    const separator = url.includes('?') ? '&' : '?';
+    const data = [];
+    const included = [];
+    for (let number = 1; ; number++) {
+      const page = `page[number]=${number}&page[size]=${MAX_PAGE_SIZE}&stats[total]=count`;
+      const payload = await super.findHasMany(
+        store,
+        snapshot,
+        `${url}${separator}${page}`,
+        relationship
+      );
+      data.push(...payload.data);
+      included.push(...(payload.included ?? []));
+      if (isLastPage(payload.data.length, data.length, payload.meta)) {
+        return { ...payload, data, included };
+      }
+    }
   }
 
   // Some internal query params should be mapped to other params for API requests

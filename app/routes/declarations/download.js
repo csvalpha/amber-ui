@@ -10,13 +10,11 @@ export default class DeclarationsDownloadRoute extends AuthenticatedRoute {
   // The committees that allow declarations: all of them for the treasurer, otherwise the ones you are in
   // (like GroupPolicy#declarations? in amber-api)
   async model() {
-    const groups = [
-      ...(await this.store.query('group', {
-        // eslint-disable-next-line camelcase -- API filter name
-        filter: { declarations_allowed: true },
-        sort: 'name',
-      })),
-    ];
+    const groups = await this.store.queryAll('group', {
+      // eslint-disable-next-line camelcase -- API filter name
+      filter: { declarations_allowed: true },
+      sort: 'name',
+    });
     if (this.abilities.can('show all declarations')) {
       return groups;
     }

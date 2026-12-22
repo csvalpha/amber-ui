@@ -1,0 +1,18 @@
+<PowerSelect
+  @search={{this.search}}
+  @searchEnabled={{true}}
+  @selected={{@selected}}
+  @onChange={{@onChange}}
+  @allowClear={{@allowClear}}
+  @disabled={{@disabled}}
+  @placeholder={{@placeholder}}
+  @ariaLabelledBy={{@ariaLabelledBy}}
+  @registerAPI={{@registerAPI}}
+  @searchMessage='Typ een naam om te zoeken'
+  @noMatchesMessage='Geen gebruikers gevonden'
+  @loadingMessage='Zoeken...'
+  ...attributes
+  as |user|
+>
+  {{get user this.labelField}}
+</PowerSelect>

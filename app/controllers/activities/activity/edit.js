@@ -50,7 +50,7 @@ export default class ActivityEditController extends EditController {
 
   get groups() {
     if (this.abilities.can('select all groups for activities')) {
-      return this.store.findAll('group');
+      return this.store.queryAll('group');
     }
     return this.session.currentUser.get('groups');
   }

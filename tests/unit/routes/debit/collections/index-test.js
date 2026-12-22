@@ -42,7 +42,7 @@ module('Unit | Route | debit/collections/index', function (hooks) {
       this.requests[key] = request.queryParams;
       return {
         data: [collection('2'), collection('1', { finalized: true })],
-        meta: { page_count: 1 },
+        meta: { stats: { total: { count: 2 } } },
       };
     });
     this.server.get('/debit/transactions', (schema, request) => {
@@ -105,10 +105,13 @@ module('Unit | Route | debit/collections/index', function (hooks) {
       ['3']
     );
     assert.strictEqual(route.ownFinances.outstandingAmount, 50);
-    assert.strictEqual(this.requests.transactions['filter[user]'], '7');
-    assert.strictEqual(this.requests.transactions['filter[collection]'], '2,1');
+    assert.strictEqual(this.requests.transactions['filter[user_id]'], '7');
+    assert.strictEqual(
+      this.requests.transactions['filter[collection_id]'],
+      '2,1'
+    );
     assert.strictEqual(this.requests.transactions.include, 'collection');
-    assert.strictEqual(this.requests.declarations['filter[user]'], '7');
+    assert.strictEqual(this.requests.declarations['filter[user_id]'], '7');
     assert.strictEqual(
       this.requests.declarations['filter[status]'],
       'pending,approved,partially_paid'

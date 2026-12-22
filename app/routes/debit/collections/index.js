@@ -41,12 +41,17 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
       const [transactions, declarations, ownUser] = await Promise.all([
         ids.size
           ? this.store.query('debit/transaction', {
-              filter: { user: user.id, collection: [...ids].join(',') },
+              // eslint-disable-next-line camelcase -- API filter names
+              filter: { user_id: user.id, collection_id: [...ids].join(',') },
               include: 'collection',
             })
           : [],
         this.store.query('declaration', {
-          filter: { user: user.id, status: 'pending,approved,partially_paid' },
+          filter: {
+            // eslint-disable-next-line camelcase -- API filter name
+            user_id: user.id,
+            status: 'pending,approved,partially_paid',
+          },
         }),
         // Reloaded for an up to date outstanding amount
         this.store.findRecord('user', user.id, { reload: true }),

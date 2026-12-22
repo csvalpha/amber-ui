@@ -18,7 +18,7 @@ export default class MenuSidebar extends Component {
   @action
   setStaticPages() {
     this.store
-      .findAll('static-page')
+      .queryAll('static-page')
       .then((pages) => {
         // make key-value pairs for all found static pages that do not appear by itself
         let staticPages = {};

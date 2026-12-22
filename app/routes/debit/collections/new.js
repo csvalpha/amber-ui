@@ -17,10 +17,9 @@ export default class CollectionsNewRoute extends AuthenticatedRoute {
     await super.afterModel(model, transition);
     this.outstanding = null;
     try {
-      const users = await this.store.query('user', {
+      this.outstanding = await this.store.queryAll('user', {
         filter: { outstanding: true },
       });
-      this.outstanding = [...users];
     } catch {
       // Leave outstanding empty, the form is shown anyway
     }

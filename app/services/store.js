@@ -17,16 +17,42 @@ const LegacyStore = useLegacyStore({
   cache: JSONAPICache,
 });
 
+// The most records the API returns in one request
+export const MAX_PAGE_SIZE = 100;
+
+// A short page is the last one; so is a page that reaches the total the API counted
+export function isLastPage(pageLength, loadedLength, meta) {
+  return (
+    pageLength < MAX_PAGE_SIZE || loadedLength >= meta?.stats?.total?.count
+  );
+}
+
 export default class StoreService extends LegacyStore {
-  // Lists without their own perPage; the API allows at most 50
+  // Lists without their own perPage
   perPage = 25;
 
   async queryPaged(modelName, params) {
     let result = await this.query(modelName, this.processParams(params));
-    result.meta.totalPages = result.meta.page_count;
+    const total = result.meta.stats?.total?.count ?? 0;
+    result.meta.totalPages = Math.ceil(total / params.page.size);
     result.meta.page = parseInt(params.page.number, 10);
 
     return result;
+  }
+
+  // Every record, for lists that must be complete (a select of all groups, the permissions table).
+  // The API returns at most MAX_PAGE_SIZE records per request, so this asks page after page.
+  async queryAll(modelName, params = {}) {
+    const records = [];
+    for (let number = 1; ; number++) {
+      const page = await this.query(modelName, {
+        ...params,
+        page: { number, size: MAX_PAGE_SIZE },
+        stats: { total: 'count' },
+      });
+      records.push(...page);
+      if (isLastPage(page.length, records.length, page.meta)) return records;
+    }
   }
 
   processParams(params) {
@@ -35,6 +61,8 @@ export default class StoreService extends LegacyStore {
       number: params.page || 1,
       size: params.perPage || this.perPage,
     };
+    // The API only counts the records (for the page numbers) when asked
+    params.stats = { total: 'count' };
 
     return params;
   }

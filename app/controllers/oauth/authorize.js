@@ -29,6 +29,7 @@ export default class OauthAuthorizeController extends Controller {
       }),
       /* eslint-enable camelcase */
       method: 'POST',
+      unversioned: true,
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
