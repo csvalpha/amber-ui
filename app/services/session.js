@@ -9,6 +9,9 @@ import { debug } from '@ember/debug';
 import ENV from 'amber-ui/config/environment';
 import * as Sentry from '@sentry/ember';
 
+// Refresh the access token before a request when it expires within this time
+const ACCESS_TOKEN_MIN_VALIDITY = 30 * 1000;
+
 export default class SessionService extends BaseSessionService {
   @service intl;
   @service localStorage;
@@ -34,7 +37,47 @@ export default class SessionService extends BaseSessionService {
   }
 
   createAuthenticators(owner) {
-    return [new OAuth2Authenticator(owner)];
+    // Kept so that the access token can be refreshed on demand. This runs in
+    // the base constructor, so it must not be declared as a class field.
+    this.oauth2Authenticator = new OAuth2Authenticator(owner);
+    return [this.oauth2Authenticator];
+  }
+
+  get accessToken() {
+    return this.data.authenticated.access_token;
+  }
+
+  // ember-simple-auth refreshes the access token with a timer shortly before
+  // it expires. That timer does not fire while a (phone) browser has the tab
+  // asleep, and when the refresh fails (for example because the device is
+  // still offline after waking up) it is never retried. The session then
+  // stays authenticated with an expired token and every API request fails
+  // with a 401. So check the token before each request as well.
+  async ensureValidAccessToken() {
+    if (!this.isAuthenticated) {
+      return;
+    }
+
+    const expiresAt = this.data.authenticated.expires_at;
+    if (expiresAt && expiresAt - Date.now() < ACCESS_TOKEN_MIN_VALIDITY) {
+      await this.refreshAccessToken();
+    }
+  }
+
+  // Requests the API for a new access token with the refresh token. Requests
+  // made at the same time share one refresh, because the API accepts each
+  // refresh token only once.
+  refreshAccessToken() {
+    if (!this._accessTokenRefresh) {
+      const data = this.data.authenticated;
+      this._accessTokenRefresh = this.oauth2Authenticator
+        .refreshAccessToken(data.expires_in, data.refresh_token, data.scope)
+        .finally(() => {
+          this._accessTokenRefresh = null;
+        });
+    }
+
+    return this._accessTokenRefresh;
   }
 
   async handleAuthentication() {
