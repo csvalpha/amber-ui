@@ -3466,7 +3466,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@warp-drive/legacy@npm:5.9.1":
+"@warp-drive/legacy@npm:5.9.1, @warp-drive/legacy@npm:~5.9.1":
   version: 5.9.1
   resolution: "@warp-drive/legacy@npm:5.9.1"
   dependencies:
@@ -3475,18 +3475,6 @@ __metadata:
     "@warp-drive/core": 5.9.1
     "@warp-drive/utilities": 5.9.1
   checksum: 10c0/50bbb9b403d938e929df6b48e69734ec868fa327d4fb703f82d475a312ae184bd993a97dd8fb7245f44ee2224832eaf02d681844600fb805af1aa7b5127d3888
-  languageName: node
-  linkType: hard
-
-"@warp-drive/legacy@patch:@warp-drive/legacy@npm%3A5.9.1#./.yarn/patches/@warp-drive-legacy-npm-5.9.1-fetch-without-id.patch::locator=amber-ui%40workspace%3A.":
-  version: 5.9.1
-  resolution: "@warp-drive/legacy@patch:@warp-drive/legacy@npm%3A5.9.1#./.yarn/patches/@warp-drive-legacy-npm-5.9.1-fetch-without-id.patch::version=5.9.1&hash=4e2a15&locator=amber-ui%40workspace%3A."
-  dependencies:
-    "@embroider/macros": "npm:^1.20.6"
-  peerDependencies:
-    "@warp-drive/core": 5.9.1
-    "@warp-drive/utilities": 5.9.1
-  checksum: 10c0/3d0f10eb9c9fb055bf5e483f65996736db555fa9513545aa77ce0c7b8f9d1b383b32a97b66a566e5292cc2e4db0a28fc8a5480dd9df73322b179babd1a30fc5e
   languageName: node
   linkType: hard
 

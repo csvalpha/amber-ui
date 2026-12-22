@@ -46,8 +46,7 @@
       // ember-data and the @warp-drive packages are released together and must
       // stay on the same version.
       "matchPackageNames": ["ember-data", "@ember-data/**", "@warp-drive/**"],
-      "groupName": "warp-drive",
-      "prBodyNotes": "`@warp-drive/legacy` is pinned to a patched version through `resolutions`. Bump or remove that patch in this PR too (see \"Dependency workarounds\" in AGENTS.md)."
+      "groupName": "warp-drive"
     },
     {
       // Keep the Node version in the Docker image and .nvmrc in one PR
