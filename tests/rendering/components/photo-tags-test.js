@@ -9,7 +9,10 @@ class StoreStub extends Service {
 
   query(type, params) {
     this.calls.push([type, params]);
-    return Promise.resolve([{ fullName: 'Nieuw Lid' }]);
+    return Promise.resolve([
+      { fullName: 'Nieuw Lid' },
+      { fullName: 'Ander Lid' },
+    ]);
   }
 }
 
@@ -44,6 +47,7 @@ module('Rendering | Component | photo-tags', function (hooks) {
         },
       ],
     ]);
+    assert.dom('.ember-power-select-option').exists({ count: 2 });
     assert.dom('.ember-power-select-option').hasText('Nieuw Lid');
   });
 

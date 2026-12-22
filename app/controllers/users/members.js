@@ -20,9 +20,5 @@ export default class UsersMembersController extends FilterableAndSortableControl
       value: 'last_name',
       label: 'Achternaam',
     },
-    {
-      value: 'address',
-      label: 'Adres',
-    },
   ];
 }
