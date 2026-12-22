@@ -1,6 +1,5 @@
 import Model, { belongsTo, attr } from '@ember-data/model';
 import { CoverPhotoFallback } from 'amber-ui/constants';
-import { isNone } from '@ember/utils';
 import moment from 'moment';
 
 export default class Activity extends Model {
@@ -75,7 +74,7 @@ export default class Activity extends Model {
   // Methods
   saveWithForm() {
     return this.form.then((form) => {
-      if (!isNone(form)) {
+      if (form != null) {
         return form.saveWithQuestions().then(() => {
           return this.save();
         });
@@ -98,7 +97,7 @@ export default class Activity extends Model {
   rollbackAttributesAndForm() {
     this.rollbackAttributes();
     this.form.then((form) => {
-      if (!isNone(form)) {
+      if (form != null) {
         form.rollbackAttributesAndQuestions();
       }
     });

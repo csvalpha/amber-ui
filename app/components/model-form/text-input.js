@@ -1,10 +1,9 @@
 import Component from '@glimmer/component';
 import { action, get, set } from '@ember/object';
-import { isNone } from '@ember/utils';
 
 export default class ModelFormTextInputComponent extends Component {
   get usesGrid() {
-    return isNone(this.args.inputLayout);
+    return this.args.inputLayout == null;
   }
 
   get labelClass() {

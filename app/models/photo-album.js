@@ -1,5 +1,5 @@
 import Model, { hasMany, attr, belongsTo } from '@ember-data/model';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 export default class PhotoAlbum extends Model {
   // Properties

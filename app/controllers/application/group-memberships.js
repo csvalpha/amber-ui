@@ -1,11 +1,10 @@
 import { service } from '@ember/service';
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
-import { isBlank } from '@ember/utils';
 import moment from 'moment';
 import { tracked } from '@glimmer/tracking';
 import { get } from '@ember/object';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 export default class GroupMembershipsController extends Controller {
   @service router;
@@ -91,7 +90,7 @@ export default class GroupMembershipsController extends Controller {
 
   filterModels(models) {
     // Do not filter when no value is inserted
-    if (isBlank(this.filter)) {
+    if (!this.filter?.trim()) {
       return models;
     }
 

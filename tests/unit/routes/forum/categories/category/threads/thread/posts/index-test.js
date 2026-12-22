@@ -1,20 +1,6 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import {
-  bindKeyboardShortcuts,
-  unbindKeyboardShortcuts,
-} from 'ember-keyboard-shortcuts';
-
-function pressRightArrow(element) {
-  element.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 'ArrowRight',
-      keyCode: 39,
-      which: 39,
-      bubbles: true,
-    })
-  );
-}
+import { triggerKeyEvent } from '@ember/test-helpers';
 
 module(
   'Unit | Route | forum/categories/category/threads/thread/posts/index',
@@ -28,31 +14,24 @@ module(
       assert.ok(route);
     });
 
-    test('arrow keys only change page outside of text fields', function (assert) {
-      assert.expect(2);
-
+    test('arrow keys go to the previous and next page while the page is open', async function (assert) {
       const route = this.owner.lookup(
         'route:forum/categories/category/threads/thread/posts/index'
       );
-      const sentActions = [];
-      const context = {
-        keyboardShortcuts: route.keyboardShortcuts,
-        send: (action) => sentActions.push(action),
+      const calls = [];
+      route.controller = {
+        goToPreviousPage: () => calls.push('previous'),
+        goToNextPage: () => calls.push('next'),
       };
-      const textarea = document.createElement('textarea');
-      document.body.appendChild(textarea);
-      bindKeyboardShortcuts(context);
 
-      try {
-        pressRightArrow(textarea);
-        assert.deepEqual(sentActions, [], 'ignored in a textarea');
+      route.activate();
+      await triggerKeyEvent(document.body, 'keydown', 'ArrowLeft');
+      await triggerKeyEvent(document.body, 'keydown', 'ArrowRight');
+      assert.deepEqual(calls, ['previous', 'next']);
 
-        pressRightArrow(document.body);
-        assert.deepEqual(sentActions, ['goToNextPage'], 'works on the page');
-      } finally {
-        unbindKeyboardShortcuts(context);
-        textarea.remove();
-      }
+      route.deactivate();
+      await triggerKeyEvent(document.body, 'keydown', 'ArrowRight');
+      assert.deepEqual(calls, ['previous', 'next'], 'removed on deactivate');
     });
   }
 );

@@ -1,7 +1,7 @@
 import Model, { hasMany, attr } from '@ember-data/model';
 import { all } from 'rsvp';
 import moment from 'moment';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 export default class Form extends Model {
   @attr respondFrom;

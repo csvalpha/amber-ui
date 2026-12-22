@@ -1,22 +1,9 @@
-import {
-  bindKeyboardShortcuts,
-  unbindKeyboardShortcuts,
-} from 'ember-keyboard-shortcuts';
 import { ApplicationRoute } from 'amber-ui/routes/application/application';
-import { action } from '@ember/object';
+import { bindArrowKeys } from 'amber-ui/utils/arrow-keys';
 import { service } from '@ember/service';
 
 export default class PhotoIndexRoute extends ApplicationRoute {
   @service intl;
-
-  // `global: false` binds the shortcuts to the document instead of the body,
-  // so Mousetrap ignores them while typing in an input or textarea
-  keyboardShortcuts = {
-    left: { action: 'goToPreviousPhoto', global: false },
-    up: { action: 'goToPreviousPhoto', global: false },
-    right: { action: 'goToNextPhoto', global: false },
-    down: { action: 'goToNextPhoto', global: false },
-  };
 
   get breadcrumb() {
     const photo = this.controller.model;
@@ -39,21 +26,14 @@ export default class PhotoIndexRoute extends ApplicationRoute {
     ];
   }
 
-  @action
-  goToPreviousPhoto() {
-    this.controller.send('goToPreviousPhoto');
-  }
-
-  @action
-  goToNextPhoto() {
-    this.controller.send('goToNextPhoto');
-  }
-
   activate() {
-    bindKeyboardShortcuts(this);
+    this.unbindArrowKeys = bindArrowKeys({
+      previous: () => this.controller.goToPreviousPhoto(),
+      next: () => this.controller.goToNextPhoto(),
+    });
   }
 
   deactivate() {
-    unbindKeyboardShortcuts(this);
+    this.unbindArrowKeys();
   }
 }

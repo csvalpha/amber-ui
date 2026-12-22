@@ -33,7 +33,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7.0.0, @babel/core@npm:^7.12.0, @babel/core@npm:^7.12.3, @babel/core@npm:^7.16.10, @babel/core@npm:^7.16.7, @babel/core@npm:^7.22.20, @babel/core@npm:^7.24.4, @babel/core@npm:^7.25.2, @babel/core@npm:^7.29.0, @babel/core@npm:^7.29.19, @babel/core@npm:^7.3.4":
+"@babel/core@npm:^7.12.0, @babel/core@npm:^7.12.3, @babel/core@npm:^7.16.10, @babel/core@npm:^7.16.7, @babel/core@npm:^7.22.20, @babel/core@npm:^7.24.4, @babel/core@npm:^7.25.2, @babel/core@npm:^7.29.0, @babel/core@npm:^7.29.19, @babel/core@npm:^7.3.4":
   version: 7.29.19
   resolution: "@babel/core@npm:7.29.19"
   dependencies:
@@ -3824,13 +3824,11 @@ __metadata:
     ember-cli-showdown: "npm:^10.0.0"
     ember-cli-sri: "npm:^2.1.1"
     ember-cli-terser: "npm:^4.0.2"
-    ember-composable-helpers: "npm:^5.0.0"
     ember-concurrency: "npm:^5.3.1"
     ember-data: "npm:~5.9.1"
     ember-file-upload: "npm:^10.1.0"
     ember-inflector: "npm:^7.0.2"
     ember-intl: "npm:^9.4.3"
-    ember-keyboard-shortcuts: "npm:^1.2.0"
     ember-load-initializers: "npm:^3.0.1"
     ember-modifier: "npm:^4.3.0"
     ember-moment: "npm:^11.1.0"
@@ -4711,7 +4709,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-debug@npm:^0.6.1, broccoli-debug@npm:^0.6.3, broccoli-debug@npm:^0.6.4, broccoli-debug@npm:^0.6.5":
+"broccoli-debug@npm:^0.6.3, broccoli-debug@npm:^0.6.4, broccoli-debug@npm:^0.6.5":
   version: 0.6.5
   resolution: "broccoli-debug@npm:0.6.5"
   dependencies:
@@ -4759,27 +4757,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-funnel@npm:2.0.1":
-  version: 2.0.1
-  resolution: "broccoli-funnel@npm:2.0.1"
-  dependencies:
-    array-equal: "npm:^1.0.0"
-    blank-object: "npm:^1.0.1"
-    broccoli-plugin: "npm:^1.3.0"
-    debug: "npm:^2.2.0"
-    fast-ordered-set: "npm:^1.0.0"
-    fs-tree-diff: "npm:^0.5.3"
-    heimdalljs: "npm:^0.2.0"
-    minimatch: "npm:^3.0.0"
-    mkdirp: "npm:^0.5.0"
-    path-posix: "npm:^1.0.0"
-    rimraf: "npm:^2.4.3"
-    symlink-or-copy: "npm:^1.0.0"
-    walk-sync: "npm:^0.3.1"
-  checksum: 10c0/598189cb556e05d9811075860bcb08ba7d0152662c3f0c3e3061911e35e2d47a679367dbc05e1ee41454ef6ff0fd635f002dcf3d904bdb6a03e65b573a507a2a
-  languageName: node
-  linkType: hard
-
 "broccoli-funnel@npm:^2.0.0, broccoli-funnel@npm:^2.0.1, broccoli-funnel@npm:^2.0.2":
   version: 2.0.2
   resolution: "broccoli-funnel@npm:2.0.2"
@@ -4801,7 +4778,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-funnel@npm:^3.0.1, broccoli-funnel@npm:^3.0.3, broccoli-funnel@npm:^3.0.5, broccoli-funnel@npm:^3.0.8":
+"broccoli-funnel@npm:^3.0.3, broccoli-funnel@npm:^3.0.5, broccoli-funnel@npm:^3.0.8":
   version: 3.0.8
   resolution: "broccoli-funnel@npm:3.0.8"
   dependencies:
@@ -4851,16 +4828,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-merge-trees@npm:^2.0.0":
-  version: 2.0.1
-  resolution: "broccoli-merge-trees@npm:2.0.1"
-  dependencies:
-    broccoli-plugin: "npm:^1.3.0"
-    merge-trees: "npm:^1.0.1"
-  checksum: 10c0/8b8dfc0c38b2ad16844515aad45f647d5810664b1be648e5239f48718ba574078a861f77935d36b8af30cf1c289f942c56a5bd8c2ef8673d82c9dc6ebdc6a8d2
-  languageName: node
-  linkType: hard
-
 "broccoli-merge-trees@npm:^3.0.1, broccoli-merge-trees@npm:^3.0.2":
   version: 3.0.2
   resolution: "broccoli-merge-trees@npm:3.0.2"
@@ -4871,7 +4838,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-merge-trees@npm:^4.0.0, broccoli-merge-trees@npm:^4.2.0":
+"broccoli-merge-trees@npm:^4.2.0":
   version: 4.2.0
   resolution: "broccoli-merge-trees@npm:4.2.0"
   dependencies:
@@ -4918,7 +4885,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"broccoli-persistent-filter@npm:^1.1.5, broccoli-persistent-filter@npm:^1.1.6, broccoli-persistent-filter@npm:^1.4.3":
+"broccoli-persistent-filter@npm:^1.1.5, broccoli-persistent-filter@npm:^1.4.3":
   version: 1.4.6
   resolution: "broccoli-persistent-filter@npm:1.4.6"
   dependencies:
@@ -5090,28 +5057,6 @@ __metadata:
     sri-toolbox: "npm:^0.2.0"
     symlink-or-copy: "npm:^1.0.1"
   checksum: 10c0/b957e96ef14f9fa7f7d28349bdc2af2123e6dac88fb3c7b7bcc85fc6567128c377587a821bed0e690f078aa8cbd8022905c335ae16b0d64bf372b191b8fe03e4
-  languageName: node
-  linkType: hard
-
-"broccoli-stew@npm:^1.5.0":
-  version: 1.6.0
-  resolution: "broccoli-stew@npm:1.6.0"
-  dependencies:
-    broccoli-debug: "npm:^0.6.1"
-    broccoli-funnel: "npm:^2.0.0"
-    broccoli-merge-trees: "npm:^2.0.0"
-    broccoli-persistent-filter: "npm:^1.1.6"
-    broccoli-plugin: "npm:^1.3.0"
-    chalk: "npm:^2.4.1"
-    debug: "npm:^3.1.0"
-    ensure-posix-path: "npm:^1.0.1"
-    fs-extra: "npm:^5.0.0"
-    minimatch: "npm:^3.0.4"
-    resolve: "npm:^1.8.1"
-    rsvp: "npm:^4.8.3"
-    symlink-or-copy: "npm:^1.2.0"
-    walk-sync: "npm:^0.3.0"
-  checksum: 10c0/3fcc97aea9749c9dc3bee59dc7df578d8d907ea77d6139fbf470ebb56e0d48a6419293b00c9c117d27fa07aaf78133c52b771aed9f9ef9114019fc5d9b269100
   languageName: node
   linkType: hard
 
@@ -5894,13 +5839,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"convert-source-map@npm:^1.5.1":
-  version: 1.9.0
-  resolution: "convert-source-map@npm:1.9.0"
-  checksum: 10c0/281da55454bf8126cbc6625385928c43479f2060984180c42f3a86c8b8c12720a24eac260624a7d1e090004028d2dee78602330578ceec1a08e27cb8bb0a8a5b
-  languageName: node
-  linkType: hard
-
 "convert-source-map@npm:^2.0.0":
   version: 2.0.0
   resolution: "convert-source-map@npm:2.0.0"
@@ -6525,7 +6463,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-cli-babel@npm:^7.10.0, ember-cli-babel@npm:^7.13.2, ember-cli-babel@npm:^7.22.1, ember-cli-babel@npm:^7.26.11, ember-cli-babel@npm:^7.26.3, ember-cli-babel@npm:^7.26.4, ember-cli-babel@npm:^7.26.6, ember-cli-babel@npm:^7.7.3":
+"ember-cli-babel@npm:^7.10.0, ember-cli-babel@npm:^7.22.1, ember-cli-babel@npm:^7.26.11, ember-cli-babel@npm:^7.26.3, ember-cli-babel@npm:^7.26.4, ember-cli-babel@npm:^7.26.6, ember-cli-babel@npm:^7.7.3":
   version: 7.26.11
   resolution: "ember-cli-babel@npm:7.26.11"
   dependencies:
@@ -7007,18 +6945,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ember-composable-helpers@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "ember-composable-helpers@npm:5.0.0"
-  dependencies:
-    "@babel/core": "npm:^7.0.0"
-    broccoli-funnel: "npm:2.0.1"
-    ember-cli-babel: "npm:^7.26.3"
-    resolve: "npm:^1.10.0"
-  checksum: 10c0/c9f7027f558a208f5a2f94028ffa708c34f036f78d9b045e5363d3029cc83face85067f1bdc0d989913f7bafe9ec432fa311cd619e8f059eb46481bb97981500
-  languageName: node
-  linkType: hard
-
 "ember-concurrency@npm:^2.1.2 || ^3.0.0 || ^4.0.0":
   version: 4.0.6
   resolution: "ember-concurrency@npm:4.0.6"
@@ -7270,19 +7196,6 @@ __metadata:
     "@ember/test-helpers":
       optional: true
   checksum: 10c0/d1d4de7117fbbe61f4bd7218bce98d617a2a79cb8c41c5b45417222091f15009c17541e5de050a18bc624c3e42d36fe87967fe117a2d7480bdbbb69090af4929
-  languageName: node
-  linkType: hard
-
-"ember-keyboard-shortcuts@npm:^1.2.0":
-  version: 1.2.0
-  resolution: "ember-keyboard-shortcuts@npm:1.2.0"
-  dependencies:
-    broccoli-funnel: "npm:^3.0.1"
-    broccoli-merge-trees: "npm:^4.0.0"
-    ember-cli-babel: "npm:^7.13.2"
-    fastboot-transform: "npm:^0.1.3"
-    mousetrap: "npm:^1.6.3"
-  checksum: 10c0/ff84aadaa2b4760372ebf01dc00b964c9833ced539dac10b5efd57b28d60c13a6e72b22e7092e11275b356e75a81dfd8affcd94f8fd3fd340adcdf33c814f397
   languageName: node
   linkType: hard
 
@@ -8422,16 +8335,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fastboot-transform@npm:^0.1.3":
-  version: 0.1.3
-  resolution: "fastboot-transform@npm:0.1.3"
-  dependencies:
-    broccoli-stew: "npm:^1.5.0"
-    convert-source-map: "npm:^1.5.1"
-  checksum: 10c0/fc85d43bbe28f2d7564e9f479851b836b80b784462c62ef23cccef158380810c7cc8373aaf04b0d2a2ce822a45bb4a1ea39b3be302936a3246ae592f51dd0baf
-  languageName: node
-  linkType: hard
-
 "faye-websocket@npm:^0.11.3":
   version: 0.11.4
   resolution: "faye-websocket@npm:0.11.4"
@@ -8874,7 +8777,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fs-tree-diff@npm:^0.5.2, fs-tree-diff@npm:^0.5.3, fs-tree-diff@npm:^0.5.4, fs-tree-diff@npm:^0.5.6":
+"fs-tree-diff@npm:^0.5.2, fs-tree-diff@npm:^0.5.3, fs-tree-diff@npm:^0.5.6":
   version: 0.5.9
   resolution: "fs-tree-diff@npm:0.5.9"
   dependencies:
@@ -10898,20 +10801,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"merge-trees@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "merge-trees@npm:1.0.1"
-  dependencies:
-    can-symlink: "npm:^1.0.0"
-    fs-tree-diff: "npm:^0.5.4"
-    heimdalljs: "npm:^0.2.1"
-    heimdalljs-logger: "npm:^0.1.7"
-    rimraf: "npm:^2.4.3"
-    symlink-or-copy: "npm:^1.0.0"
-  checksum: 10c0/10363e25101bd9dd90cc2f122f788105a6137cb923fd84c53acc43add18aed97f0276b51ed4184df53879e353cbd12e4bcdf6d6cf82d9939b7dd644b465817f5
-  languageName: node
-  linkType: hard
-
 "merge-trees@npm:^2.0.0":
   version: 2.0.0
   resolution: "merge-trees@npm:2.0.0"
@@ -11204,13 +11093,6 @@ __metadata:
     on-finished: "npm:~2.4.1"
     on-headers: "npm:~1.1.0"
   checksum: 10c0/543ef12deae8c30d12df9cd0412353dc6003a075530a2c093099a91792fa969778d5eeb863f0fdcbd0333f25281b17a5b7bc3e38cf759024679b24ca7b950be9
-  languageName: node
-  linkType: hard
-
-"mousetrap@npm:^1.6.3":
-  version: 1.6.5
-  resolution: "mousetrap@npm:1.6.5"
-  checksum: 10c0/5c361bdbbff3966fd58d70f39b9fe1f8e32c78f3ce65989d83af7aad32a3a95313ce835a8dd8a55cb5de9eeb7c1f0c2b9048631a3073b5606241589e8fc0ba53
   languageName: node
   linkType: hard
 
@@ -12741,7 +12623,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"resolve@npm:^1.10.0, resolve@npm:^1.11.1, resolve@npm:^1.13.1, resolve@npm:^1.17.0, resolve@npm:^1.18.1, resolve@npm:^1.20.0, resolve@npm:^1.22.0, resolve@npm:^1.22.11, resolve@npm:^1.22.14, resolve@npm:^1.22.8, resolve@npm:^1.3.3, resolve@npm:^1.4.0, resolve@npm:^1.8.1":
+"resolve@npm:^1.10.0, resolve@npm:^1.11.1, resolve@npm:^1.13.1, resolve@npm:^1.17.0, resolve@npm:^1.18.1, resolve@npm:^1.20.0, resolve@npm:^1.22.0, resolve@npm:^1.22.11, resolve@npm:^1.22.14, resolve@npm:^1.22.8, resolve@npm:^1.3.3, resolve@npm:^1.4.0":
   version: 1.22.14
   resolution: "resolve@npm:1.22.14"
   dependencies:
@@ -12755,7 +12637,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"resolve@patch:resolve@npm%3A^1.10.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.11.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.13.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.17.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.18.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.20.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.11#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.14#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.8#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.3.3#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.4.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.8.1#optional!builtin<compat/resolve>":
+"resolve@patch:resolve@npm%3A^1.10.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.11.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.13.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.17.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.18.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.20.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.11#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.14#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.8#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.3.3#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.4.0#optional!builtin<compat/resolve>":
   version: 1.22.14
   resolution: "resolve@patch:resolve@npm%3A1.22.14#optional!builtin<compat/resolve>::version=1.22.14&hash=9bd1a5"
   dependencies:
@@ -12858,7 +12740,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rsvp@npm:^4.7.0, rsvp@npm:^4.8.3, rsvp@npm:^4.8.4, rsvp@npm:^4.8.5":
+"rsvp@npm:^4.7.0, rsvp@npm:^4.8.4, rsvp@npm:^4.8.5":
   version: 4.8.5
   resolution: "rsvp@npm:4.8.5"
   checksum: 10c0/7978f01060a48204506a8ebe15cdbd468498f5ae538b1d7ee3e7630375ba7cb2f98df2f596c12d3f4d5d5c21badc1c6ca8009f5142baded8511609a28eabd19a

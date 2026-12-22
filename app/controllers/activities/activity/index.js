@@ -1,5 +1,4 @@
 import Controller from '@ember/controller';
-import { isNone } from '@ember/utils';
 import { service } from '@ember/service';
 
 export default class ActivityIndexController extends Controller {
@@ -7,6 +6,6 @@ export default class ActivityIndexController extends Controller {
 
   get canSubmitResponse() {
     const { form } = this.model;
-    return !isNone(form) && form.get('currentUserCanRespond');
+    return form != null && form.get('currentUserCanRespond');
   }
 }

@@ -1,5 +1,3 @@
-import { isNone } from '@ember/utils';
-
 export default class FormLoadOrCreateUtil {
   constructor(entity) {
     this.entity = entity;
@@ -28,11 +26,9 @@ export default class FormLoadOrCreateUtil {
 
     openQuestions.forEach((question) => {
       const questionId = question.id;
-      const existingAnswers = isNone(groupedAnswers)
-        ? null
-        : groupedAnswers[questionId];
-      const answerExist =
-        !isNone(existingAnswers) && existingAnswers.length > 0;
+      const existingAnswers =
+        groupedAnswers == null ? null : groupedAnswers[questionId];
+      const answerExist = existingAnswers != null && existingAnswers.length > 0;
 
       if (answerExist) {
         question.linkedAnswer = existingAnswers[0];
@@ -46,11 +42,9 @@ export default class FormLoadOrCreateUtil {
 
     closedQuestions.forEach((question) => {
       const questionId = question.id;
-      const existingAnswers = isNone(groupedAnswers)
-        ? null
-        : groupedAnswers[questionId];
-      const answerExist =
-        !isNone(existingAnswers) && existingAnswers.length > 0;
+      const existingAnswers =
+        groupedAnswers == null ? null : groupedAnswers[questionId];
+      const answerExist = existingAnswers != null && existingAnswers.length > 0;
 
       if (question.isMultipleChoice) {
         if (answerExist) {
