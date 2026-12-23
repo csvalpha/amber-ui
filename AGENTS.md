@@ -406,6 +406,7 @@ Temporary fixes needed for `use-ember-modules` / Ember 7. Remove each one when i
 ember-data / WarpDrive (`@warp-drive/legacy`, `@warp-drive/ember`), ember-simple-auth (OAuth2 with amber-api), ember-can, ember-intl, ember-bootstrap, ember-concurrency, ember-power-select, ember-file-upload, ember-cli-mirage, ember-moment, Font Awesome, Sentry
 
 ## Pitfalls
+- Don't use a new Font Awesome icon without adding it to `app/font-awesome.js` (only listed icons are bundled, a missing one renders nothing)
 - Don't use `docker exec ... yarn ...` without `/bin/bash -l` and `nvm use` (PATH, Node version and working dir issues)
 - Don't skip tests or lint, CI runs `lint:hbs`, `lint:js`, `lint:scss` and `test:ember` separately
 - Don't write classic components, actions hashes, `EmberObject.extend` or new `@computed`
