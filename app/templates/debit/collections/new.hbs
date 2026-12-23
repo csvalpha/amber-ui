@@ -95,4 +95,9 @@
       </table>
     </div>
   </div>
+{{else if (eq this.outstanding null)}}
+  <div class='alert alert-warning mt-3' role='alert'>
+    De openstaande bedragen van een vorige incasso konden niet worden geladen.
+    Als die er zijn, komen ze wel automatisch in de nieuwe incasso.
+  </div>
 {{/if}}

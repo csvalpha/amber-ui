@@ -28,7 +28,10 @@ module('Acceptance | forum threads', function (hooks) {
             attributes: { title: `Topic on page ${page}` },
           },
         ],
-        meta: { page_count: 3 }, // eslint-disable-line camelcase
+        // v2 counts the records (stats[total]=count): 3 pages of page[size]
+        meta: {
+          stats: { total: { count: 3 * request.queryParams['page[size]'] } },
+        },
       };
     });
   });

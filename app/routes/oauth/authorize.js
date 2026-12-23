@@ -23,7 +23,8 @@ export default class OauthAuthorizeRoute extends AuthenticatedRoute {
 
       this.fetch
         .fetch(
-          `/oauth/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=${responseType}&state=${state}&scope=${scope}`
+          `/oauth/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=${responseType}&state=${state}&scope=${scope}`,
+          { unversioned: true }
         )
         .then((response) => {
           response.json().then((json) => {

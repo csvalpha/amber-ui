@@ -9,10 +9,6 @@ export default class CollectionEditController extends EditController {
   cancelMessage = 'Incasso aanpassen geannuleerd.';
   successTransitionTarget = 'debit.collections.collection';
 
-  get users() {
-    return this.store.findAll('user');
-  }
-
   @action
   async addUser(user) {
     const transactions = await this.model.transactions;

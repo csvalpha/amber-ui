@@ -30,7 +30,8 @@ export default class Thread extends Model {
   async queryPostsPaged(params = null) {
     if (params) {
       Object.assign(params, {
-        filter: { thread: this.id },
+        // eslint-disable-next-line camelcase -- API filter name
+        filter: { thread_id: this.id },
         sort: 'created_at',
       });
       this.pagingParams = structuredClone(params);

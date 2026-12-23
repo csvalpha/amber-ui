@@ -18,7 +18,9 @@ module('Acceptance | forum', function (hooks) {
     this.server.get('/forum/posts', function (schema, { queryParams }) {
       context.postsPage = queryParams['page[number]'];
       const json = this.serialize(schema.forumPosts.all());
-      json.meta = { page_count: 3 }; // eslint-disable-line camelcase
+      // v2 counts the records (stats[total]=count): 3 pages of page[size]
+      const count = 3 * queryParams['page[size]'];
+      json.meta = { stats: { total: { count } } };
       return json;
     });
   });

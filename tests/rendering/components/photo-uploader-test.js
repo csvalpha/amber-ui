@@ -10,13 +10,13 @@ module('Rendering | Component | photo-uploader', function (hooks) {
   setupRenderingTest(hooks);
 
   test('it renders the drop area', async function (assert) {
-    await render(hbs`<PhotoUploader @url='/api/v1/x/dropzone' />`);
+    await render(hbs`<PhotoUploader @url='/api/v2/x/dropzone' />`);
     assert.dom('.photo-uploader').exists();
   });
 
   test('a file that is too large is rejected without uploading', async function (assert) {
     await render(
-      hbs`<PhotoUploader @url='/api/v1/x/dropzone' @maxFilesize={{0.000001}} />`
+      hbs`<PhotoUploader @url='/api/v2/x/dropzone' @maxFilesize={{0.000001}} />`
     );
     await selectFiles(
       'input[type=file]',
@@ -27,7 +27,7 @@ module('Rendering | Component | photo-uploader', function (hooks) {
   });
 
   test('a file of the wrong type is rejected without uploading', async function (assert) {
-    await render(hbs`<PhotoUploader @url='/api/v1/x/dropzone' />`);
+    await render(hbs`<PhotoUploader @url='/api/v2/x/dropzone' />`);
     await selectFiles(
       'input[type=file]',
       new File(['abc'], 'doc.pdf', { type: 'application/pdf' })
@@ -50,7 +50,7 @@ module('Rendering | Component | photo-uploader', function (hooks) {
     test('a valid photo is posted as "file" with the given headers', async function (assert) {
       this.headers = { Authorization: 'Bearer abc' };
       await render(
-        hbs`<PhotoUploader @url='/api/v1/x/dropzone' @headers={{this.headers}} />`
+        hbs`<PhotoUploader @url='/api/v2/x/dropzone' @headers={{this.headers}} />`
       );
       await selectFiles(
         'input[type=file]',
@@ -68,7 +68,7 @@ module('Rendering | Component | photo-uploader', function (hooks) {
     });
 
     test('a photo with an empty MIME type is accepted by extension', async function (assert) {
-      await render(hbs`<PhotoUploader @url='/api/v1/x/dropzone' />`);
+      await render(hbs`<PhotoUploader @url='/api/v2/x/dropzone' />`);
       await selectFiles(
         'input[type=file]',
         new File(['abc'], 'PHOTO.JPG', { type: '' })
@@ -81,7 +81,7 @@ module('Rendering | Component | photo-uploader', function (hooks) {
 
     test('a failed upload shows an error', async function (assert) {
       this.server.post('/x/dropzone', () => new Response(500));
-      await render(hbs`<PhotoUploader @url='/api/v1/x/dropzone' />`);
+      await render(hbs`<PhotoUploader @url='/api/v2/x/dropzone' />`);
       await selectFiles(
         'input[type=file]',
         new File(['abc'], 'photo.png', { type: 'image/png' })

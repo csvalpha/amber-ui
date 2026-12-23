@@ -13,7 +13,7 @@ export default class PermissionsTableComponent extends Component {
   }
 
   async loadPermissions() {
-    const permissions = await this.store.findAll('permission');
+    const permissions = await this.store.queryAll('permission');
     if (!this.isDestroying && !this.isDestroyed) {
       this.permissions = permissions;
     }

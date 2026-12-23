@@ -66,7 +66,7 @@ export default class GroupsIndexRoute extends AuthenticatedRoute {
     delete params.showAdministrative;
     delete params.showInactive;
     delete params.search;
-    const groups = await this.store.query('group', params);
+    const groups = await this.store.queryAll('group', params);
     if (!sortBoardsByNumber) {
       return groups;
     }

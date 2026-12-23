@@ -4,8 +4,9 @@ import ENV from 'amber-ui/config/environment';
 export default class OAuth2Authenticator extends OAuth2PasswordGrant {
   static id = 'oauth2';
 
-  serverTokenEndpoint = `${ENV.api.hostname}/oauth/token`;
-  serverTokenRevocationEndpoint = `${ENV.api.hostname}/oauth/revoke`;
+  // OAuth has no API version
+  serverTokenEndpoint = `${ENV.api.host}/oauth/token`;
+  serverTokenRevocationEndpoint = `${ENV.api.host}/oauth/revoke`;
   clientId = ENV.clientId;
 
   // Used by the session service to refresh an expired token. On success the

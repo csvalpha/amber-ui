@@ -37,7 +37,8 @@ export default class ThreadsIndexRoute extends AuthenticatedRoute {
   async model(params) {
     const category = this.modelFor('forum.categories.category');
     Object.assign(params, {
-      filter: { category: category.id },
+      // eslint-disable-next-line camelcase -- API filter name
+      filter: { category_id: category.id },
     });
     const threadsPromise = await this.store.queryPaged('forum/thread', params);
     return {

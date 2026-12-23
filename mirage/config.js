@@ -16,10 +16,9 @@ export default function (config) {
 function routes() {
   this.passthrough('/write-coverage');
 
-  this.namespace = '/api/v1';
-
+  // OAuth has no API version
   this.post(
-    '/oauth/token',
+    '/api/oauth/token',
     (schema, request) => {
       const body = {};
       request.requestBody.split('&').forEach((keyValue) => {
@@ -39,6 +38,8 @@ function routes() {
     },
     200
   );
+
+  this.namespace = '/api/v2';
 
   this.resource('articles');
   this.resource('article_comments');

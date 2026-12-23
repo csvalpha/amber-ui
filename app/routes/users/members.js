@@ -20,6 +20,6 @@ export default class UsersMembersRoute extends AuthenticatedRoute {
 
   model(params) {
     params.filter = { group: 'Leden' };
-    return this.store.query('user', params);
+    return this.store.queryAll('user', params);
   }
 }

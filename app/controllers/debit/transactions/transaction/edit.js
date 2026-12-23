@@ -13,10 +13,6 @@ export default class TransactionEditController extends EditController {
     return this.collection;
   }
 
-  get users() {
-    return this.store.findAll('user');
-  }
-
   @action
   async submit() {
     this.collection = await this.model.collection;

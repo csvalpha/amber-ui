@@ -77,15 +77,10 @@
             <span class='col-md-2 form-label'>Toevoegen</span>
 
             <div class='col-sm-10'>
-              <PowerSelect
-                @options={{@users}}
+              <Users::UserSelect
                 @onChange={{@onAddUser}}
-                @searchEnabled={{true}}
-                @searchField='fullNameWithNickname'
-                as |user|
-              >
-                {{user.fullNameWithNickname}}
-              </PowerSelect>
+                @labelField='fullNameWithNickname'
+              />
 
               <FormControlFeedback @errors={{get @model.errors 'memberships'}} />
             </div>

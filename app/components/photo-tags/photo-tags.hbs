@@ -28,16 +28,12 @@
 
   {{#if this.newTagStyle }}
     <div class="photo-tag photo-tag--new" style={{ this.newTagStyle }}>
-      <PowerSelect
-        @options={{this.users}}
+      <Users::UserSelect
         @onChange={{this.storeTag}}
-        @searchEnabled={{true}}
-        @searchField='fullName'
         @registerAPI={{this.openUserSelect}}
-        as |user|
-      >
-        {{user.fullName}}
-      </PowerSelect>
+        @filter={{this.userFilter}}
+        @autoSelect={{false}}
+      />
       <label class='form-check mt-2 mb-0'>
         <input
           type='checkbox'

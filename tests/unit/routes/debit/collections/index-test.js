@@ -42,7 +42,7 @@ module('Unit | Route | debit/collections/index', function (hooks) {
       this.requests[key] = request.queryParams;
       return {
         data: [collection('2'), collection('1', { finalized: true })],
-        meta: { page_count: 1 },
+        meta: { stats: { total: { count: 2 } } },
       };
     });
     this.server.get('/debit/transactions', (schema, request) => {
@@ -105,15 +105,51 @@ module('Unit | Route | debit/collections/index', function (hooks) {
       ['3']
     );
     assert.strictEqual(route.ownFinances.outstandingAmount, 50);
-    assert.strictEqual(this.requests.transactions['filter[user]'], '7');
-    assert.strictEqual(this.requests.transactions['filter[collection]'], '2,1');
+    assert.strictEqual(this.requests.transactions['filter[user_id]'], '7');
+    assert.strictEqual(
+      this.requests.transactions['filter[collection_id]'],
+      '2,1'
+    );
     assert.strictEqual(this.requests.transactions.include, 'collection');
-    assert.strictEqual(this.requests.declarations['filter[user]'], '7');
+    assert.strictEqual(this.requests.declarations['filter[user_id]'], '7');
     assert.strictEqual(
       this.requests.declarations['filter[status]'],
       'pending,approved,partially_paid'
     );
     assert.strictEqual(this.requests.latest['page[size]'], '5');
+  });
+
+  test('afterModel loads every page of the own transactions and declarations', async function (assert) {
+    setupSession(this.owner);
+    // 130 records: a full first page and a part of a second one
+    const page = (type, attributes) => (schema, request) => {
+      const number = Number(request.queryParams['page[number]']);
+      const first = (number - 1) * 100 + 1;
+      const count = number === 1 ? 100 : 30;
+      return {
+        data: Array.from({ length: count }, (_, i) => ({
+          id: String(first + i),
+          type,
+          attributes,
+        })),
+        meta: { stats: { total: { count: 130 } } },
+      };
+    };
+    this.server.get(
+      '/debit/transactions',
+      page('transactions', { amount: '1.0' })
+    );
+    this.server.get(
+      '/declarations',
+      page('declarations', { amount: '1.0', status: 'pending' })
+    );
+    const route = this.owner.lookup('route:debit/collections/index');
+    const collections = await route.model({});
+
+    await route.afterModel(collections, {});
+
+    assert.strictEqual(route.ownFinances.transactions.length, 130);
+    assert.strictEqual(route.ownFinances.declarations.length, 130);
   });
 
   test('afterModel leaves the own numbers empty without a current user', async function (assert) {

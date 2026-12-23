@@ -8,6 +8,11 @@ module('Unit | Authenticator | oauth2', function (hooks) {
   setupTest(hooks);
   setupMirage(hooks);
 
+  // OAuth has no API version (/api/oauth/token)
+  hooks.beforeEach(function () {
+    this.server.namespace = '/api';
+  });
+
   async function refreshError(owner) {
     const authenticator = new OAuth2Authenticator(owner);
     try {

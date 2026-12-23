@@ -14,7 +14,7 @@ export default class ToolsUpcomingBirthdaysComponent extends Component {
   }
 
   async loadUsers() {
-    const users = await this.store.query('user', {
+    const users = await this.store.queryAll('user', {
       // eslint-disable-next-line camelcase
       filter: { upcoming_birthdays: true, group: 'Leden' },
     });
