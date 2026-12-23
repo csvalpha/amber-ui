@@ -16,7 +16,7 @@ export default class ForumPostComponent extends Component {
     const { post } = this.args;
     let header = `${post.author.get(
       'fullNameWithNicknameMd'
-    )} schreef op ${moment(post.createdAt).format('dddd D MMMM gggg @ H:mm')}:`;
+    )} schreef op ${moment(post.createdAt).format('dddd D MMMM YYYY @ H:mm')}:`;
     header = `> ___${header}___  \n`;
     let message = `> ${post.message}`;
     message = message.split('\n').join('\n> ');
