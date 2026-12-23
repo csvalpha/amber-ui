@@ -3,13 +3,15 @@
   @searchEnabled={{true}}
   @selected={{@selected}}
   @onChange={{@onChange}}
+  @onInput={{this.cancelSearch}}
+  @onClose={{this.cancelSearch}}
   @allowClear={{@allowClear}}
   @disabled={{@disabled}}
   @placeholder={{@placeholder}}
   @ariaLabelledBy={{@ariaLabelledBy}}
   @registerAPI={{@registerAPI}}
   @searchMessage='Typ een naam om te zoeken'
-  @noMatchesMessage='Geen gebruikers gevonden'
+  @noMatchesMessage={{this.noMatchesMessage}}
   @loadingMessage='Zoeken...'
   ...attributes
   as |user|

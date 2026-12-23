@@ -50,10 +50,12 @@ module('Unit | Service | store', function (hooks) {
 
   test('queryAll asks page after page until it has every record', async function (assert) {
     const pages = [];
+    const sorts = [];
     this.server.get('/articles', (schema, request) => {
       const number = Number(request.queryParams['page[number]']);
       const size = Number(request.queryParams['page[size]']);
       pages.push(number);
+      sorts.push(request.queryParams.sort);
       // 150 articles: a full first page and half a second one
       const count = Math.min(size, 150 - (number - 1) * size);
       return {
@@ -66,10 +68,23 @@ module('Unit | Service | store', function (hooks) {
       };
     });
 
-    const articles = await this.store.queryAll('article', { sort: 'title' });
+    const articles = await this.store.queryAll('article');
 
     assert.strictEqual(articles.length, 150);
     assert.deepEqual(pages, [1, 2]);
+    assert.deepEqual(sorts, ['id', 'id'], 'pages have a fixed order');
+  });
+
+  test('queryAll keeps the sort it is given', async function (assert) {
+    let sort;
+    this.server.get('/articles', (schema, request) => {
+      sort = request.queryParams.sort;
+      return { data: [] };
+    });
+
+    await this.store.queryAll('article', { sort: 'title' });
+
+    assert.strictEqual(sort, 'title');
   });
 
   test('queryAll stops at the total the API counted', async function (assert) {

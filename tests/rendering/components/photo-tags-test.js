@@ -51,6 +51,45 @@ module('Rendering | Component | photo-tags', function (hooks) {
     assert.dom('.ember-power-select-option').hasText('Nieuw Lid');
   });
 
+  test('it does not tag the only user a search finds without a click', async function (assert) {
+    const created = [];
+    this.store.query = () => Promise.resolve([{ fullName: 'Nieuw Lid' }]);
+    this.store.createRecord = (type, { taggedUser }) => {
+      created.push(taggedUser.fullName);
+      return { save: () => Promise.resolve() };
+    };
+    this.set('photo', { amountOfTags: 0, tags: [], reload() {} });
+    await render(
+      hbs`<PhotoTags::PhotoTags @model={{this.photo}}><img alt='' width='100' height='100' /></PhotoTags::PhotoTags>`
+    );
+
+    await click('img');
+    await fillIn('.ember-power-select-search-input', 'Nieuw');
+    assert.deepEqual(created, []);
+
+    await click('.ember-power-select-option');
+    assert.deepEqual(created, ['Nieuw Lid']);
+  });
+
+  test('it shows an error when the users can not be loaded', async function (assert) {
+    this.store.query = () => Promise.reject(new Error('500'));
+    await render(
+      hbs`<PhotoTags::PhotoTags @model={{this.photo}}><img alt='' width='100' height='100' /></PhotoTags::PhotoTags>`
+    );
+
+    await click('img');
+    await fillIn('.ember-power-select-search-input', 'Lid');
+    assert
+      .dom('.ember-power-select-option')
+      .hasText('Gebruikers laden mislukt.');
+
+    await click('.photo-tag--new input[type=checkbox]');
+    await fillIn('.ember-power-select-search-input', 'Oud');
+    assert
+      .dom('.ember-power-select-option')
+      .hasText('Gebruikers laden mislukt.');
+  });
+
   test('it searches all users when old members are included', async function (assert) {
     await render(
       hbs`<PhotoTags::PhotoTags @model={{this.photo}}><img alt='' width='100' height='100' /></PhotoTags::PhotoTags>`

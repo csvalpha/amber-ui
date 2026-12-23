@@ -119,6 +119,39 @@ module('Unit | Route | debit/collections/index', function (hooks) {
     assert.strictEqual(this.requests.latest['page[size]'], '5');
   });
 
+  test('afterModel loads every page of the own transactions and declarations', async function (assert) {
+    setupSession(this.owner);
+    // 130 records: a full first page and a part of a second one
+    const page = (type, attributes) => (schema, request) => {
+      const number = Number(request.queryParams['page[number]']);
+      const first = (number - 1) * 100 + 1;
+      const count = number === 1 ? 100 : 30;
+      return {
+        data: Array.from({ length: count }, (_, i) => ({
+          id: String(first + i),
+          type,
+          attributes,
+        })),
+        meta: { stats: { total: { count: 130 } } },
+      };
+    };
+    this.server.get(
+      '/debit/transactions',
+      page('transactions', { amount: '1.0' })
+    );
+    this.server.get(
+      '/declarations',
+      page('declarations', { amount: '1.0', status: 'pending' })
+    );
+    const route = this.owner.lookup('route:debit/collections/index');
+    const collections = await route.model({});
+
+    await route.afterModel(collections, {});
+
+    assert.strictEqual(route.ownFinances.transactions.length, 130);
+    assert.strictEqual(route.ownFinances.declarations.length, 130);
+  });
+
   test('afterModel leaves the own numbers empty without a current user', async function (assert) {
     setupSession(this.owner, null);
     const route = this.owner.lookup('route:debit/collections/index');

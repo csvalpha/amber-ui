@@ -21,7 +21,7 @@ export default class CollectionsNewRoute extends AuthenticatedRoute {
         filter: { outstanding: true },
       });
     } catch {
-      // Leave outstanding empty, the form is shown anyway
+      // Leave outstanding empty, the page shows a warning instead
     }
   }
 

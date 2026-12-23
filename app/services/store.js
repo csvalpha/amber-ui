@@ -55,10 +55,12 @@ export default class StoreService extends LegacyStore {
 
   // Every record, for lists that must be complete (a select of all groups, the permissions table).
   // The API returns at most MAX_PAGE_SIZE records per request, so this asks page after page.
+  // Without a sort the order can differ per page, so records could be missing or double.
   async queryAll(modelName, params = {}) {
     const records = [];
     for (let number = 1; ; number++) {
       const page = await this.query(modelName, {
+        sort: 'id',
         ...params,
         page: { number, size: MAX_PAGE_SIZE },
         stats: { total: 'count' },
