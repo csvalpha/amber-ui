@@ -17,6 +17,6 @@ export default class MailAliasesIndexRoute extends AuthenticatedRoute {
   }
 
   model(params) {
-    return this.store.query('mail-alias', params);
+    return this.store.queryAll('mail-alias', params);
   }
 }

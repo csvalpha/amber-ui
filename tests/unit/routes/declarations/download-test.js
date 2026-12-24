@@ -28,7 +28,7 @@ function setup(owner, { permissions = [], memberOf = [] } = {}) {
   const route = owner.lookup('route:declarations/download');
   const queries = [];
   route.store = {
-    query: async (modelName, params) => {
+    queryAll: async (modelName, params) => {
       queries.push([modelName, params]);
       return [{ id: '7' }, { id: '8' }, { id: '9' }];
     },

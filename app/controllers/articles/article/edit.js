@@ -32,7 +32,7 @@ export default class ArticleEditController extends EditController {
 
   get groups() {
     if (this.abilities.can('select all groups for articles')) {
-      return this.store.findAll('group');
+      return this.store.queryAll('group');
     }
 
     return this.session.currentUser.get('groups');

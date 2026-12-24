@@ -1,5 +1,4 @@
 import ApplicationSerializer from 'amber-ui/serializers/application';
-import { isNone } from '@ember/utils';
 
 // What CollectionResource.creatable_fields accepts in amber-api (updatable_fields is the same),
 // the other attributes are read only
@@ -11,7 +10,7 @@ export default class DebitCollectionSerializer extends ApplicationSerializer {
       return;
     }
     // Without a cap the API uses its default (200); null would be rejected
-    if (key === 'maxUserAmount' && isNone(snapshot.attr(key))) {
+    if (key === 'maxUserAmount' && snapshot.attr(key) == null) {
       return;
     }
     super.serializeAttribute(...arguments);

@@ -28,12 +28,10 @@ export default JSONAPISerializer.extend({
     const json = JSONAPISerializer.prototype.serialize.apply(this, arguments);
 
     if (this.isCollection(object)) {
-      /* eslint-disable camelcase */
       json.meta = {
-        // When there are no models, there is no page. Otherwise, all models are in 1 page.
-        total_pages: object.length > 0 ? 1 : 0,
+        // Like the API with stats[total]=count; Mirage does not page, so all models are in 1 page
+        stats: { total: { count: object.length } },
       };
-      /* eslint-enable camelcase */
     }
 
     return json;

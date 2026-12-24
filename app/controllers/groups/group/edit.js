@@ -23,10 +23,6 @@ export default class GroupEditController extends EditController {
     return GroupKinds.map(this._groupKindToOption);
   }
 
-  get users() {
-    return this.store.findAll('user');
-  }
-
   @action
   async addUser(user) {
     const memberships = await this.model.memberships;

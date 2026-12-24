@@ -19,11 +19,7 @@ export default class MailAliasEditController extends EditController {
   }
 
   get groups() {
-    return this.store.findAll('group');
-  }
-
-  get users() {
-    return this.store.findAll('user');
+    return this.store.queryAll('group');
   }
 
   get anyUser() {

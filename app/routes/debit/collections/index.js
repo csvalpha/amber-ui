@@ -21,7 +21,7 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
   }
 
   // The current user's own numbers: their transactions on these collections and the open one,
-  // and their open declarations. The page still works when these can not be loaded.
+  // and their open declarations, all of them because they are added up. The page still works when these can not be loaded.
   async afterModel(collections, transition) {
     await super.afterModel(collections, transition);
     this.ownFinances = null;
@@ -40,13 +40,18 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
 
       const [transactions, declarations, ownUser] = await Promise.all([
         ids.size
-          ? this.store.query('debit/transaction', {
-              filter: { user: user.id, collection: [...ids].join(',') },
+          ? this.store.queryAll('debit/transaction', {
+              // eslint-disable-next-line camelcase -- API filter names
+              filter: { user_id: user.id, collection_id: [...ids].join(',') },
               include: 'collection',
             })
           : [],
-        this.store.query('declaration', {
-          filter: { user: user.id, status: 'pending,approved,partially_paid' },
+        this.store.queryAll('declaration', {
+          filter: {
+            // eslint-disable-next-line camelcase -- API filter name
+            user_id: user.id,
+            status: 'pending,approved,partially_paid',
+          },
         }),
         // Reloaded for an up to date outstanding amount
         this.store.findRecord('user', user.id, { reload: true }),
@@ -55,8 +60,8 @@ export default class CollectionsIndexRoute extends AuthenticatedRoute {
       this.ownFinances = {
         userId: user.id,
         openCollection,
-        transactions: [...transactions],
-        declarations: [...declarations],
+        transactions,
+        declarations,
         outstandingAmount: ownUser.outstandingAmount ?? 0,
       };
     } catch {

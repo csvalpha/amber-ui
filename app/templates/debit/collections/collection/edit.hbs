@@ -33,17 +33,11 @@
       <span class='col-md-2 form-label'>Toevoegen</span>
 
       <div class='col-sm-10'>
-        <PowerSelect
-          @options={{this.users}}
+        <Users::UserSelect
           @onChange={{this.addUser}}
           @selected={{this.transaction.user}}
-          @searchEnabled={{true}}
-          @searchField='fullName'
           @allowClear={{true}}
-          as |user|
-        >
-          {{user.fullName}}
-        </PowerSelect>
+        />
       </div>
     </div>
 

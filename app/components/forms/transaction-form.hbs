@@ -23,15 +23,10 @@
         <span class='col-md-2 form-label'>Gebruiker</span>
 
         <div class='col-md-10'>
-          <PowerSelect
+          <Users::UserSelect
             @selected={{@model.user.content}}
-            @options={{@users}}
             @onChange={{@onSetUser}}
-            @searchField='fullName'
-            as |user|
-          >
-            {{user.fullName}}
-          </PowerSelect>
+          />
         </div>
       </div>
 

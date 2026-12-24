@@ -18,7 +18,8 @@ export default class CollectionsNewController extends EditController {
 
   validExtensions = ['csv', 'ods', 'xlsx', 'xlsm'];
 
-  // Set by the route: the members who still owe something from a previous collection
+  // Set by the route: the members who still owe something from a previous collection, null when they
+  // could not be loaded
   @tracked outstanding = null;
 
   // Per member what the new collection takes over

@@ -4,6 +4,7 @@ import { click, render } from '@ember/test-helpers';
 import Service from '@ember/service';
 import { helper } from '@ember/component/helper';
 import hbs from 'htmlbars-inline-precompile';
+import moment from 'moment';
 
 module('Rendering | Component | forum/forum-post', function (hooks) {
   setupRenderingTest(hooks);
@@ -61,5 +62,24 @@ module('Rendering | Component | forum/forum-post', function (hooks) {
     assert.strictEqual(this.quotes.length, 1);
     assert.true(this.quotes[0].startsWith('> ___Jan Jansen schreef op'));
     assert.true(this.quotes[0].endsWith('> first line\n> second line'));
+  });
+
+  test('a quote from the first days of January shows the calendar year', async function (assert) {
+    // In Dutch week numbering, 1 January 2027 still falls in the last week of 2026
+    const originalLocale = moment.locale();
+    moment.locale('nl');
+
+    try {
+      this.post.createdAt = new Date(2027, 0, 1, 10, 0);
+      this.addQuote = (quote) => (this.quote = quote);
+      await render(
+        hbs`<Forum::ForumPost @post={{this.post}} @addQuote={{this.addQuote}} />`
+      );
+
+      await click('[data-icon="quote-left"]');
+      assert.true(this.quote.includes('vrijdag 1 januari 2027 @ 10:00'));
+    } finally {
+      moment.locale(originalLocale);
+    }
   });
 });

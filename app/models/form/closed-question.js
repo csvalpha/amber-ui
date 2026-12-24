@@ -1,6 +1,6 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { all } from 'rsvp';
-import { compare } from '@ember/utils';
+import { compare } from 'amber-ui/utils/compare';
 
 export default class ClosedQuestion extends Model {
   @attr question;

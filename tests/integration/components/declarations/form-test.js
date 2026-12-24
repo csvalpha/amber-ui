@@ -99,7 +99,7 @@ module('Integration | Component | declarations/form', function (hooks) {
     );
   }
 
-  test('the treasurer can declare for another member', async function (assert) {
+  test('the treasurer can declare for another member, the only match is picked', async function (assert) {
     setupTreasurer(this.owner);
     let params = null;
     this.server.get('/users', (schema, request) => {
@@ -116,14 +116,16 @@ module('Integration | Component | declarations/form', function (hooks) {
     assert
       .dom('[data-test-declaration-user] .ember-power-select-trigger')
       .hasAttribute('aria-labelledby', 'declaration-user-label');
+    assert.strictEqual(params, null, 'no users are loaded up front');
     await click('[data-test-declaration-user] .ember-power-select-trigger');
-    await click('.ember-power-select-option');
+    await fillIn('.ember-power-select-search-input', 'Ann');
 
     assert.strictEqual(this.model.belongsTo('user').id(), '9');
-    assert.strictEqual(
-      params['fields[users]'],
-      'first_name,last_name_prefix,last_name'
-    );
+    assert
+      .dom('.ember-power-select-dropdown')
+      .doesNotExist('the dropdown closes');
+    assert.strictEqual(params['filter[search]'], 'Ann');
+    assert.strictEqual(params['page[size]'], '20');
   });
 
   test('the member can not be changed on an existing declaration', async function (assert) {

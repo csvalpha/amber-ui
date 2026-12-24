@@ -15,13 +15,15 @@ module('Unit | Service | store', function (hooks) {
   });
 
   test('queryPaged converts paging params and exposes page meta', async function (assert) {
-    assert.expect(5);
+    assert.expect(6);
     this.server.createList('article', 3);
     this.server.get('/articles', function (schema, request) {
       assert.strictEqual(request.queryParams['page[number]'], '2');
       assert.strictEqual(request.queryParams['page[size]'], '5');
+      assert.strictEqual(request.queryParams['stats[total]'], 'count');
       const json = this.serialize(schema.articles.all());
-      json.meta = { page_count: 4 };
+      // 18 articles in pages of 5 are 4 pages
+      json.meta = { stats: { total: { count: 18 } } };
       return json;
     });
 
@@ -40,11 +42,64 @@ module('Unit | Service | store', function (hooks) {
     this.server.get('/articles', function (schema, request) {
       assert.strictEqual(request.queryParams['page[size]'], '25');
       const json = this.serialize(schema.articles.all());
-      json.meta = { page_count: 1 };
       return json;
     });
 
     await this.store.queryPaged('article', { page: 1 });
+  });
+
+  test('queryAll asks page after page until it has every record', async function (assert) {
+    const pages = [];
+    const sorts = [];
+    this.server.get('/articles', (schema, request) => {
+      const number = Number(request.queryParams['page[number]']);
+      const size = Number(request.queryParams['page[size]']);
+      pages.push(number);
+      sorts.push(request.queryParams.sort);
+      // 150 articles: a full first page and half a second one
+      const count = Math.min(size, 150 - (number - 1) * size);
+      return {
+        data: Array.from({ length: count }, (_, i) => ({
+          id: String((number - 1) * size + i + 1),
+          type: 'articles',
+          attributes: { title: 'Article' },
+        })),
+        meta: { stats: { total: { count: 150 } } },
+      };
+    });
+
+    const articles = await this.store.queryAll('article');
+
+    assert.strictEqual(articles.length, 150);
+    assert.deepEqual(pages, [1, 2]);
+    assert.deepEqual(sorts, ['id', 'id'], 'pages have a fixed order');
+  });
+
+  test('queryAll keeps the sort it is given', async function (assert) {
+    let sort;
+    this.server.get('/articles', (schema, request) => {
+      sort = request.queryParams.sort;
+      return { data: [] };
+    });
+
+    await this.store.queryAll('article', { sort: 'title' });
+
+    assert.strictEqual(sort, 'title');
+  });
+
+  test('queryAll stops at the total the API counted', async function (assert) {
+    // Mirage does not page: every request returns all records
+    this.server.createList('article', 100);
+    let requests = 0;
+    this.server.get('/articles', function (schema) {
+      requests++;
+      return this.serialize(schema.articles.all());
+    });
+
+    const articles = await this.store.queryAll('article');
+
+    assert.strictEqual(articles.length, 100);
+    assert.strictEqual(requests, 1);
   });
 
   test('findRecord goes through the adapter and serializer', async function (assert) {
@@ -170,6 +225,38 @@ module('Unit | Service | store', function (hooks) {
     const reloaded = await record.hasMany('posts').reload();
 
     assert.strictEqual(reloaded.length, 2);
+  });
+
+  test('loading a hasMany skips new records without an id', async function (assert) {
+    const requests = [];
+    this.server.get('/form/responses/:id', (schema, request) => {
+      requests.push(request.url);
+      return { data: { id: request.params.id, type: 'responses' } };
+    });
+    this.server.get('/form/responses', (schema, request) => {
+      requests.push(request.url);
+      return { data: [] };
+    });
+    this.store.push({
+      data: {
+        id: '1',
+        type: 'form/form',
+        relationships: {
+          responses: { data: [{ id: '2', type: 'form/response' }] },
+        },
+      },
+    });
+    const form = this.store.peekRecord('form/form', '1');
+    const newResponse = this.store.createRecord('form/response', { form });
+
+    const responses = await form.responses;
+
+    assert.deepEqual(requests, ['/api/v2/form/responses/2']);
+    assert.deepEqual(
+      responses.map((response) => response.id),
+      ['2', null]
+    );
+    assert.true(responses.includes(newResponse));
   });
 });
 

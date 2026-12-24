@@ -5,8 +5,24 @@ import { waitForPromise } from '@ember/test-waiters';
 export default class FetchService extends Service {
   @service session;
 
-  fetch(url, args = {}) {
-    url = ENV.api.hostname + url;
+  // `url` is relative to the API version (/declarations/1/book); pass `unversioned: true` for
+  // endpoints without a version, such as OAuth (/oauth/authorize)
+  fetch(url, { unversioned = false, ...args } = {}) {
+    // The waiter makes tests wait for the request, like settled() does for
+    // ember-data requests.
+    return waitForPromise(this._fetch(url, unversioned, args));
+  }
+
+  async _fetch(url, unversioned, args) {
+    const prefix = unversioned
+      ? ENV.api.host
+      : `${ENV.api.host}/${ENV.api.version}`;
+    url = prefix + url;
+    try {
+      await this.session.ensureValidAccessToken();
+    } catch {
+      // The request below gets a 401, which the caller handles
+    }
 
     if (!args.headers) {
       args.headers = {};
@@ -17,9 +33,7 @@ export default class FetchService extends Service {
       args.headers.Authorization = authorization;
     }
 
-    // The waiter makes tests wait for the request, like settled() does for
-    // ember-data requests.
-    return waitForPromise(fetch(url, args));
+    return fetch(url, args);
   }
 
   post(url, args = {}) {

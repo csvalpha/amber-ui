@@ -6,6 +6,6 @@ export default class MailModerationsIndexRoute extends AuthenticatedRoute {
   }
 
   model(params) {
-    return this.store.query('stored-mail', params);
+    return this.store.queryAll('stored-mail', params);
   }
 }

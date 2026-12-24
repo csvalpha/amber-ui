@@ -11,7 +11,7 @@ export default class PhotoAlbumsNewController extends NewController {
 
   get groups() {
     if (this.abilities.can('select all groups for photo-albums')) {
-      return this.store.findAll('group');
+      return this.store.queryAll('group');
     }
 
     return this.session.currentUser.get('groups');

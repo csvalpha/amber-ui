@@ -30,7 +30,9 @@ module.exports = function (environment) {
     maxFilesize: 8.5, // MB
 
     api: {
-      hostname: '/api/v1',
+      // Data goes to `${host}/${version}`, OAuth (login) to `${host}/oauth`, which has no version
+      host: '/api',
+      version: 'v2',
     },
 
     'ember-moment': {

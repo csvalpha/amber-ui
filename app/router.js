@@ -4,31 +4,6 @@ import config from 'amber-ui/config/environment';
 export default class Router extends EmberRouter {
   location = config.locationType;
   rootURL = config.rootURL;
-
-  constructor() {
-    super(...arguments);
-
-    this.on('routeDidChange', () => {
-      if (!config.googleAnalytics) {
-        return;
-      }
-
-      if (typeof gtag === 'undefined') {
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () {
-          window.dataLayer.push(arguments);
-        };
-
-        window.gtag('js', new Date());
-      }
-
-      /* eslint-disable camelcase */
-      window.gtag('config', config.googleAnalytics.webPropertyId, {
-        page_path: this.url,
-      });
-      /* eslint-enable camelcase */
-    });
-  }
 }
 
 Router.map(function () {
@@ -239,7 +214,7 @@ Router.map(function () {
         this.route('privacy');
         this.route('security');
       });
-      this.route('destroy');
+      this.route('archive');
 
       this.route('groups');
       this.route('mail');

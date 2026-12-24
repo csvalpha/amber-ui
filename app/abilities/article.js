@@ -1,4 +1,3 @@
-import { isNone } from '@ember/utils';
 import { Ability } from 'ember-can';
 import { service } from '@ember/service';
 
@@ -38,6 +37,6 @@ export default class Article extends Ability {
     // determine whether to show the edit button
 
     const { currentUser } = this.session;
-    return !isNone(currentUser) && article.isOwner(currentUser);
+    return currentUser != null && article.isOwner(currentUser);
   }
 }

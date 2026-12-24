@@ -26,6 +26,11 @@ You will need the following things properly installed on your computer.
 * Visit your app at [http://localhost:4200](http://localhost:4200).
 * Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
 
+If the page doesn't reload after you save a file, for example when you edit on Windows and run the app in the Docker
+development container, let Ember check the files for changes itself:
+
+* `ember serve --watcher=polling`
+
 ### Code Generators
 
 Make use of the many generators for code, try `ember help generate` for more details

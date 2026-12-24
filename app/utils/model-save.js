@@ -1,17 +1,16 @@
-import { isNone } from '@ember/utils';
 export default class ModelSaveUtil {
   constructor(entity) {
     this.entity = entity;
   }
 
   sendSuccess() {
-    if (!isNone(this.entity?.successMessage)) {
+    if (this.entity?.successMessage != null) {
       this.entity.flashNotice?.sendSuccess(this.entity.successMessage);
     }
   }
 
   sendCancel() {
-    if (!isNone(this.entity?.cancelMessage)) {
+    if (this.entity?.cancelMessage != null) {
       this.entity.flashNotice?.sendInfo(this.entity.cancelMessage);
     }
   }
@@ -28,14 +27,14 @@ export default class ModelSaveUtil {
 
   redirectSuccess() {
     const targetModel = this.entity?.successTransitionModel;
-    if (!isNone(this.entity.successTransitionTarget)) {
+    if (this.entity.successTransitionTarget != null) {
       this.transition(this.entity.successTransitionTarget, targetModel);
     }
   }
 
   redirectCancel() {
     const targetModel = this.entity?.cancelTransitionModel;
-    if (!isNone(this.entity.cancelTransitionTarget)) {
+    if (this.entity.cancelTransitionTarget != null) {
       this.transition(this.entity.cancelTransitionTarget, targetModel);
     }
   }
@@ -76,7 +75,7 @@ export default class ModelSaveUtil {
 
   async saveModel(model) {
     this.entity.errorMessage = null;
-    if (!isNone(model)) {
+    if (model != null) {
       try {
         const savedModel = await model.save();
         this.onSuccess(savedModel);
@@ -88,7 +87,7 @@ export default class ModelSaveUtil {
 
   async saveModelWithForm(model) {
     this.entity.errorMessage = null;
-    if (!isNone(model)) {
+    if (model != null) {
       try {
         const savedModel = await model.saveWithForm();
         this.onSuccess(savedModel);
@@ -100,7 +99,7 @@ export default class ModelSaveUtil {
 
   destroyModel(model) {
     this.entity.errorMessage = null;
-    if (!isNone(model)) {
+    if (model != null) {
       model
         .destroyRecord()
         .then(() => {

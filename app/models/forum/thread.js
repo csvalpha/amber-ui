@@ -1,6 +1,5 @@
 import Model, { belongsTo, hasMany, attr } from '@ember-data/model';
 import { service } from '@ember/service';
-import { isNone } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
 
 export default class Thread extends Model {
@@ -31,7 +30,8 @@ export default class Thread extends Model {
   async queryPostsPaged(params = null) {
     if (params) {
       Object.assign(params, {
-        filter: { thread: this.id },
+        // eslint-disable-next-line camelcase -- API filter name
+        filter: { thread_id: this.id },
         sort: 'created_at',
       });
       this.pagingParams = structuredClone(params);
@@ -55,7 +55,7 @@ export default class Thread extends Model {
 
   async saveWithFirstPost() {
     const post = await this.firstPost;
-    if (isNone(post.message)) {
+    if (post.message == null) {
       throw new Error('Je moet eerst een bericht invullen.');
     } else {
       const response = await this.save();

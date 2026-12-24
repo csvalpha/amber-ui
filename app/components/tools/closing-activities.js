@@ -16,7 +16,7 @@ export default class ToolsClosingActivitiesComponent extends Component {
         filter: { closing: true },
         // Include form for correct display of form-opened-label
         include: 'form',
-        sort: 'form.respond_until',
+        sort: 'form_respond_until',
       })
       .then((result) => {
         this.activities = result;

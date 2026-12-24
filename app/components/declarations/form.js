@@ -11,8 +11,6 @@ export default class DeclarationFormComponent extends Component {
   @tracked receiptFileName = null;
   // The committees a declaration can be for
   @tracked groups = [];
-  // The members the treasurer can declare for
-  @tracked users = [];
 
   validMimetypes = 'image/jpeg,image/png,application/pdf';
   validExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
@@ -23,9 +21,6 @@ export default class DeclarationFormComponent extends Component {
     this.receiptMissing =
       Boolean(model.missingReceiptReason) && !model.hasReceipt;
     this.loadGroups();
-    if (this.canChooseUser) {
-      this.loadUsers();
-    }
   }
 
   // The treasurer can declare for another member, the member of a declaration never changes
@@ -35,29 +30,14 @@ export default class DeclarationFormComponent extends Component {
     );
   }
 
-  // Without users (or when they can not be loaded) the declaration is for yourself
-  async loadUsers() {
-    try {
-      // Only the name: the full users (with all their relationships) take seconds to load
-      const users = await this.store.query('user', {
-        sort: 'first_name',
-        fields: { users: 'first_name,last_name_prefix,last_name' },
-      });
-      this.users = [...users];
-    } catch {
-      this.users = [];
-    }
-  }
-
   // Without committees (or when they can not be loaded) the select is hidden
   async loadGroups() {
     try {
-      const groups = await this.store.query('group', {
+      this.groups = await this.store.queryAll('group', {
         // eslint-disable-next-line camelcase -- API filter name
         filter: { declarations_allowed: true },
         sort: 'name',
       });
-      this.groups = [...groups];
     } catch {
       this.groups = [];
     }

@@ -1,6 +1,5 @@
 import { action } from '@ember/object';
 import { service } from '@ember/service';
-import { isNone } from '@ember/utils';
 import moment from 'moment';
 import InputTimeInputComponent from './time-input';
 
@@ -30,7 +29,7 @@ export default class InputDateInputComponent extends InputTimeInputComponent {
   }
 
   get inputValue() {
-    return isNone(this.args.dateValue) ? '' : super.inputValue;
+    return this.args.dateValue == null ? '' : super.inputValue;
   }
 
   // An emptied input clears the date, so an optional date can be removed again
