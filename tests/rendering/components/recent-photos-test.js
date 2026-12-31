@@ -8,7 +8,7 @@ function photo(id) {
   return {
     id,
     imageThumbUrl: `/photo-${id}.jpg`,
-    photoAlbum: { id: '1' },
+    photoAlbumId: '1',
   };
 }
 

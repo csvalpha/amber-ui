@@ -39,6 +39,11 @@ export default class Photo extends Model {
   @hasMany('photo-tag', { async: true, inverse: 'photo' }) tags;
 
   // Getters
+  // For links: photo.photoAlbum would load the album of every photo
+  get photoAlbumId() {
+    return this.belongsTo('photoAlbum').id();
+  }
+
   get hasExif() {
     return exif.filter((field) => this[`exif${field}`] !== null).length > 0;
   }

@@ -27,6 +27,19 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
 
   async ajax(...args) {
     try {
+      return await this.ajaxWithValidToken(...args);
+    } catch (error) {
+      // When the connection drops halfway a response, WarpDrive parses the
+      // network error as JSON. Report the network error instead.
+      if (error instanceof SyntaxError && error.payload instanceof Error) {
+        throw error.payload;
+      }
+      throw error;
+    }
+  }
+
+  async ajaxWithValidToken(...args) {
+    try {
       await this.session.ensureValidAccessToken();
     } catch {
       // The request below gets a 401, which is handled there
@@ -91,6 +104,25 @@ export default class ApplicationAdapter extends JSONAPIAdapter {
         return { ...payload, data, included };
       }
     }
+  }
+
+  // Loads records by id. The API returns 25 records unless a page size is asked,
+  // and at most MAX_PAGE_SIZE.
+  findMany(store, type, ids, snapshots) {
+    const url = this.buildURL(type.modelName, ids, snapshots, 'findMany');
+    return this.ajax(url, 'GET', {
+      data: { filter: { id: ids.join(',') }, page: { size: MAX_PAGE_SIZE } },
+    });
+  }
+
+  groupRecordsForFindMany(...args) {
+    return super.groupRecordsForFindMany(...args).flatMap((group) => {
+      const pages = [];
+      for (let i = 0; i < group.length; i += MAX_PAGE_SIZE) {
+        pages.push(group.slice(i, i + MAX_PAGE_SIZE));
+      }
+      return pages;
+    });
   }
 
   // Some internal query params should be mapped to other params for API requests

@@ -30,6 +30,15 @@ export default class OAuth2Authenticator extends OAuth2PasswordGrant {
     }
   }
 
+  // ember-simple-auth's refresh timer ignores this promise and it rejects
+  // without a reason, for example when a laptop wakes up offline. The session
+  // service refreshes again before the next request, so nothing is lost.
+  _refreshAccessToken(...args) {
+    const refresh = super._refreshAccessToken(...args);
+    refresh.catch(() => {});
+    return refresh;
+  }
+
   makeRequest(url, data, headers) {
     const isRefresh = data.grant_type === 'refresh_token';
     return super.makeRequest(url, data, headers).catch((failure) => {

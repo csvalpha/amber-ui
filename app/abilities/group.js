@@ -29,14 +29,15 @@ export default class Group extends Ability {
     return this.session.hasPermission('group.update');
   }
 
+  // Uses the memberships of the user, not those of the group: the API refuses
+  // the latter (403) to users without membership.read
   isGroupMember(group) {
     const { currentUser } = this.session;
     return (
       currentUser != null &&
-      (group.get('memberships').content ?? [])
-        .filter((membership) => membership.userIsCurrentlyMember)
-        .map((membership) => membership.get('user.id'))
-        .includes(currentUser.get('id'))
+      currentUser.currentMemberships.some(
+        (membership) => membership.group.get('id') === group.get('id')
+      )
     );
   }
 }

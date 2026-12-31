@@ -71,6 +71,9 @@ module.exports = function (defaults) {
     },
 
     fingerprint: {
+      // A service worker needs a fixed URL: a page from before a deploy would
+      // ask for a hashed file that is gone
+      exclude: ['sw.js'],
       extensions: ['js', 'css', 'png', 'jpg', 'gif', 'map', 'svg'],
       replaceExtensions: ['html', 'css', 'js', 'json'],
     },

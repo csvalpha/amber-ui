@@ -8,6 +8,10 @@ export default class PostRoute extends AuthenticatedRoute {
   }
 
   model(params) {
-    return this.store.findRecord('forum/post', params.post_id, params);
+    // Wait for the API: someone else can have deleted the post, which then
+    // shows the not found page instead of a form for a post that is gone
+    return this.store.findRecord('forum/post', params.post_id, {
+      reload: true,
+    });
   }
 }

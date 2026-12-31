@@ -10,7 +10,7 @@
         {{#each this.photosWithComments as |photo|}}
           <LinkTo
             @route='photo-albums.photo-album.photos.photo'
-            @models={{array photo.photoAlbum.id photo.id}}
+            @models={{array photo.photoAlbumId photo.id}}
             class='picture-link col-xs'
           >
             <img alt='' class='featured-picture' src={{photo.imageThumbUrl}} />

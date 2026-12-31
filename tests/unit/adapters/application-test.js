@@ -69,4 +69,47 @@ module('Unit | Adapter | application', function (hooks) {
     assert.verifySteps([]);
     assert.deepEqual(requests, ['Bearer expired']);
   });
+
+  test('records loaded by id are asked in pages of at most 100', async function (assert) {
+    const requests = [];
+    this.server.get('/users', (schema, { queryParams }) => {
+      const ids = queryParams['filter[id]'].split(',');
+      const size = queryParams['page[size]'];
+      requests.push({ ids: ids.length, size });
+      return {
+        // Like the API, which returns 25 records when no size is asked
+        data: ids.slice(0, size ?? 25).map((id) => ({ type: 'users', id })),
+      };
+    });
+
+    const store = this.owner.lookup('service:store');
+    const ids = Array.from({ length: 130 }, (_, index) => `${index + 1}`);
+    const users = await Promise.all(
+      ids.map((id) => store.findRecord('user', id))
+    );
+
+    assert.deepEqual(
+      users.map(({ id }) => id),
+      ids
+    );
+    assert.deepEqual(requests, [
+      { ids: 100, size: '100' },
+      { ids: 30, size: '100' },
+    ]);
+  });
+
+  test('a connection dropped halfway a response is a network error', async function (assert) {
+    const adapter = this.owner.lookup('service:store').adapterFor('user');
+    adapter._fetchRequest = async () => ({
+      ok: true,
+      status: 200,
+      headers: new Headers(),
+      text: () => Promise.reject(new TypeError('Load failed')),
+    });
+
+    await assert.rejects(
+      adapter.ajax('/users', 'GET'),
+      /TypeError: Load failed/
+    );
+  });
 });
