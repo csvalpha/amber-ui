@@ -99,7 +99,9 @@ export default class ModelSaveUtil {
 
   destroyModel(model) {
     this.entity.errorMessage = null;
-    if (model != null) {
+    // A double click must not delete the record twice
+    if (model != null && model !== this.destroyingModel) {
+      this.destroyingModel = model;
       model
         .destroyRecord()
         .then(() => {
@@ -107,6 +109,7 @@ export default class ModelSaveUtil {
           this.onSuccess();
         })
         .catch((error) => {
+          this.destroyingModel = null;
           this.onError(error);
         });
     }

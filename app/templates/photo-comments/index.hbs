@@ -24,7 +24,7 @@
               <div class='col p-0'>
                 <LinkTo
                   @route='photo-albums.photo-album.photos.photo'
-                  @models={{array photo.photoAlbum photo.id}}
+                  @models={{array photo.photoAlbumId photo.id}}
                 >
                   <PhotoAlbums::Photo @model={{photo}} @showInfo={{false}} />
                 </LinkTo>

@@ -79,9 +79,12 @@ export default class Response extends DirtySaveModel {
     return response;
   }
 
-  async rollbackAttributesAndAnswers() {
-    [this, ...(await this.answersPromise)].forEach((model) =>
-      model.rollbackAttributes()
-    );
+  // Only the loaded answers can have changes, so don't load the others
+  rollbackAttributesAndAnswers() {
+    [
+      this,
+      ...(this.hasMany('openQuestionAnswers').value() ?? []),
+      ...(this.hasMany('closedQuestionAnswers').value() ?? []),
+    ].forEach((model) => model.rollbackAttributes());
   }
 }

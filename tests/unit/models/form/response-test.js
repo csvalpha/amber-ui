@@ -57,4 +57,40 @@ module('Unit | Model | form/response', function (hooks) {
     assert.false(response.hasDirtyAttributes);
     assert.strictEqual(await response.saveIfDirty(), response);
   });
+
+  test('rollbackAttributesAndAnswers rolls back the loaded answers and loads no others', function (assert) {
+    this.server.get('/form/closed_question_answers', () => {
+      assert.step('request');
+      return { data: [] };
+    });
+    const store = this.owner.lookup('service:store');
+    const response = store.push({
+      data: {
+        id: '1',
+        type: 'form/response',
+        relationships: {
+          openQuestionAnswers: {
+            data: [{ type: 'form/open-question-answer', id: '3' }],
+          },
+          closedQuestionAnswers: {
+            links: { related: '/v2/form/closed_question_answers' },
+          },
+        },
+      },
+      included: [
+        {
+          id: '3',
+          type: 'form/open-question-answer',
+          attributes: { answer: 'Ja' },
+        },
+      ],
+    });
+    const answer = store.peekRecord('form/open-question-answer', '3');
+    answer.answer = 'Nee';
+
+    response.rollbackAttributesAndAnswers();
+
+    assert.strictEqual(answer.answer, 'Ja');
+    assert.verifySteps([]);
+  });
 });

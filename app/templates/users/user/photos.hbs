@@ -10,7 +10,7 @@
       <div class='col-md-3 col-xs-6 photo-album-image-card'>
         <LinkTo
           @route='photo-albums.photo-album.photos.photo'
-          @models={{array photo.photoAlbum photo.id}}
+          @models={{array photo.photoAlbumId photo.id}}
         >
           <img alt='Foto' class='image' src='{{photo.imageThumbUrl}}' />
         </LinkTo>

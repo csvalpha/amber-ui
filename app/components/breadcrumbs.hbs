@@ -1,14 +1,14 @@
 <ol class='breadcrumb'>
   <li class='breadcrumb-item'><LinkTo @route='index'>C.S.V. Alpha</LinkTo></li>
 
-  {{#each @routeInfos as |routeInfo|}}
+  {{#each this.breadcrumbs as |breadcrumb|}}
     <li class='breadcrumb-item'>
-      {{#if (not-eq routeInfo this.currentRouteInfo)}}
-        <LinkTo @route={{routeInfo.name}}>
-          {{routeInfo.metadata.breadcrumb.title}}
+      {{#if (not-eq breadcrumb.routeInfo this.currentRouteInfo)}}
+        <LinkTo @route={{breadcrumb.routeInfo.name}} @models={{breadcrumb.models}}>
+          {{breadcrumb.routeInfo.metadata.breadcrumb.title}}
         </LinkTo>
       {{else}}
-        {{routeInfo.metadata.breadcrumb.title}}
+        {{breadcrumb.routeInfo.metadata.breadcrumb.title}}
       {{/if}}
     </li>
   {{/each}}

@@ -6,8 +6,13 @@ export default class PhotoIndexRoute extends ApplicationRoute {
   @service intl;
 
   get breadcrumb() {
-    const photo = this.controller.model;
-    const allAlbumPhotos = this.controller.model.photoAlbum.get('sortedPhotos');
+    // Not set when the photo could not be opened
+    const photo = this.controller?.model;
+    const allAlbumPhotos = photo?.photoAlbum.get('sortedPhotos');
+    if (!allAlbumPhotos) {
+      return { title: 'Foto' };
+    }
+
     const photoAlbumPhotosLength = allAlbumPhotos.length;
     const currentPhotoIndex = allAlbumPhotos.indexOf(photo) + 1;
 

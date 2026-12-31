@@ -111,6 +111,13 @@ module.exports = function (environment) {
     environment: deployTarget,
     // Sentry 11 crashes on boot when release is missing
     release: process.env.BUILD_HASH || 'unknown',
+    // A dropped connection or a page closed during a request, as Safari,
+    // Chrome and Firefox call it. The app can't fix those.
+    ignoreErrors: [
+      'Load failed',
+      'Failed to fetch',
+      'NetworkError when attempting to fetch resource',
+    ],
   };
 
   if (environment === 'production') {
